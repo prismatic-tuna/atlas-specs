@@ -1,0 +1,748 @@
+openapi: 3.1.0
+info:
+  title: Atlas gateway as observed
+  version: a5450f3
+  description: Static contract. See README.md for conditional routes, proof requirements
+    and RPC semantics.
+paths:
+  /healthz:
+    get:
+      summary: Gateway liveness
+      x-requirement: REQ-WIRE-003
+      x-source: apps/api-gateway/src/server.ts
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: Process responds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    const: ok
+                required:
+                - status
+  /graphql:
+    get:
+      summary: Yoga GET transport for Query.health
+      x-requirement: REQ-WIRE-003
+      x-source: apps/api-gateway/src/server.ts
+      security: []
+      parameters: []
+      responses:
+        default:
+          description: Yoga controls parsing, status and content negotiation. See
+            README.md.
+    post:
+      summary: Yoga POST transport for Query.health
+      x-requirement: REQ-WIRE-003
+      x-source: apps/api-gateway/src/server.ts
+      security: []
+      parameters: []
+      responses:
+        default:
+          description: Yoga controls parsing, status and content negotiation. See
+            README.md.
+    options:
+      summary: Yoga OPTIONS transport for Query.health
+      x-requirement: REQ-WIRE-003
+      x-source: apps/api-gateway/src/server.ts
+      security: []
+      parameters: []
+      responses:
+        default:
+          description: Yoga controls parsing, status and content negotiation. See
+            README.md.
+  /api/crypto/keys:
+    get:
+      summary: Public encryption key discovery
+      x-requirement: REQ-WIRE-002
+      x-source: apps/api-gateway/src/server.ts:33
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Keys'
+        '503':
+          description: keys_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/auth/login:
+    post:
+      summary: Establish device-bound session
+      x-requirement: REQ-AUTH-002
+      x-source: apps/api-gateway/src/auth/routes.ts:184
+      security:
+      - DeviceProof: []
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Atlas-Request
+        in: header
+        required: true
+        schema:
+          const: '1'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Login'
+          headers:
+            Set-Cookie:
+              description: Sets atlas_sid
+              schema:
+                type: string
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: unknown_kid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: try_again_later
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: invalid_auth_response or auth_failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: auth_unavailable or keys_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: auth_timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        description: Sealed credentials. See README.md for byte constraints and cleartext
+          schema.
+        content:
+          application/atlas-envelope+json:
+            schema:
+              $ref: '#/components/schemas/Envelope'
+  /api/auth/logout:
+    post:
+      summary: Clear session if present
+      x-requirement: REQ-AUTH-003
+      x-source: apps/api-gateway/src/auth/routes.ts:325
+      security:
+      - SessionCookie: []
+        DeviceProof: []
+      - {}
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Atlas-Request
+        in: header
+        required: true
+        schema:
+          const: '1'
+      responses:
+        '204':
+          description: No body
+          headers:
+            Set-Cookie:
+              description: Expires atlas_sid
+              schema:
+                type: string
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: invalid_auth_response or auth_failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: auth_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/auth/session:
+    get:
+      summary: Read session state
+      x-requirement: REQ-AUTH-003
+      x-source: apps/api-gateway/src/auth/routes.ts:371
+      security:
+      - SessionCookie: []
+        DeviceProof: []
+      - {}
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: try_again_later
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: invalid_auth_response or auth_failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: auth_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: auth_timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/me:
+    get:
+      summary: Read tenant account
+      x-requirement: REQ-ACCESS-001
+      x-source: apps/api-gateway/src/auth/routes.ts:254
+      security:
+      - SessionCookie: []
+        DeviceProof: []
+      parameters:
+      - name: X-Tenant-Id
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: try_again_later
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: invalid_auth_response or auth_failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: auth_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: auth_timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/flags:
+    get:
+      summary: Read tenant flags in development
+      x-requirement: REQ-FLAGS-001
+      x-source: apps/api-gateway/src/flags/route.ts:247
+      security:
+      - SessionCookie: []
+        DeviceProof: []
+      parameters:
+      - name: X-Tenant-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-z0-9-]{1,48}$
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Flags'
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: try_again_later
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: invalid_auth_response or auth_failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: flags_unavailable or auth_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: auth_timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/tenant/config:
+    get:
+      summary: Read tenant appearance in development
+      x-requirement: REQ-TENANT-002
+      x-source: apps/api-gateway/src/tenant-config/route.ts:21
+      security:
+      - SessionCookie: []
+        DeviceProof: []
+      parameters:
+      - name: X-Tenant-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-z0-9-]{1,48}$
+      - name: If-None-Match
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Config'
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: Quoted SHA-256 digest of JSON response bytes
+        '304':
+          description: Matching validator, empty body
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: Quoted SHA-256 digest of JSON response bytes
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: try_again_later
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: invalid_auth_response or auth_failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: auth_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: auth_timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/tenant/assets/{assetId}:
+    get:
+      summary: Read published asset in development
+      x-requirement: REQ-TENANT-004
+      x-source: apps/api-gateway/src/tenant-config/assets.ts:18
+      security: []
+      parameters:
+      - name: assetId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-f0-9]{64}\.(png|webp|svg)$
+      responses:
+        '200':
+          description: 1 to 262144 bytes
+          content:
+            image/png: {}
+            image/webp: {}
+            image/svg+xml: {}
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: asset_unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+      - error
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+      required:
+      - id
+      - email
+      - displayName
+    Membership:
+      type: object
+      properties:
+        tenantId:
+          type: string
+        label:
+          type: string
+        logoUrl:
+          type: string
+          pattern: ^/api/tenant/assets/[a-f0-9]{64}\.(png|webp|svg)$
+      required:
+      - tenantId
+      - label
+    Envelope:
+      type: object
+      properties:
+        v:
+          const: 1
+        kid:
+          type: string
+          minLength: 1
+        B:
+          type: string
+        iv:
+          type: string
+        A:
+          type: string
+      required:
+      - v
+      - kid
+      - B
+      - iv
+      - A
+    Login:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/Membership'
+        defaultTenantId:
+          type: string
+      required:
+      - user
+      - memberships
+      - defaultTenantId
+    Me:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/Membership'
+        tenantId:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+      required:
+      - user
+      - memberships
+      - tenantId
+      - roles
+      - permissions
+    Session:
+      oneOf:
+      - type: object
+        properties:
+          authenticated:
+            const: false
+          expiresAt:
+            type: 'null'
+        required:
+        - authenticated
+        - expiresAt
+      - type: object
+        properties:
+          authenticated:
+            const: true
+          expiresAt:
+            type: string
+            format: date-time
+          version:
+            type: string
+          memberships:
+            type: array
+            items:
+              $ref: '#/components/schemas/Membership'
+        required:
+        - authenticated
+        - expiresAt
+        - version
+        - memberships
+    Config:
+      type: object
+      properties:
+        schemaVersion:
+          const: 1
+        tenantId:
+          type: string
+        label:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        locale:
+          type: string
+        currency:
+          type: string
+        timeZone:
+          type: string
+        branding:
+          type: object
+          additionalProperties:
+            type: string
+        logo:
+          type: object
+          properties:
+            url:
+              type: string
+              pattern: ^/api/tenant/assets/[a-f0-9]{64}\.(png|webp|svg)$
+            alt:
+              type: string
+              maxLength: 160
+          required:
+          - url
+          - alt
+      required:
+      - schemaVersion
+      - tenantId
+      - label
+      - locale
+      - currency
+      - branding
+    Flags:
+      type: object
+      properties:
+        degraded:
+          type: boolean
+        flags:
+          type: object
+          maxProperties: 256
+          propertyNames:
+            type: string
+            minLength: 1
+            maxLength: 128
+          additionalProperties:
+            type: object
+            properties:
+              enabled:
+                type: boolean
+              variant:
+                type: string
+                minLength: 1
+                maxLength: 128
+            required:
+            - enabled
+      required:
+      - degraded
+      - flags
+    Keys:
+      type: object
+      properties:
+        keys:
+          type: array
+          items:
+            type: object
+            properties:
+              kid:
+                type: string
+              kty:
+                const: RSA
+              n:
+                type: string
+              e:
+                type: string
+              alg:
+                const: RSA-OAEP-256
+              use:
+                const: enc
+            required:
+            - kid
+            - kty
+            - n
+            - e
+            - alg
+            - use
+      required:
+      - keys
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      name: atlas_sid
+      in: cookie
+    DeviceProof:
+      type: apiKey
+      name: DPoP
+      in: header

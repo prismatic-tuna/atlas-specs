@@ -1,8 +1,0 @@
-# Proposed coding and review conventions
-
-- Use strict TypeScript ESM on Node 24 and nullable .NET 10 with warnings treated as errors. Keep family-level Vue messages, styles, tests and public types near the owning component. Retain existing formatter and lint configuration during moves.
-- Validate untrusted input once at each trust boundary. Derive authority from verified identity. Check tenant, role set, admission and version under the relevant owner. Keep transport translation in the adapter. Preserve distinct unauthenticated, forbidden, conflict and unavailable outcomes.
-- Propagate request cancellation and bounded deadlines. Retry only idempotent operations or work with explicit deduplication. Recheck epoch and session identity after asynchronous boundaries. A cache hit never waives a required check.
-- Use expected-version writes. Bind audit and mutation to a single commit where required. Model uncertain commits explicitly and reconcile before any retry. Never log tokens, cookies, secret configuration or raw before/after documents.
-- Keep generated RPC output reproducible from descriptors. Reserve removed protobuf fields and test old clients against new servers. Preserve REST casing, status codes, cache directives and partial GraphQL error behavior.
-- A review identifies the contract owner, paths, requirement and scenario IDs, compatibility effect, isolated tests, integration evidence, rollback owner and telemetry. Require frozen dependency resolution and hosted CI. Separate mechanical moves from behavioral changes. Resolve conflicts with numbered and root target specs before implementation.
