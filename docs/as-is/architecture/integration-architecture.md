@@ -1,0 +1,15 @@
+# Integration architecture
+
+[HTTP, RPC and error contracts](../contracts/api.md) and [event contracts](../contracts/event-contracts.md) identify the public and internal request surfaces. Numeric settings below are local code constants. Deployment overrides and latency distributions are unknown.
+
+| Caller and boundary | Request semantics, failure and synchronization | Evidence |
+|---|---|---|
+| Portal → gateway | REST calls combine browser proof, conditional encryption and session state. The generic retry middleware defaults to one attempt. Additional attempts require policy, budget and idempotency or an unsafe opt-in. It considers network errors, timeout and 429/502/503/504. Unknown-key resealing is separate. | packages/utils/pure-utils/src/request/index.ts:445–478,516–573 and secure.ts:300–382, apps/admin-portal/src/api/client.ts |
+| Gateway → Auth | gRPC client disables built-in retries. Two-second deadline, separate general, membership and flags pools with limits 32/8/8. Selected failures open the circuit after five failures. Probe after ten seconds. Do not infer exactly-once issuance from a client timeout. | apps/api-gateway/src/clients/auth.ts:60–97,181–234 |
+| Gateway → flag/config | Evaluation deadline 1.25 s, config and logo deadlines 2.5 s. Flag responses use revision checks and a 15 s cache lifetime. Config computes a SHA-256 ETag from the projection and checks active session before conditional response. | apps/api-gateway/src/clients/feature-flags.ts:71, clients/tenant-config.ts:43,64, flags/route.ts:14,103–217, tenant-config/route.ts:34–60 |
+| Flag host → Auth and storage | Fixed loopback channel with proxy and redirects disabled. Membership, identity and registry admission are separate from transport success. No flag host in the identified GKE workload. | apps/feature-flag-service/src/Program.cs:18–46, FlagEvaluation.cs:29–68 |
+| Gateway → Redis | Optional session backing. Non-loopback requires rediss. Process memory is the nonproduction default. Explicit provider required in production. Delete and upstream logout are separate operations. | apps/api-gateway/src/auth/settings.ts:13–54, open-session-store.ts, revocations.ts:17–48 |
+| .NET hosts → MongoDB or memory | Startup validates Mongo options. Storage registries enforce manifest and admission constraints. Compare-and-replace and unit-of-work behavior depend on the provider. See [entity ownership and transactions](../contracts/database-schema.md). | packages/dotnet/Atlas.Data/AtlasDataExtensions.cs:160–204 |
+| Delivery → cloud services | Workflows select Terraform checks, GKE preparation, images and mesh policy. Fixture authority and standing issuer configuration differ. Actual identity grants and rollout outcomes require operator evidence. | .github/workflows/gke-deploy.yml, infra/gke/cloudbuild-build.yaml, infra/atlas-terraform/environments/gke |
+
+Feature provider adapters exported by the toolkit do not by themselves establish an active external provider account. Their placement is recorded in the library inventory. No service-wide retry policy, global ordering guarantee or cross-store transaction is established.

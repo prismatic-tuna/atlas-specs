@@ -1,0 +1,6 @@
+schema: spec-driven
+context: |
+  This project records verified behavior in prismatic-tuna/atlas-monorepo at a5450f3765ec9b7ad77e46a852a12a47a42aa769.
+  Keep stable REQ identifiers, source references and observable acceptance scenarios.
+  The repository-level OpenSpec project describes target intent and has its own pending change.
+  Keep design proposals and unresolved interpretations outside these current-state specifications.

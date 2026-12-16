@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package atlas.featureflag.v1;
+
+option csharp_namespace = "Atlas.FeatureFlag.V1";
+
+service FeatureFlagService {
+  rpc Evaluate(EvaluateRequest) returns (EvaluateResponse);
+  rpc GetRevision(GetRevisionRequest) returns (GetRevisionResponse);
+}
+
+service TenantConfigService {
+  rpc GetConfig(GetConfigRequest) returns (GetConfigResponse);
+  rpc GetPublishedLogo(GetPublishedLogoRequest) returns (GetPublishedLogoResponse);
+}
+
+message GetPublishedLogoRequest {
+  string asset_id = 1;
+}
+
+message GetPublishedLogoResponse {
+  bytes content = 1;
+}
+
+message GetConfigRequest {}
+
+message GetConfigResponse {
+  uint32 schema_version = 1;
+  string tenant_id = 2;
+  string label = 3;
+  string locale = 4;
+  string currency = 5;
+  optional string time_zone = 6;
+  map<string, string> branding = 7;
+  optional string logo_url = 8;
+  optional string logo_alt = 9;
+}
+
+message EvaluateRequest {
+  string tenant_id = 1;
+}
+
+message EvaluateResponse {
+  EvaluationStatus status = 1;
+  map<string, FlagValue> flags = 2;
+  string revision = 3;
+  string cache_revision = 4;
+}
+
+message GetRevisionRequest {
+  string tenant_id = 1;
+}
+
+message GetRevisionResponse {
+  EvaluationStatus status = 1;
+  string cache_revision = 2;
+}
+
+message FlagValue {
+  bool enabled = 1;
+  optional string variant = 2;
+}
+
+enum EvaluationStatus {
+  EVALUATION_STATUS_UNSPECIFIED = 0;
+  EVALUATION_STATUS_INVALID_TOKEN = 1;
+  EVALUATION_STATUS_WRONG_AUDIENCE = 2;
+  EVALUATION_STATUS_EXPIRED_TOKEN = 3;
+  EVALUATION_STATUS_IDENTITY_MISMATCH = 4;
+  EVALUATION_STATUS_MEMBERSHIP_DENIED = 5;
+  EVALUATION_STATUS_TENANT_NOT_ADMITTED = 6;
+  EVALUATION_STATUS_DEPENDENCY_UNAVAILABLE = 7;
+  EVALUATION_STATUS_TRANSPORT_UNAVAILABLE = 8;
+  EVALUATION_STATUS_EVALUATION_UNAVAILABLE = 9;
+  EVALUATION_STATUS_OK = 10;
+}

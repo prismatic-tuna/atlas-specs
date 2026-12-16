@@ -1,0 +1,124 @@
+syntax = "proto3";
+
+package atlas.auth.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service AuthService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Refresh(RefreshRequest) returns (RefreshResponse);
+  // Both methods used ExchangeTokenResponse in the original Auth v1 contract.
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  rpc ExchangeToken(ExchangeTokenRequest) returns (ExchangeTokenResponse);
+  rpc ExchangeFlagsToken(ExchangeFlagsTokenRequest) returns (ExchangeFlagsTokenResponse);
+  // Keep the original descriptor signature for existing generated clients.
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  rpc MintMembershipToken(MintMembershipTokenRequest) returns (ExchangeTokenResponse);
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+  rpc GetMe(GetMeRequest) returns (GetMeResponse);
+  rpc ListMyMemberships(ListMyMembershipsRequest) returns (ListMyMembershipsResponse);
+  rpc GetPermissions(GetPermissionsRequest) returns (GetPermissionsResponse);
+  rpc GetJwks(GetJwksRequest) returns (GetJwksResponse);
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse);
+  rpc RevokeDevice(RevokeDeviceRequest) returns (RevokeDeviceResponse);
+}
+
+message User {
+  string id = 1;
+  string email = 2;
+  string display_name = 3;
+}
+message Membership { string tenant_id = 1; }
+message Client {
+  string ip = 1;
+  string user_agent = 2;
+}
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string display_name = 3;
+}
+message RegisterResponse { User user = 1; }
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+  Client client = 3;
+  string device_jwk = 4;
+  string device_proof = 5;
+}
+message LoginResponse {
+  User user = 1;
+  repeated Membership memberships = 2;
+  string default_tenant_id = 3;
+  string refresh_token = 4;
+  google.protobuf.Timestamp refresh_expires_at = 5;
+}
+message RefreshRequest { string refresh_token = 1; }
+message RefreshResponse {
+  string refresh_token = 1;
+  google.protobuf.Timestamp refresh_expires_at = 2;
+}
+message ExchangeTokenRequest {
+  string refresh_token = 1;
+  string tenant_id = 2;
+  string audience = 3;
+  string device_jkt = 4;
+  optional bool for_memberships = 5;
+}
+message ExchangeTokenResponse {
+  string access_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+message ExchangeFlagsTokenRequest {
+  string refresh_token = 1;
+  string tenant_id = 2;
+  string audience = 3;
+  string device_jkt = 4;
+}
+message ExchangeFlagsTokenResponse {
+  string access_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+message MintMembershipTokenRequest {
+  string refresh_token = 1;
+  string device_jkt = 2;
+}
+message MintMembershipTokenResponse {
+  string access_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+message LogoutRequest { string refresh_token = 1; }
+message LogoutResponse {}
+message GetMeRequest {}
+message GetMeResponse {
+  User user = 1;
+  repeated Membership memberships = 2;
+}
+message ListMyMembershipsRequest {}
+message MembershipSummary {
+  string tenant_id = 1;
+  string label = 2;
+  optional string logo_url = 3;
+}
+message ListMyMembershipsResponse {
+  repeated MembershipSummary memberships = 1;
+}
+message GetPermissionsRequest {}
+message GetPermissionsResponse {
+  repeated string roles = 1;
+  repeated string permissions = 2;
+}
+message GetJwksRequest {}
+message GetJwksResponse { string jwks_json = 1; }
+message Device {
+  string jkt = 1;
+  string status = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp last_seen_at = 4;
+}
+message ListDevicesRequest {}
+message ListDevicesResponse { repeated Device devices = 1; }
+message RevokeDeviceRequest { string device_jkt = 1; }
+message RevokeDeviceResponse {}
