@@ -1,0 +1,139 @@
+repository: prismatic-tuna/atlas-monorepo
+requested_ref: main
+commit: a5450f3765ec9b7ad77e46a852a12a47a42aa769
+scope: tracked HEAD tree
+gate: 5
+status: r0_review_open
+frameworks:
+  bmad_method: 7.2.1
+  openspec: 2.4.1
+  existing_openspec_strict_passed: 24
+  spec_kit_integration: 1.5.1.dev0
+  as_is_openspec_root: docs/as-is/openspec
+  root_strict_passed_with_proposal: 25
+completed:
+- gate_1_approved
+- phases_2_to_8_static_baseline
+- gate_2_approved
+- phase_9_reconciliation
+- gate_3_approved
+- phase_10_proposal
+- gate_4_approved
+- gate_5_approved
+- r0_evidence_inventory
+pending:
+- r0_exception_ownership_and_ci_policy
+counts:
+  files: 1685
+  apps: 6
+  gateway_paths: 10
+  atlas_rpcs: 17
+  feature_observations: 27
+  gate_1_observations: 15
+  static_requirements: 27
+  entity_declarations: 15
+  gateway_operations: 12
+  quality_findings: 12
+  as_is_capabilities: 7
+  matched_scenarios: 27
+  matched_citations: 61
+  proposed_capabilities: 4
+  proposed_scenarios: 9
+  proposed_decisions: 6
+domains:
+- DOM-AUTH
+- DOM-ACCESS
+- DOM-TENANT
+- DOM-FLAGS
+support:
+- DOM-UI
+- DOM-DOCS
+- DOM-WIRE
+artifacts_relative_to_docs:
+- analysis/analysis-manifest.yaml
+- analysis/executive-summary.md
+- analysis/frameworks.md
+- analysis/openspec-reconciliation.md
+- analysis/progress.md
+- analysis/recon/brief.md
+- analysis/recon/claims.md
+- analysis/recon/recon.md
+- as-is/architecture/data-flow.md
+- as-is/architecture/integration-architecture.md
+- as-is/architecture/security-architecture.md
+- as-is/architecture/system-architecture.md
+- as-is/contracts/api.md
+- as-is/contracts/database-schema.md
+- as-is/contracts/entity-inventory.csv
+- as-is/contracts/event-contracts.md
+- as-is/contracts/openapi.yaml
+- as-is/discovery/application-services.md
+- as-is/discovery/dependency-map.md
+- as-is/discovery/entry-points.md
+- as-is/discovery/environment.csv
+- as-is/discovery/feature-inventory.md
+- as-is/discovery/files.csv
+- as-is/discovery/library-surfaces.md
+- as-is/discovery/repository-inventory.md
+- as-is/discovery/technology-stack.md
+- as-is/domains/access/spec.md
+- as-is/domains/auth/spec.md
+- as-is/domains/docs/spec.md
+- as-is/domains/flags/spec.md
+- as-is/domains/tenant/spec.md
+- as-is/domains/ui/spec.md
+- as-is/domains/wire/spec.md
+- as-is/openspec/README.md
+- as-is/openspec/config.yaml
+- as-is/openspec/specs/account-sessions/spec.md
+- as-is/openspec/specs/documentation-navigation/spec.md
+- as-is/openspec/specs/feature-delivery/spec.md
+- as-is/openspec/specs/request-handling/spec.md
+- as-is/openspec/specs/tenant-access/spec.md
+- as-is/openspec/specs/tenant-operations/spec.md
+- as-is/openspec/specs/vue-interactions/spec.md
+- as-is/product/business-domain-map.md
+- as-is/product/business-rules.md
+- as-is/product/functional-requirements.md
+- as-is/product/non-functional-requirements.md
+- as-is/product/product-overview.md
+- as-is/product/user-journeys.md
+- as-is/product/user-roles.md
+- as-is/quality/known-issues.md
+- as-is/quality/security-findings.md
+- as-is/quality/technical-debt.md
+- as-is/quality/test-coverage.md
+- as-is/validation/api-review.md
+- as-is/validation/coverage-report.md
+- as-is/validation/data-review.md
+- as-is/validation/evidence.csv
+- as-is/validation/independent-review.md
+- as-is/validation/open-questions.md
+- as-is/validation/source-coverage.csv
+- as-is/validation/traceability-matrix.md
+- as-is/validation/validation-report.md
+- to-be/architecture-decisions.md
+- to-be/coding-standards.md
+- to-be/migration-strategy.md
+- to-be/proposed-repository-structure.md
+- to-be/refactoring-roadmap.md
+- to-be/regression-prevention.md
+- to-be/target-architecture.md
+- analysis/r0/README.md
+- analysis/r0/scenario-dispositions.csv
+- analysis/r0/snapshot.csv
+proposal_root: openspec/changes/modernize-atlas-boundaries
+proposal_artifacts:
+- openspec/changes/modernize-atlas-boundaries/.openspec.yaml
+- openspec/changes/modernize-atlas-boundaries/design.md
+- openspec/changes/modernize-atlas-boundaries/proposal.md
+- openspec/changes/modernize-atlas-boundaries/specs/migration-assurance/spec.md
+- openspec/changes/modernize-atlas-boundaries/specs/operator-reconciliation/spec.md
+- openspec/changes/modernize-atlas-boundaries/specs/revocation-recovery/spec.md
+- openspec/changes/modernize-atlas-boundaries/specs/runtime-profiles/spec.md
+- openspec/changes/modernize-atlas-boundaries/tasks.md
+r0:
+  observed_main: 823466343cfe30609b81e6307009fae587d8300d
+  related_assertion: 19
+  partial: 8
+  confirmed_case_results: 0

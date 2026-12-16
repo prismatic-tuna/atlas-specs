@@ -1,0 +1,30 @@
+# Roles and delegation
+
+## Shared Atlas Captains
+
+The Atlas-filtered Captain listing returned seven shared roles, with no further page, on **2026-12-07**. Responsibilities come from BA Squad standing routing rules, the visible SA Squad description, and the Atlas-applicable organization routing policy. Model IDs are observed settings from the roster, not defaults or billing assignments. Private, archived, or otherwise unlisted Captains are not covered.
+
+| Captain               | Responsibility and routing                                                                                                                                                                                                                                                                                                                                          | Listed model         | Verified   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------- |
+| BA Squad              | Head of delivery and business analysis. Turns needs into requirements and acceptance criteria, delegates work, tracks dependencies and blockers, verifies progress, and escalates decisions. Uses its own crew for unowned delivery hygiene (dependencies, CI, repository housekeeping) or when no domain Captain fits. Delegates execution and repository changes. | `openai/gpt-6.2-sol` | 2026-12-07 |
+| Atlas                 | Owns component builds and fixes. Coordinates slots for Atlas implementation and validation in the shared sandbox.                                                                                                                                                                                                                                                   | `openai/gpt-6.2-sol` | 2026-12-07 |
+| FE Architecture Squad | Owns frontend architecture and technical specs; route Paper boards and design specs to Design Squad instead.                                                                                                                                                                                                                                                        | `openai/gpt-6.2-sol` | 2026-12-07 |
+| BE Architecture Squad | Owns backend architecture (auth service, API gateway, data layer, and future backend services). Architecture review is follow-up rather than a required pre-merge gate; the normal PR gates still apply.                                                                                                                                                            | `openai/gpt-6.2-sol` | 2026-12-07 |
+| Design Squad          | Owns Paper boards and design specs. The approval gate's current exception is documented under [PR and design policy](policies.md#pr-and-design-policy).                                                                                                                                                                                                             | `openai/gpt-6.2-sol` | 2026-12-07 |
+| SA Squad              | Advises on design patterns and statecharts in PRs, designs, and modules; hands off implementation to the relevant owner.                                                                                                                                                                                                                                            | `openai/gpt-6.2-sol` | 2026-12-07 |
+| FinOps Squad          | Owns subscription eligibility, cooldown and retry routing. Atlas consumes the decision without editing the router's ledger.                                                                                                                                                                                                                                         | `openai/gpt-6-luna`  | 2026-12-07 |
+
+BA tracks delivery separately from worker activity: proposed, approved, in progress, pending, blocked, merged, and deployed are distinct. Status reports cover ownership, dependencies and next steps; epic and story progress reflects actual issue/PR state, not estimates. Crew checkpoint assigned work before a quota or service interruption, then resume from that checkpoint when eligible. Respect domain ownership; domain Captain handoffs come from an authorized brief or the coordinating Captain.
+
+## Access roles are not delivery assignments
+
+The [Capy roles reference](https://docs.capy.ai/admin/members) was checked **2026-12-07**. These are platform roles, not a verified roster of Atlas members or grants.
+
+| Role                | Documented capability                                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Organization owner  | Full control, including billing; only owners grant or revoke the owner role.                                               |
+| Organization admin  | Manages members, projects, integrations, and settings.                                                                     |
+| Organization member | Creates and runs threads and views projects they have access to.                                                           |
+| Service user        | Separate non-human principal for automations and API integrations with its own role and project access; not a member role. |
+
+Captain and worker duties don't confer an access role. A worker is delegated execution on a scoped task, not a person or permission assignment. No organization membership, administrator assignments, service-user grants, or GitHub collaborator grants were inspected or exported.

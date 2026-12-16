@@ -1,0 +1,14 @@
+# Proposed regression strategy
+
+Use the [accepted scenarios](../as-is/openspec/README.md), [test associations](../as-is/validation/evidence.csv), [API contract](../as-is/contracts/api.md) and [entity inventory](../as-is/contracts/entity-inventory.csv) as pinned inputs. Existing test associations are leads. Each row below specifies additional evidence to collect on GitHub-hosted runners after authorization.
+
+| Suite and owner | Fixtures and interventions | Blocking observations |
+|---|---|---|
+| Portal and access · ACCESS-001–002 | Pinia and router tests, reversed completion order, logout during selection, revoked assignment during token cache lifetime | Prior tenant or account data returns, stale response commits, UI selection confers authorization. |
+| Identity · AUTH-001–008 | xUnit plus gateway session tests on memory and persistent providers. Include concurrent refresh, reused credentials, device revocation, store timeout, restart and saturated retry capacity. | Extended absolute expiry, credential leakage, successful use of removed session, dropped acknowledged work or duplicate destructive effect. |
+| Tenant and flags · TENANT-001–004, FLAGS-001–002 | Isolated Mongo fixture with two tenants, stale versions, interrupted migration, killed flag with override, conditional config, unreferenced logo and uncertain commit | Cross-tenant result, cached response after denial, changed logo after seed, stale overwrite or missing required receipt. |
+| Transport · WIRE-001–004 | Fastify injection and independent generated RPC consumer. Check all 12 gateway methods, 17 mounted RPCs, Auth health, proof rejection, key rollover and GraphQL partial errors. | Unreviewed status, schema, header, audience, cache or retry changes. Keep unhosted Ping separately classified. |
+| Library and docs · UI-001–006, DOCS-001 | Vitest, Storybook browser interactions, keyboard and assistive-technology review, unsupported branding, missing versus empty translation and direct unknown URL | Inaccessible name, lost focus, false completion announcement, altered translation or failed SPA fallback. |
+| Release and storage · all groups | Frozen builds, package export consumers, Buf comparison, 15 entity declarations plus live fixture indexes, restore and mixed-version rollback | Unexplained breaking field change, provider divergence, missing role restrictions or unexpected replacement plan. |
+
+Record commit, exact fixture, provider, job, test count and outcomes including skipped and unrun cases. Compare public payloads with secrets removed. Require a named reviewer for intentional differences and a separately approved specification change before promotion. A zero-test job, schema-only pass or local health result cannot satisfy an end-to-end check. No application tests were executed for this proposal.

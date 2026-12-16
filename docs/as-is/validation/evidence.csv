@@ -1,0 +1,92 @@
+file,requirement,kind,symbol,lines
+apps/admin-portal/src/api/client.ts,REQ-WIRE-001,implementation,createPortalRequest,45-108
+apps/admin-portal/src/router/index.ts,REQ-ACCESS-002,implementation,switchTenantRoutes,41-55
+apps/admin-portal/src/stores/tenant.ts,REQ-ACCESS-002,implementation,setTenant,81-173
+apps/admin-portal/src/tenants/presentation.ts,REQ-UI-006,implementation,sanitizeBranding call,38-38
+apps/admin-portal/src/tests/tenant-config-activation.test.ts,REQ-ACCESS-002,test candidate,,
+apps/api-gateway/src/auth/memberships.ts,REQ-ACCESS-001,implementation,membershipSummaries,13-34
+apps/api-gateway/src/auth/memberships.ts,REQ-AUTH-002,implementation,establishSession,36-96
+apps/api-gateway/src/auth/routes.ts,REQ-ACCESS-001,implementation,registerMe,248-317
+apps/api-gateway/src/auth/routes.ts,REQ-AUTH-002,implementation,registerLogin,165-246
+apps/api-gateway/src/auth/routes.ts,REQ-AUTH-003,implementation,boundSession,114-146
+apps/api-gateway/src/auth/routes.ts,REQ-AUTH-003,implementation,registerLogout and registerSessionStatus,319-387
+apps/api-gateway/src/auth/tokens.ts,REQ-AUTH-004,implementation,TokenHandler.refresh,291-354
+apps/api-gateway/src/flags/route.ts,REQ-FLAGS-001,implementation,"FlagSnapshots, registerFlagsRoute","14-32, 103-217, 232-278"
+apps/api-gateway/src/server.ts,REQ-WIRE-002,implementation,buildServer,10-47
+apps/api-gateway/src/server.ts,REQ-WIRE-003,implementation,buildServer,49-70
+apps/api-gateway/src/tenant-config/appearance.ts,REQ-UI-006,implementation,sanitizeBranding call,49-49
+apps/api-gateway/src/tenant-config/asset-key.ts,REQ-TENANT-004,implementation,ASSET_KEY,1-2
+apps/api-gateway/src/tenant-config/assets.ts,REQ-TENANT-004,implementation,registerTenantAssetRoute,14-52
+apps/api-gateway/src/tenant-config/route.ts,REQ-TENANT-002,implementation,registerTenantConfigRoute,15-65
+apps/api-gateway/src/tests/auth.test.ts,REQ-ACCESS-001,test candidate,,
+apps/api-gateway/src/tests/auth.test.ts,REQ-AUTH-002,test candidate,,
+apps/api-gateway/src/tests/auth.test.ts,REQ-AUTH-003,test candidate,,
+apps/api-gateway/src/tests/auth.test.ts,REQ-AUTH-004,test candidate,,
+apps/api-gateway/src/tests/crypto.test.ts,REQ-WIRE-002,test candidate,,
+apps/api-gateway/src/tests/flags.test.ts,REQ-FLAGS-001,test candidate,,
+apps/api-gateway/src/tests/server.test.ts,REQ-WIRE-003,test candidate,,
+apps/api-gateway/src/tests/tenant-config-contract.ts,REQ-TENANT-002,test candidate,,
+apps/api-gateway/src/tests/tenant-config-contract.ts,REQ-TENANT-004,test candidate,,
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-ACCESS-001,implementation,GetMe and GetPermissions,219-243
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-ACCESS-001,implementation,ListMyMemberships,244-273
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-ACCESS-001,implementation,MembershipLimit,22
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-001,implementation,IsEmail,334-335
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-001,implementation,Register,24-56
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-002,implementation,Login,58-113
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-003,implementation,Logout,209-217
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-004,implementation,Refresh,114-132
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-005,implementation,ListDevices and identity helpers,279-323
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-006,implementation,RevokeDevice and identity helpers,294-323
+apps/auth-service/src/auth-service/AuthServiceImpl.cs,REQ-AUTH-007,implementation,GetJwks,276-277
+apps/auth-service/src/auth-service/Devices.cs,REQ-AUTH-005,implementation,ListAsync,99-108
+apps/auth-service/src/auth-service/Devices.cs,REQ-AUTH-006,implementation,RevokeAsync and AcceptedDeviceWrite,110-143
+apps/auth-service/src/auth-service/Passwords.cs,REQ-AUTH-001,implementation,Passwords.Hash,11-20
+apps/auth-service/src/auth-service/Program.cs,REQ-AUTH-008,implementation,AddHealthChecks,17
+apps/auth-service/src/auth-service/Program.cs,REQ-AUTH-008,implementation,MapHealthChecks,121-123
+apps/auth-service/src/auth-service/RefreshRecoveryWorker.cs,REQ-AUTH-004,implementation,RecoverAsync,62-85
+apps/auth-service/src/auth-service/RefreshTokens.cs,REQ-AUTH-004,implementation,RejectAsync and ClaimAsync,226-299
+apps/auth-service/src/auth-service/RefreshTokens.cs,REQ-AUTH-004,implementation,RotateAsync,59-111
+apps/auth-service/src/auth-service/SigningKeys.cs,REQ-AUTH-007,implementation,Jwks,187-190
+apps/auth-service/tests/auth-service-tests/AuthRpcTests.cs,REQ-ACCESS-001,test candidate,,
+apps/auth-service/tests/auth-service-tests/AuthRpcTests.cs,REQ-AUTH-001,test candidate,,
+apps/auth-service/tests/auth-service-tests/AuthRpcTests.cs,REQ-AUTH-004,test candidate,,
+apps/auth-service/tests/auth-service-tests/AuthRpcTests.cs,REQ-AUTH-005,test candidate,,
+apps/auth-service/tests/auth-service-tests/AuthRpcTests.cs,REQ-AUTH-006,test candidate,,
+apps/auth-service/tests/auth-service-tests/AuthRpcTests.cs,REQ-AUTH-007,test candidate,,
+apps/auth-service/tests/auth-service-tests/SmokeTests.cs,REQ-AUTH-008,test candidate,,
+apps/docs-portal/src/modules/docs/DocsView.vue,REQ-DOCS-001,implementation,DocsView,1-28
+apps/docs-portal/src/router.test.ts,REQ-DOCS-001,test candidate,,
+apps/docs-portal/src/router.ts,REQ-DOCS-001,implementation,router,5-15
+apps/feature-flag-service/ops/LogoPublication.cs,REQ-TENANT-003,implementation,UpdateAsync,12-82
+apps/feature-flag-service/ops/Program.cs,REQ-TENANT-003,implementation,top-level command dispatch and WriteAsync,12-119
+apps/feature-flag-service/src/FlagEngine.cs,REQ-FLAGS-001,implementation,"EvaluateAsync, ReadAsync, Validate, Rule",84-216
+apps/feature-flag-service/src/FlagEvaluation.cs,REQ-FLAGS-001,implementation,"Evaluate, GetRevision, AuthorizeAsync",13-68
+apps/feature-flag-service/src/FlagOverrideValidator.cs,REQ-FLAGS-002,implementation,ApplyAsync,11-30
+apps/feature-flag-service/src/SettingsWriter.cs,REQ-FLAGS-002,implementation,"WriteAsync, ConfirmAsync",33-115
+apps/feature-flag-service/src/SettingsWriterRegistration.cs,REQ-FLAGS-002,implementation,AddAuditedSettingsWriter,11-21
+apps/feature-flag-service/src/TenantConfigRead.cs,REQ-TENANT-002,implementation,GetConfig,15-72
+apps/feature-flag-service/src/TenantConfigRead.cs,REQ-TENANT-004,implementation,GetPublishedLogo,75-84
+apps/feature-flag-service/tests/FlagEngineTests.cs,REQ-FLAGS-001,test candidate,,
+apps/feature-flag-service/tests/LogoPublicationContract.cs,REQ-TENANT-003,test candidate,,
+apps/feature-flag-service/tests/SettingsWriterTests.cs,REQ-FLAGS-002,test candidate,,
+apps/storybook-vue/src/stories/Button.stories.ts,REQ-UI-003,implementation,WithIcon,196-224
+apps/storybook-vue/src/stories/Button.stories.ts,REQ-UI-003,test candidate,,
+packages/dotnet/Atlas.Data.Contracts.Tests/TenantMigrationContract.cs,REQ-TENANT-001,test candidate,,
+packages/dotnet/Atlas.Data/TenantProvisioningCoordinator.cs,REQ-TENANT-001,implementation,"ProvisionAsync, QueueMigrationAsync, RunDueAsync, ProcessAsync","40-132, 170-244"
+packages/libs/atlas-vue/src/builder/validate.ts,REQ-UI-001,implementation,"checkFieldRules, issuePathToFieldName",68-154
+packages/libs/atlas-vue/src/components/Buttons/Button.vue,REQ-UI-003,implementation,AtlasButton,36-62
+packages/libs/atlas-vue/src/composables/useBusy.ts,REQ-UI-004,implementation,useBusyScope,78-151
+packages/libs/atlas-vue/src/locale/useLocale.ts,REQ-UI-005,implementation,"interpolate, translate, provideAtlasLocale, useLocale",10-69
+packages/libs/atlas-vue/src/router/index.ts,REQ-UI-002,implementation,"REASONS, ask, evaluate, decide, atlasGuard",9-154
+packages/libs/atlas-vue/src/tests/builder/validate.test.ts,REQ-UI-001,test candidate,,
+packages/libs/atlas-vue/src/tests/composables/useBusy.test.ts,REQ-UI-004,test candidate,,
+packages/libs/atlas-vue/src/tests/locale/useLocale.test.ts,REQ-UI-005,test candidate,,
+packages/libs/atlas-vue/src/tests/router/router.test.ts,REQ-UI-002,test candidate,,
+packages/utils/pure-utils/src/branding.ts,REQ-UI-006,implementation,sanitizeBranding,175-221
+packages/utils/pure-utils/src/request/graphql.ts,REQ-WIRE-004,implementation,graphql,130-210
+packages/utils/pure-utils/src/request/secure.ts,REQ-WIRE-001,implementation,deviceKey,49-70
+packages/utils/pure-utils/src/request/secure.ts,REQ-WIRE-001,implementation,dpop,118-176
+packages/utils/pure-utils/src/request/secure.ts,REQ-WIRE-001,implementation,"unknownKid, encryptBody",300-382
+packages/utils/pure-utils/src/tests/branding.test.ts,REQ-UI-006,test candidate,,
+packages/utils/pure-utils/src/tests/request/graphql.test.ts,REQ-WIRE-004,test candidate,,
+packages/utils/pure-utils/src/tests/request/secure.test.ts,REQ-WIRE-001,test candidate,,

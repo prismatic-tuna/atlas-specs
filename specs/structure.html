@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas repository layout</title>
+    <style>
+      /* VOICE work tool for planning a repo layout, calm and exact
+   IDEA a file explorer on the left, the printed `tree` output on the right, kept in sync
+   PICTURE the editable tree itself, large, opening at the top
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for selection, carmine #c1121f for delete; night #0f1217
+   TYPE system UI font for controls, system monospace for names and the tree text (no downloads)
+   LAYOUT laptop: editor and preview side by side under a modest title; phone: title, editor, preview */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #0f1217);
+        --ink: light-dark(#10131a, #e6e8ee);
+        --mute: light-dark(#5b6270, #9aa3b2);
+        --line: light-dark(#e3e6ec, #262c36);
+        --panel: light-dark(#f6f7f9, #151a21);
+        --acc: light-dark(#0b4f8a, #6aa8e8);
+        --accbg: light-dark(#e3eef8, #16283b);
+        --red: light-dark(#c1121f, #ff6b6b);
+        --dir: light-dark(#0b4f8a, #6aa8e8);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .band {
+        padding: clamp(20px, 3vw, 40px) max(4vw, 16px);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-bottom: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      header p {
+        margin: 6px 0 0;
+        color: var(--mute);
+        max-width: 62ch;
+      }
+      .stats {
+        display: flex;
+        gap: 20px;
+        font-variant-numeric: tabular-nums;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .stats b {
+        display: block;
+        font-size: 24px;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 20px;
+        max-width: 1400px;
+      }
+      @media (max-width: 980px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .pane {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 10px 10px 0 0;
+        align-items: center;
+      }
+      .bar .sep {
+        width: 1px;
+        height: 28px;
+        background: var(--line);
+        margin: 0 4px;
+      }
+      .bar .grow {
+        flex: 1;
+      }
+      button {
+        font:
+          500 14px system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        min-height: 36px;
+        padding: 0 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:hover {
+        border-color: var(--acc);
+      }
+      button:focus-visible,
+      .tree:focus-visible,
+      textarea:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+        border-color: var(--line);
+      }
+      button.pri {
+        background: var(--acc);
+        color: var(--bg);
+        border-color: var(--acc);
+      }
+      button.del:hover:not(:disabled) {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+      }
+      .tabs button[aria-selected="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .tree {
+        padding: 8px 0;
+        overflow: auto;
+        max-height: min(72vh, 900px);
+        font:
+          14px/1.4 ui-monospace,
+          "Cascadia Mono",
+          Menlo,
+          Consolas,
+          "DejaVu Sans Mono",
+          monospace;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding-right: 12px;
+        cursor: default;
+        white-space: nowrap;
+      }
+      .row:hover {
+        background: var(--panel);
+      }
+      .row.sel {
+        background: var(--accbg);
+      }
+      .tg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: none;
+        padding: 0;
+        min-height: 0;
+        color: var(--mute);
+        cursor: pointer;
+      }
+      .tg svg {
+        transition: transform 0.15s;
+      }
+      .row.closed .tg svg {
+        transform: rotate(-90deg);
+      }
+      .ic {
+        flex: none;
+        width: 16px;
+        height: 16px;
+      }
+      .nm {
+        font-weight: 400;
+      }
+      .dir > .nm {
+        color: var(--dir);
+        font-weight: 600;
+      }
+      .cm {
+        color: var(--mute);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        font-size: 13px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-left: 10px;
+      }
+      .row input {
+        font:
+          14px ui-monospace,
+          "Cascadia Mono",
+          Menlo,
+          Consolas,
+          "DejaVu Sans Mono",
+          monospace;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--acc);
+        border-radius: 5px;
+        padding: 3px 6px;
+        min-width: 12ch;
+      }
+      .row input.ci {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        font-size: 13px;
+        flex: 1;
+        max-width: 40ch;
+      }
+      textarea {
+        width: 100%;
+        min-height: min(72vh, 900px);
+        border: 0;
+        resize: vertical;
+        padding: 14px;
+        font:
+          14px/1.5 ui-monospace,
+          "Cascadia Mono",
+          Menlo,
+          Consolas,
+          "DejaVu Sans Mono",
+          monospace;
+        color: var(--ink);
+        background: var(--bg);
+        border-radius: 0 0 10px 10px;
+      }
+      .help {
+        font-size: 13px;
+        color: var(--mute);
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .help code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+      pre {
+        margin: 0;
+        padding: 14px;
+        overflow: auto;
+        max-height: min(72vh, 900px);
+        font:
+          13.5px/1.45 ui-monospace,
+          "Cascadia Mono",
+          Menlo,
+          Consolas,
+          "DejaVu Sans Mono",
+          monospace;
+      }
+      .ttl {
+        font-weight: 600;
+        font-size: 15px;
+        padding-left: 4px;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--mute);
+        margin-top: 12px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.on {
+        opacity: 1;
+      }
+      .err {
+        color: var(--red);
+        font-size: 13px;
+        padding: 0 12px 8px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tg svg,
+        .toast {
+          transition: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .bar .sep {
+          display: none;
+        }
+        button {
+          padding: 0 9px;
+        }
+        .cm {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="band">
+      <div>
+        <h1>Atlas repository layout</h1>
+        <p>
+          Edit the proposed structure: select a row, then add, rename, comment,
+          move or delete. The tree on the right updates as you go and copies as
+          plain text.
+        </p>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div><b id="nDir">0</b>folders</div>
+        <div><b id="nFile">0</b>files</div>
+      </div>
+    </header>
+    <div class="band">
+      <main>
+        <section class="pane" aria-label="Editor">
+          <div class="bar">
+            <div class="tabs" role="tablist">
+              <button role="tab" id="tabTree" aria-selected="true">Tree</button>
+              <button role="tab" id="tabText" aria-selected="false">
+                Text
+              </button>
+            </div>
+            <span class="sep"></span>
+            <span id="treeTools" style="display: contents">
+              <button id="bDir" title="Add folder">+ Folder</button>
+              <button id="bFile" title="Add file">+ File</button>
+              <button id="bRen" title="Rename (F2)">Rename</button>
+              <button id="bCom" title="Edit comment">Comment</button>
+              <button id="bUp" title="Move up (Alt+↑)">↑</button>
+              <button id="bDn" title="Move down (Alt+↓)">↓</button>
+              <button id="bIn" title="Indent into the folder above (Tab)">
+                Indent
+              </button>
+              <button id="bOut" title="Outdent (Shift+Tab)">Outdent</button>
+              <button id="bDel" class="del" title="Delete (Del)">Delete</button>
+            </span>
+            <span class="grow"></span>
+            <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="bReset" title="Restore the original layout">
+              Reset
+            </button>
+          </div>
+          <div id="treeView">
+            <div
+              class="tree"
+              id="tree"
+              role="tree"
+              tabindex="0"
+              aria-label="Folder tree"
+            ></div>
+          </div>
+          <div id="textView" hidden>
+            <div class="help">
+              Two spaces per level. End a folder with <code>/</code>. Add a
+              comment with <code> # note</code>.
+              <button id="bApply" class="pri" style="margin-left: 6px">
+                Apply text
+              </button>
+            </div>
+            <div class="err" id="err"></div>
+            <textarea
+              id="txt"
+              spellcheck="false"
+              aria-label="Tree as indented text"
+            ></textarea>
+          </div>
+        </section>
+        <section class="pane" aria-label="Preview">
+          <div class="bar">
+            <span class="ttl">Tree output</span>
+            <span class="grow"></span>
+            <button id="bAll">Expand all</button>
+            <button id="bNone">Collapse all</button>
+            <button id="bCopy" class="pri">Copy tree</button>
+          </div>
+          <pre id="out" aria-label="Tree text"></pre>
+        </section>
+      </main>
+      <p class="note">
+        Works offline. Your edits are kept in this browser only. Use Copy tree
+        to share them.
+      </p>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+      {
+        const SEED = `atlas-workspace/
+  .github/ # SPEC-010 (workflows), SPEC-030 (dependabot)
+    workflows/
+  .husky/ # SPEC-105
+  .vscode/
+  agents/
+    README.md
+  docs/
+  specs/
+    README.md # index, build order, global rules
+    000-template.md
+    structure.md
+    structure.html
+    010-github-workflows.md
+    020-docker.md
+    030-dependency-updates.md
+    100-repository.md
+    105-frontend-toolchain.md
+    110-atlas-vue-package.md
+    111-atlas-vue-theme-tokens.md
+    112-atlas-vue-core-utils.md
+    113-atlas-vue-primitive.md
+    114-atlas-vue-locale.md
+    115-atlas-vue-behaviour-composables.md
+    116-atlas-vue-component-families.md
+    117-atlas-vue-static-families.md
+    118-atlas-vue-feature-flags.md
+    119-atlas-vue-access-policy.md
+    120-utils-pure-utils.md
+    130-npm-packages.md
+    135-dotnet-building-blocks.md
+    140-atlas-vue-busy-state.md
+    141-atlas-vue-button-link.md
+    142-atlas-vue-form-field.md
+    143-atlas-vue-text-inputs.md
+    144-atlas-vue-choice-controls.md
+    145-atlas-vue-file-upload.md
+    146-atlas-vue-disclosure.md
+    147-atlas-vue-popover-tooltip.md
+    148-atlas-vue-dialog.md
+    149-atlas-vue-tabs.md
+    150-atlas-vue-toast.md
+    151-atlas-vue-indicator.md
+    152-atlas-vue-navigation.md
+    153-atlas-vue-app-navigation.md
+    154-atlas-vue-route-guards.md
+    155-atlas-vue-schema-builder.md
+    156-atlas-vue-form-builder.md
+    157-atlas-vue-plugin.md
+    158-atlas-vue-storybook.md
+    160-admin-portal-session.md
+    161-admin-portal-tenants.md
+    162-admin-portal-tenant-presentation.md
+    163-admin-portal-flags.md
+    170-docs-portal.md
+    200-api-gateway.md
+    210-auth-service.md
+    220-rest-api.md
+    225-secure-transport.md
+    230-grpc.md
+    240-gke-platform.md
+    250-mtls.md
+    260-flag-evaluation.md
+    261-flag-evaluation-rpc.md
+    262-tenant-config-read.md
+    263-appearance-ops-tool.md
+    264-tenant-settings-writer.md
+    265-gateway-flags-config-routes.md
+  infra/
+    .env
+    .env.example
+    gcp/
+      bootstrap-ci.sh # SPEC-240: CI identities, after GitHub environments are verified
+      cloudbuild/
+        build.yaml # SPEC-020: release image build
+      terraform/ # SPEC-240, SPEC-250 (cas.tf); keeps its own AGENTS.md
+      gke/ # Google Kubernetes Engine only
+        README.md
+        manifests/ # SPEC-240
+          namespace.yaml
+          api-gateway.yaml
+          auth-service.yaml
+        mesh/ # SPEC-250
+          cas-issuer.yaml
+          istio-system-quota.yaml
+          mesh-policy.yaml
+        install-mesh.sh # SPEC-250
+        deploy.sh # SPEC-240
+        verify.sh # SPEC-250
+  apps/
+    atlas-services/
+      proto/ # SPEC-230
+        buf.yaml
+        buf.gen.yaml
+        atlas/
+          auth/
+            v1/
+              auth.proto
+          featureflag/
+            v1/
+              featureflag.proto
+      building-blocks/ # .NET, SPEC-135
+        Atlas.Auth.Contracts/ # transitional, see SPEC-135
+        Atlas.TenantSettings.Contracts/ # transitional, see SPEC-135
+        Atlas.Data/
+        Atlas.Data.Abstractions/
+        Atlas.Data.InMemory/
+        Atlas.Data.MongoDb/
+        Atlas.Data.Tests/
+        Atlas.Data.Contracts.Tests/
+      api-gateway/ # Node.js, SPEC-200, SPEC-220, SPEC-225, SPEC-265
+        Dockerfile
+        package.json
+        package-lock.json
+      auth-service/ # .NET, SPEC-210
+        Dockerfile
+      feature-flag-service/ # .NET
+        Dockerfile
+        src/ # SPEC-260, SPEC-261, SPEC-262, SPEC-264
+        ops/ # SPEC-263
+        tests/
+      scripts/
+      docker-compose.yml
+    atlas-monorepo/ # SPEC-105, SPEC-130
+      admin-portal/ # SPEC-160 to SPEC-163
+        Dockerfile
+        nginx.conf.template
+      docs-portal/ # SPEC-170
+        Dockerfile
+        nginx.conf.template
+      storybook-vue/ # SPEC-158
+      packages/
+        libs/
+          atlas-vue/ # SPEC-110 to SPEC-119, SPEC-140 to SPEC-157
+        utils/
+          pure-utils/ # SPEC-120
+      tools/
+        eslint-rules/
+      .env
+      .env.example
+      .prettierignore
+      .prettierrc.json
+      LICENSE
+      README.md
+      eslint.config.js
+      nx.json
+      package.json
+      package-lock.json
+      docker-compose.yml
+  AGENTS.md # agent rules (SPEC-100)
+  .gitignore
+  README.md`;
+        const KEY = "atlas-layout-tree-v6";
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        let seq = 0;
+        const uid = () => "n" + ++seq;
+        function parse(t) {
+          const root = { id: "root", n: "", k: [] };
+          const st = [{ d: -1, node: root }];
+          for (const raw of t.replace(/\t/g, "  ").split("\n")) {
+            if (!raw.trim() || raw.trim().startsWith("#")) continue;
+            const d = Math.floor(raw.match(/^ */)[0].length / 2);
+            let s = raw.trim(),
+              c = "";
+            const h = s.indexOf(" #");
+            if (h >= 0) {
+              c = s.slice(h + 2).trim();
+              s = s.slice(0, h).trim();
+            }
+            const dir = s.endsWith("/");
+            const node = { id: uid(), n: dir ? s.replace(/\/+$/, "") : s, c };
+            if (dir) {
+              node.k = [];
+              node.o = true;
+            }
+            while (st.length > 1 && st[st.length - 1].d >= d) st.pop();
+            st[st.length - 1].node.k.push(node);
+            if (dir) st.push({ d, node });
+          }
+          return root;
+        }
+        function toText(nodes, d = 0, out = []) {
+          for (const x of nodes) {
+            out.push(
+              "  ".repeat(d) +
+                x.n +
+                (x.k ? "/" : "") +
+                (x.c ? " # " + x.c : ""),
+            );
+            if (x.k) toText(x.k, d + 1, out);
+          }
+          return out;
+        }
+        function toAscii(root) {
+          const rows = [];
+          const walk = (ns, p) =>
+            ns.forEach((x, i) => {
+              const last = i === ns.length - 1;
+              rows.push([
+                p + (last ? "└── " : "├── ") + x.n + (x.k ? "/" : ""),
+                x.c,
+              ]);
+              if (x.k) walk(x.k, p + (last ? "    " : "│   "));
+            });
+          for (const top of root.k) {
+            rows.push([top.n + (top.k ? "/" : ""), top.c]);
+            if (top.k) walk(top.k, "");
+          }
+          const w =
+            Math.min(
+              46,
+              Math.max(0, ...rows.filter((r) => r[1]).map((r) => r[0].length)),
+            ) + 2;
+          return rows
+            .map(([s, c]) => (c ? s.padEnd(w) + "# " + c : s))
+            .join("\n");
+        }
+        function relink(n) {
+          n.id = n.id || uid();
+          if (n.k) n.k.forEach(relink);
+          return n;
+        }
+        let root,
+          sel = null,
+          undo = [];
+        try {
+          const s = localStorage.getItem(KEY);
+          if (s) {
+            root = JSON.parse(s);
+            let m = 0;
+            (function f(n) {
+              const v = +String(n.id).slice(1);
+              if (v > m) m = v;
+              (n.k || []).forEach(f);
+            })(root);
+            seq = m;
+            relink(root);
+          }
+        } catch (e) {
+          root = null;
+        }
+        if (!root || !Array.isArray(root.k)) root = parse(SEED);
+        function save() {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(root));
+          } catch (e) {}
+        }
+        function snap() {
+          undo.push(JSON.stringify(root));
+          if (undo.length > 100) undo.shift();
+          $("bUndo").disabled = false;
+        }
+        function find(id, n = root, parent = null) {
+          if (n.id === id) return { node: n, parent };
+          for (const c of n.k || []) {
+            const r = find(id, c, n);
+            if (r) return r;
+          }
+          return null;
+        }
+        function count(n, a = { d: 0, f: 0 }) {
+          for (const c of n.k || []) {
+            c.k ? a.d++ : a.f++;
+            count(c, a);
+          }
+          return a;
+        }
+        const ICD =
+          '<svg class="ic" viewBox="0 0 16 16"><path d="M1.5 3.5h5l1.5 1.5h6.5v8h-13z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.2"/></svg>';
+        const ICF =
+          '<svg class="ic" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+        const CHV =
+          '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+        function visible(n = root, out = []) {
+          for (const c of n.k || []) {
+            out.push(c);
+            if (c.k && c.o) visible(c, out);
+          }
+          return out;
+        }
+        function render() {
+          const html = [];
+          const walk = (ns, d) => {
+            for (const x of ns) {
+              html.push(
+                `<div class="row${x.k ? " dir" : ""}${x.k && !x.o ? " closed" : ""}${x.id === sel ? " sel" : ""}" role="treeitem" data-id="${esc(x.id)}" aria-selected="${x.id === sel}"${x.k ? ` aria-expanded="${!!x.o}"` : ""} style="padding-left:${8 + d * 18}px">${x.k ? `<button class="tg" data-t="1" tabindex="-1" aria-label="Toggle">${CHV}</button>` : '<span class="tg"></span>'}${x.k ? ICD : ICF}<span class="nm">${esc(x.n)}${x.k ? "/" : ""}</span>${x.c ? `<span class="cm"># ${esc(x.c)}</span>` : ""}</div>`,
+              );
+              if (x.k && x.o) walk(x.k, d + 1);
+            }
+          };
+          walk(root.k, 0);
+          $("tree").innerHTML = html.join("");
+          $("out").textContent = toAscii(root);
+          const c = count(root);
+          $("nDir").textContent = c.d;
+          $("nFile").textContent = c.f;
+          const s = sel && find(sel);
+          const has = !!s;
+          for (const b of ["bRen", "bCom", "bUp", "bDn", "bIn", "bOut", "bDel"])
+            $(b).disabled = !has;
+          if (has) {
+            const sib = s.parent.k,
+              i = sib.indexOf(s.node);
+            $("bUp").disabled = i === 0;
+            $("bDn").disabled = i === sib.length - 1;
+            $("bIn").disabled = !(i > 0 && sib[i - 1].k);
+            $("bOut").disabled = s.parent === root;
+          }
+          $("bUndo").disabled = !undo.length;
+          const r = $("tree").querySelector(".sel");
+          if (r) r.scrollIntoView({ block: "nearest" });
+        }
+        function change(fn) {
+          snap();
+          fn();
+          save();
+          render();
+        }
+        function toast(m) {
+          const t = $("toast");
+          t.textContent = m;
+          t.classList.add("on");
+          clearTimeout(toast.h);
+          toast.h = setTimeout(() => t.classList.remove("on"), 1600);
+        }
+        function add(dir) {
+          const s = sel && find(sel);
+          const node = { id: uid(), n: dir ? "new-folder" : "new-file", c: "" };
+          if (dir) {
+            node.k = [];
+            node.o = true;
+          }
+          change(() => {
+            if (!s) root.k.push(node);
+            else if (s.node.k) {
+              s.node.o = true;
+              s.node.k.push(node);
+            } else {
+              const a = s.parent.k;
+              a.splice(a.indexOf(s.node) + 1, 0, node);
+            }
+            sel = node.id;
+          });
+          edit("n");
+        }
+        function edit(field) {
+          const s = sel && find(sel);
+          if (!s) return;
+          const row = $("tree").querySelector(`[data-id="${CSS.escape(sel)}"]`);
+          if (!row) return;
+          const inp = document.createElement("input");
+          inp.value = field === "n" ? s.node.n : s.node.c;
+          inp.className = field === "c" ? "ci" : "";
+          inp.setAttribute("aria-label", field === "n" ? "Name" : "Comment");
+          const tgt =
+            field === "n"
+              ? row.querySelector(".nm")
+              : row.querySelector(".cm") ||
+                row.appendChild(document.createElement("span"));
+          tgt.replaceWith(inp);
+          inp.focus();
+          inp.select();
+          let done = false;
+          const commit = (ok) => {
+            if (done) return;
+            done = true;
+            let v = inp.value.trim();
+            if (field === "n") v = v.replace(/\/+$/, "");
+            if (
+              ok &&
+              (field === "c" || v) &&
+              v !== (field === "n" ? s.node.n : s.node.c)
+            )
+              change(() => {
+                s.node[field] = v;
+              });
+            else render();
+            $("tree").focus();
+          };
+          inp.addEventListener("keydown", (e) => {
+            e.stopPropagation();
+            if (e.key === "Enter") commit(true);
+            if (e.key === "Escape") commit(false);
+          });
+          inp.addEventListener("blur", () => commit(true));
+        }
+        function move(dirn) {
+          const s = find(sel);
+          const a = s.parent.k,
+            i = a.indexOf(s.node),
+            j = i + dirn;
+          if (j < 0 || j >= a.length) return;
+          change(() => {
+            [a[i], a[j]] = [a[j], a[i]];
+          });
+        }
+        function indent() {
+          const s = find(sel);
+          const a = s.parent.k,
+            i = a.indexOf(s.node);
+          if (i < 1 || !a[i - 1].k) return;
+          change(() => {
+            a.splice(i, 1);
+            a[i - 1].k.push(s.node);
+            a[i - 1].o = true;
+          });
+        }
+        function outdent() {
+          const s = find(sel);
+          if (s.parent === root) return;
+          const g = find(s.parent.id).parent;
+          change(() => {
+            s.parent.k.splice(s.parent.k.indexOf(s.node), 1);
+            g.k.splice(g.k.indexOf(s.parent) + 1, 0, s.node);
+          });
+        }
+        function del() {
+          const s = find(sel);
+          if (!s) return;
+          const a = s.parent.k,
+            i = a.indexOf(s.node);
+          change(() => {
+            a.splice(i, 1);
+            sel =
+              (a[i] || a[i - 1] || (s.parent !== root ? s.parent : null))?.id ||
+              null;
+          });
+          toast("Deleted. Undo brings it back.");
+        }
+        function setAll(o) {
+          (function f(n) {
+            for (const c of n.k || [])
+              if (c.k) {
+                c.o = o;
+                f(c);
+              }
+          })(root);
+          save();
+          render();
+        }
+        async function copy(text, msg) {
+          try {
+            await navigator.clipboard.writeText(text);
+            toast(msg);
+          } catch (e) {
+            const r = document.createRange();
+            r.selectNodeContents($("out"));
+            const w = getSelection();
+            w.removeAllRanges();
+            w.addRange(r);
+            toast("Selected. Press Ctrl+C or ⌘C to copy.");
+          }
+        }
+        $("tree").addEventListener("click", (e) => {
+          const row = e.target.closest(".row");
+          if (!row) return;
+          const id = row.dataset.id;
+          if (e.target.closest("[data-t]")) {
+            const n = find(id).node;
+            n.o = !n.o;
+            save();
+          }
+          sel = id;
+          render();
+        });
+        $("tree").addEventListener("dblclick", (e) => {
+          const row = e.target.closest(".row");
+          if (!row || e.target.closest("[data-t]")) return;
+          sel = row.dataset.id;
+          render();
+          edit(e.target.closest(".cm") ? "c" : "n");
+        });
+        $("tree").addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === "z") {
+            e.preventDefault();
+            doUndo();
+            return;
+          }
+          const vis = visible();
+          let i = vis.findIndex((x) => x.id === sel);
+          const cur = vis[i];
+          if (e.altKey && e.key === "ArrowUp" && cur) {
+            e.preventDefault();
+            move(-1);
+            return;
+          }
+          if (e.altKey && e.key === "ArrowDown" && cur) {
+            e.preventDefault();
+            move(1);
+            return;
+          }
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            sel = (vis[i + 1] || vis[0] || {}).id || null;
+            render();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            sel = (vis[i - 1] || vis[vis.length - 1] || {}).id || null;
+            render();
+          } else if (e.key === "ArrowRight" && cur?.k) {
+            e.preventDefault();
+            cur.o = true;
+            save();
+            render();
+          } else if (e.key === "ArrowLeft" && cur) {
+            e.preventDefault();
+            if (cur.k && cur.o) {
+              cur.o = false;
+              save();
+            } else {
+              const p = find(cur.id).parent;
+              if (p !== root) sel = p.id;
+            }
+            render();
+          } else if (e.key === "F2" && cur) {
+            e.preventDefault();
+            edit("n");
+          } else if ((e.key === "Delete" || e.key === "Backspace") && cur) {
+            e.preventDefault();
+            del();
+          } else if (e.key === "Tab" && cur) {
+            e.preventDefault();
+            e.shiftKey
+              ? !$("bOut").disabled && outdent()
+              : !$("bIn").disabled && indent();
+          }
+        });
+        function doUndo() {
+          if (!undo.length) return;
+          root = JSON.parse(undo.pop());
+          if (sel && !find(sel)) sel = null;
+          save();
+          render();
+          syncText();
+        }
+        $("bDir").onclick = () => add(true);
+        $("bFile").onclick = () => add(false);
+        $("bRen").onclick = () => edit("n");
+        $("bCom").onclick = () => edit("c");
+        $("bUp").onclick = () => move(-1);
+        $("bDn").onclick = () => move(1);
+        $("bIn").onclick = indent;
+        $("bOut").onclick = outdent;
+        $("bDel").onclick = del;
+        $("bUndo").onclick = doUndo;
+        $("bReset").onclick = () => {
+          change(() => {
+            seq = 0;
+            root = parse(SEED);
+            sel = null;
+          });
+          syncText();
+          toast("Original layout restored. Undo reverts.");
+        };
+        $("bAll").onclick = () => setAll(true);
+        $("bNone").onclick = () => setAll(false);
+        $("bCopy").onclick = () => copy(toAscii(root), "Tree copied.");
+        function syncText() {
+          $("txt").value = toText(root.k).join("\n");
+        }
+        function tab(t) {
+          const tree = t === "tree";
+          $("tabTree").setAttribute("aria-selected", tree);
+          $("tabText").setAttribute("aria-selected", !tree);
+          $("treeView").hidden = !tree;
+          $("textView").hidden = tree;
+          $("treeTools").style.display = tree ? "contents" : "none";
+          if (!tree) {
+            syncText();
+            $("err").textContent = "";
+          }
+        }
+        $("tabTree").onclick = () => tab("tree");
+        $("tabText").onclick = () => tab("text");
+        $("bApply").onclick = () => {
+          const t = $("txt").value;
+          if (!t.trim()) {
+            $("err").textContent = "The text is empty, so nothing was applied.";
+            return;
+          }
+          const r = parse(t);
+          if (!r.k.length) {
+            $("err").textContent = "No folders or files found.";
+            return;
+          }
+          change(() => {
+            root = r;
+            sel = null;
+          });
+          $("err").textContent = "";
+          toast("Text applied. Undo reverts.");
+        };
+        render();
+      }
+    </script>
+  </body>
+</html>
