@@ -2,6 +2,8 @@
 
 Use this map to find prior tests, then re-run the relevant scenarios against the revision being reviewed. A test location is a starting point. It does not prove that the current implementation satisfies a rule.
 
+For file-by-file provenance, rule changes and unresolved review findings, use the [consolidation review](review/README.md).
+
 ## Provenance
 
 The [previous documentation tree](https://github.com/prismatic-tuna/atlas-specs/tree/f1012942581b86bbce4704dfa8528166e99abad8) contains the original evidence, plans, images and alternative designs. It was collected from [atlas-monorepo at ee5f804](https://github.com/prismatic-tuna/atlas-monorepo/tree/ee5f80433abf3c1a4f13f65569a9a7c1af1c2aba). The static product review inside that collection used [a5450f3](https://github.com/prismatic-tuna/atlas-monorepo/tree/a5450f3765ec9b7ad77e46a852a12a47a42aa769). These revisions serve different purposes.

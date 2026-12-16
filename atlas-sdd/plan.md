@@ -27,22 +27,101 @@ The [capability index](README.md) owns the target. This plan connects it to the 
 
 ## Boundaries
 
+Read the system in three views. The first shows **who owns each decision**, the second shows **how workloads trust one another**, and the third shows **how a change reaches the private cluster**. These are design boundaries. The evidence below limits what we can claim about a running environment.
+
+### 1. Product and data
+
 ```mermaid
-flowchart LR
-    Portal["Admin portal"] -->|HTTPS + device proof| Gateway
-    Gateway -->|identity and membership| Auth
-    Gateway -->|scoped reads| Reader["Flag and config host"]
-    Reader -->|public signing keys| Auth
-    Auth -->|identity writes| Platform[("Platform data")]
-    Reader -->|membership and plan reads| Platform
-    Reader -->|admitted reads| Tenant[("Tenant settings")]
-    Operator["Authorized operator"] --> Writer["Writer or media command"]
-    Writer -->|fenced change and audit| Tenant
-    Writer -->|published media| Platform
-    Lifecycle["Lifecycle owner"] -->|plan and registry| Platform
+flowchart TB
+    Member["Member browser"] --> Portal["Admin portal"]
+    Vue["Atlas Vue + portable utilities"] -.-> Portal
+    Vue -.-> Stories["Storybook and UI tests"]
+    Reviewer["Reader"] --> Docs["Docs portal · product history"]
+    Portal -->|"Same-origin HTTPS · cookie + device proof"| Gateway["API gateway"]
+    Portal -->|"Public logo by digest"| Gateway
+    Gateway -->|"Session, replay markers and locks"| Sessions[("Memory or Redis")]
+    Gateway -->|"Auth gRPC"| Auth["Auth service"]
+    Gateway -->|"Scoped gRPC · integrated only"| Reader["Flag and config reader"]
+    Reader -->|"GetJwks · requires separate grant"| Auth
+    Auth -->|"Users, devices, refresh families, memberships"| Platform[("Platform database")]
+    Reader -->|"Membership, plan, flags, published assets"| Platform
+    Reader -->|"After admission"| Tenant[("Tenant database")]
+    Operator["Verified operator"] --> Writer["Settings writer or media command"]
+    Writer -->|"Fenced change and audit"| Tenant
+    Writer -->|"Publication and reference counts"| Platform
+    Lifecycle["Lifecycle owner"] -->|"Registry and activation plan"| Platform
+    Lifecycle -->|"Provision, adopt and migrate"| Tenant
 ```
 
-The portal owns presentation. An account may have zero memberships. Only the server can authorize data. Auth decides account and device identity. The gateway holds session material. A shared reader keeps flag evaluation and configuration under one admission policy. A separate writer avoids giving the reader mutation privileges. No public settings mutation API or public enrollment flow follows from the internal contracts.
+- **Account.** The browser retains its non-exportable device key. The gateway holds tokens and the user receives an opaque cookie. Auth checks the user and device. Live membership precedes tenant exchange. An empty membership list still permits logout.
+- **Integrated.** The reader verifies the dedicated audience, current roles and tenant admission. A fresh revision is required for a flag cache hit. A matching config ETag never bypasses authorization. The portal discards superseded results. Only published logo bytes are public. The reader has no settings-write RPC.
+- **Persistence.** Single-process Memory fixtures lose state on restart. Separate Auth and reader processes need shared platform data and a matching activation plan. Persistent sessions need atomic logout handoff and recoverable revocation work. Redis requires TLS off loopback. Mesh evidence for gRPC says nothing about Redis or Mongo transport, access grants or backups.
+- **Presentation.** Public documentation and component stories make no claim of backend readiness. Do not infer public ingress for the admin portal or services from this application view.
+
+### 2. Workload trust and certificate issuance
+
+```mermaid
+flowchart TB
+    subgraph Mesh["Private GKE · atlas namespace · Istio CNI · STRICT and default deny"]
+        subgraph GW["Gateway pod"]
+          G["Gateway process"] -->|"Loopback h2c"| GE["Envoy · gateway identity"]
+        end
+        subgraph AU["Auth pod"]
+          AE["Envoy · Auth identity"] -->|"Loopback h2c"| A["Auth process · user checks"]
+        end
+        GE -->|"mTLS · peer SPIFFE ID and exact gRPC method"| AE
+    end
+    subgraph Issuance["Certificate issuance · separate from application traffic"]
+        CSR["istio-csr"] -->|"CertificateRequest"| CM["cert-manager"]
+        CM --> Issuer["GoogleCASIssuer controller"]
+        Issuer -->|"Workload Identity · pool requester"| CAS[("Google CAS · atlas-mesh pool and root")]
+    end
+    GE -. "Workload CSR" .-> CSR
+    AE -. "Workload CSR" .-> CSR
+    CSR -. "Signed chain via local SDS" .-> GE
+    CSR -. "Signed chain via local SDS" .-> AE
+    Trust["Approved public root bundle"] -.-> GE
+    Trust -.-> AE
+    Control["istiod · built-in CA disabled"] -. "Routing and policy" .-> GE
+    Control -. "Routing and policy" .-> AE
+```
+
+A workload generates its key locally. Its certificate signing request goes through istio-csr and cert-manager to the Google Certificate Authority Service (CAS) issuer. The local workload process responsible for certificates delivers the signed chain and key to Envoy through the Secret Discovery Service (SDS). The CA private key stays in CAS. The public trust bundle must match the approved root set independently of issuance.
+
+On the request path, both peers authenticate with short-lived certificates. Auth's proxy enforces caller identity and exact RPC path. Auth still verifies application credentials and tenant scope as applicable. For example, an allowed gateway can reach GetMe yet receive UNAUTHENTICATED for a missing JWT. A caller without the workload grant must fail at the proxy before Auth handles the request.
+
+The diagram shows the **account pair**. The integrated target needs two additional, independently authorized edges. Neither is implied by the ten Auth methods.
+
+| Caller → destination | Required scope | Release condition |
+| --- | --- | --- |
+| Gateway → Auth | Exact ten methods in [R-250-4](openspec/specs/cloud-platform/spec.md#rules-250) on the Auth workload port | Verify the identity, method and application outcome for every path. |
+| Gateway → reader | FeatureFlagService Evaluate and GetRevision, TenantConfigService GetConfig and GetPublishedLogo | Review the reader workload identity, port and exact methods. Deny any other caller or method. No deployment of the reader is established by the account smoke run. |
+| Reader → Auth | GetJwks only | Block integrated mesh promotion until this narrow grant is approved and negative tests deny account methods. |
+
+The imported private pair uses synthetic Development data, one replica per service and no public ingress. The earlier [smoke report](evidence.md#evidence-still-needed) sampled certificate and RPC behavior. The [standing acceptance gates](openspec/specs/cloud-platform/spec.md#standing-acceptance) remain unproven. Production requires independent approval, including evidence that gateway and Auth support the selected loopback transport safely.
+
+### 3. Delivery and control
+
+```mermaid
+flowchart TB
+    PR["Pull request"] --> CI["Hosted CI · isolated fixtures"]
+    CI --> Review["Review and main"]
+    Review --> Plan["gke-plan · read-only plan and hash"]
+    WIF["GitHub OIDC → Google Workload Identity Federation"] -.-> Plan
+    WIF -.-> Deploy["gke-production · re-plan and compare"]
+    Plan -->|"Manual owner approval"| Deploy
+    Deploy --> TF["Single Terraform owner · GCS state"]
+    TF --> Cluster["Private GKE, network, IAM and CAS"]
+    Deploy --> Build["Cloud Build"]
+    Build --> Registry["Artifact Registry · digest"]
+    Registry --> Work["Workloads after mesh policy"]
+    Cluster --> Work
+    Work --> Checks["Verify identities, probes and RPCs"]
+```
+
+CI federation binds repository and environment to separate planner and deployer identities. Kubernetes service accounts identify workloads. The certificate issuer has a distinct pool grant. None of those identities confers tenant access. Terraform provisioning alone cannot confirm that sidecars are injected, policies apply, certificates renew or requests succeed.
+
+**Hold points.** Resolve bootstrap authority before any live mutation. Do not let the old and new Terraform roots write the same state. Confirm digest, workload identity, injection, readiness and rollback independently. Approval of an infrastructure change never authorizes production traffic. See the [source review](review/README.md) for the evidence and outstanding decisions.
 
 ## Order of work
 
@@ -69,6 +148,7 @@ These choices require review before a conflicting implementation changes. They e
 | Browser proof | Follow the documented v1 canonical origin and path, with body hash only for a body. Preserve directly loadable published logo URLs as a narrow public exception to the older universal proof rule. | Security review before changing protection. Verify rejected replay and a fresh browser image load. Never reuse the exception for config. |
 | Session versus flag failure | Account and current config authentication failure ends local access. A flag-only denial clears flags and allows one eligibility recheck because it uses a distinct audience. | Verify both responses under current and superseded generations. A display flag never grants permission. |
 | Tenant cache | Permit only transient verified presentation and current flag state. Keep preference IDs separately. | A repeated tenant ID cannot accept an older epoch's response or validator. |
+| Client error taxonomy | The portable request guide and strict GraphQL case require `graphql`, absent from the prior closed list. Use the guide’s `graphql`, `decode` and `config` discriminants in the draft. | B06 must verify public types, decoders, partial results and existing consumers before retiring any `parse` or `protocol` handling. |
 | Gateway errors and deadlines | Preserve the historical wire shape as a fixture. Target structured errors require consumer migration. Use the two-second Auth deadline and separate evaluation and config budgets. | Block the switch until old and new clients pass agreed boundary tests. Verify deadline, saturation and ambiguous refresh independently. |
 | Deployment scope | Group 215 is reconstructed from the surviving plan, contracts, analysis and six checks. Its source pointer had no destination. A private Development pair does not imply integrated or production availability. | Platform owner confirms scope, health protocols, explicit cluster context and the cutover before rollout. |
 | Mesh and reader | The gateway-only Auth policy cannot serve a reader that requests signing keys. Keep integrated promotion blocked pending a narrowly scoped reader path. | Confirm precise workload and allowed method. Deny all other caller and method combinations. Preserve production startup guards until verified. |

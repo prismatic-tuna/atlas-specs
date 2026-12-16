@@ -16,7 +16,7 @@ Provide portable request and branding utilities without framework dependencies.
 
 - **R-120-1** The package MUST be ESM-only, `sideEffects: false`, with exports `.`, `./branding`, `./request`, `./request/rest`, `./request/graphql`, `./request/secure`, `./request/testing`.
 - **R-120-2** No entry point MAY import Vue, Node built-ins, or anything that is not available in both modern browsers and Node 24. `./request/secure` MAY require Web Crypto and IndexedDB and MUST fail with a typed error where they are missing.
-- **R-120-3** Every request MUST go through the middleware chain `(ctx, next) => Promise<EngineResult>` and MUST fail only with `RequestError`, whose `kind` is one of a closed set (network, timeout, http, parse, aborted, protocol).
+- **R-120-3** Every request MUST go through the middleware chain `(ctx, next) => Promise<EngineResult>` and MUST fail only with `RequestError`, whose `kind` is one of `network`, `timeout`, `http`, `aborted`, `graphql`, `decode` or `config`. Preserve the public client discriminants. An unclaimed target is a configuration failure.
 - **R-120-4** `./request/secure` MUST hold a non-extractable device key in IndexedDB, sign a fresh ES256 proof over method and external origin plus pathname, and include the hash of the exact transmitted bytes only for a request with a body. Encrypt each body with a fresh AES-256-GCM key wrapped with RSA-OAEP-256.
 - **R-120-5** `./branding` MUST be a pure function that accepts untrusted input and returns only allow-listed fields and values; the same function is used by the api-gateway.
 - **R-120-6** `./request/testing` MUST provide an in-memory engine so consumers can test without a network.
@@ -98,3 +98,14 @@ _Verification_ — lint rule in `apps/atlas-monorepo/`
 - **GIVEN** a successful response containing object data and a valid nonempty errors list
 - **WHEN** partial mode is disabled
 - **THEN** the engine raises a graphql request error.
+
+#### Scenario: AC-WIRE-PARTIAL — Partial mode requires data
+
+- **GIVEN** partial GraphQL results are enabled
+- **WHEN** a response contains only errors without data
+- **THEN** the request still fails with kind `graphql`. With valid data and errors it returns both and applies any decoder to the data.
+
+#### Scenario: AC-WIRE-CONFIG — Missing request engine
+
+- **WHEN** no registered engine accepts the request target
+- **THEN** the client returns a `config` failure without sending a network request.
