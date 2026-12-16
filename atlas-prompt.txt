@@ -1,0 +1,694 @@
+Atlas — Specification-Driven Development Reconstruction
+=======================================================
+
+1. Objective
+------------
+
+Analyze the entire original documentation collection in the repository at
+https://github.com/prismatic-tuna/atlas-specs and reconstruct a clean,
+comprehensive, human-readable, standalone Specification-Driven Development
+(SDD) system for Atlas.
+
+The existing repository contains approximately 840 original documentation
+files accumulated through multiple design iterations, specifications,
+research activities, implementation plans and architectural reviews.
+
+Your responsibility is to consolidate this knowledge into a coherent
+engineering specification that enables a development team to build Atlas
+from an empty repository to a complete production-ready system.
+
+This is a specification reconstruction and architecture reconciliation
+exercise. Simple summarization, reformatting or file reduction is
+insufficient.
+
+
+2. Critical instructions
+------------------------
+
+- Read and analyze the entire original documentation collection.
+- Completely exclude codex-specs/ from your analysis. It contains a previous
+  AI-generated solution that will be evaluated separately.
+- Preserve the original author's design intent, architectural decisions,
+  technical requirements and implementation constraints.
+- Preserve the original UI designs and visual references.
+- Do not assume that OpenSpec represents the complete requirements.
+- Do not invent requirements to fill missing information.
+- Do not introduce unnecessary architectural complexity.
+- Do not optimize for the smallest possible number of files.
+- Do not generate application source code.
+- Do not modify or delete the original documentation.
+- Do not include AI agents, skills, prompts or agent operating instructions
+  in the resulting SDD.
+- Do not push changes without my explicit permission.
+
+Create all new deliverables inside a new folder named atlas-sdd/.
+
+
+3. Source material
+------------------
+
+Analyze all relevant documentation, including the following sources.
+
+  specs/
+    Original engineering specifications and build dependencies.
+
+  specs/structure.md
+    Author-defined target repository structure.
+
+  specs/structure.html
+    Interactive source structure design.
+
+  specs/README.md
+    Original build order and specification conventions.
+
+  .specify/features/
+    Feature plans, research, contracts, tasks and data models.
+
+  .specify/memory/
+    Engineering principles and architectural constraints.
+
+  docs/components/
+    Detailed UI component specifications.
+
+  docs/components/images/
+    Original visual design boards and component states.
+
+  docs/as-is/
+    Existing behavior, architecture and implementation evidence.
+
+  docs/to-be/
+    Proposed architecture, decisions and modernization plans.
+
+  docs/analysis/
+    Technical findings, discrepancies and architectural analysis.
+
+  docs/
+    Authentication, data access, state management, localization, policies
+    and other domain guides.
+
+  apps/
+    Application-specific documentation.
+
+  packages/
+    Shared libraries and package design.
+
+  proto/
+    Service communication contracts.
+
+  openspec/
+    Additional requirements, scenarios and change proposals.
+
+  infra/
+    Infrastructure decisions, security requirements and operational
+    constraints.
+
+  reports/
+    Historical findings and supporting evidence.
+
+  MONOREPO.md
+    Original project overview and engineering conventions.
+
+Explore any additional relevant files discovered during analysis.
+
+Every source category must be considered. No individual framework or
+directory automatically takes precedence over the others.
+
+
+4. Phase one — Understand the original system
+---------------------------------------------
+
+Before writing the new specifications, establish a complete understanding
+of Atlas.
+
+Determine the following.
+
+- What Atlas is intended to become.
+- What problems it solves.
+- What products and applications belong to the platform.
+- Which architectural decisions were explicitly made.
+- Which decisions remain proposals.
+- What already exists versus what is intended for the rebuilt system.
+- How the original author organized the source code.
+- How the UI design system was defined.
+- How applications, services, libraries and infrastructure interact.
+- Which dependencies determine implementation order.
+- Which requirements conflict across documentation generations.
+- Which requirements are missing or incomplete.
+
+Distinguish between historical implementation, approved design, target
+requirements, experimental proposals and unresolved decisions.
+
+When sources conflict, explain the conflict, supporting evidence,
+recommended resolution and implications. Do not silently select an
+interpretation.
+
+
+5. Phase two — Reconstruct the architecture
+-------------------------------------------
+
+Establish the complete system design before creating any sprint or
+delivery plan.
+
+Product architecture
+
+- Product vision and scope
+- Application boundaries
+- User types and responsibilities
+- Functional capabilities
+- Domain boundaries
+- System context
+- External dependencies
+- Non-functional requirements
+
+Technical architecture
+
+- Technology stack and version requirements
+- Frontend architecture
+- Backend architecture
+- Shared libraries
+- API gateway
+- Service communication
+- Data architecture
+- Authentication and authorization
+- Multi-tenancy
+- Feature management
+- Configuration management
+- Security architecture
+- Deployment architecture
+- Observability and recovery
+
+Explain why each major technology and architectural boundary exists.
+
+Architecture diagrams
+
+Provide accurate, readable diagrams covering the following areas.
+
+- System context
+- Application and service boundaries
+- Package dependencies
+- Source code organization
+- Data ownership
+- Authentication lifecycle
+- Tenant selection
+- Feature evaluation
+- Configuration retrieval
+- Service-to-service communication
+- Certificate trust and renewal
+- Deployment topology
+
+Use Mermaid where appropriate.
+
+Every relationship must be supported by evidence from the source
+documentation or clearly identified as a proposed decision.
+
+Avoid creating a single oversimplified request-flow diagram that conflates
+independent responsibilities.
+
+
+6. Phase three — Restore the original source structure
+------------------------------------------------------
+
+The original source structure is a primary architectural requirement.
+
+Start with specs/structure.md, specs/structure.html, specs/100-repository.md
+and the related architectural decisions.
+
+Reconstruct the intended workspace, including the originally defined
+separation between the following areas.
+
+atlas-workspace/
+├── apps/
+│   ├── atlas-services/
+│   │   ├── proto/
+│   │   ├── building-blocks/
+│   │   ├── api-gateway/
+│   │   ├── auth-service/
+│   │   ├── feature-flag-service/
+│   │   └── scripts/
+│   └── atlas-monorepo/
+│       ├── packages/
+│       └── ...
+├── docs/
+├── specs/
+└── ...
+
+This outline is illustrative. Recover the complete structure from the
+original sources.
+
+For each significant directory and package, define the following.
+
+- Purpose
+- Responsibilities
+- Ownership
+- Public interfaces
+- Allowed dependencies
+- Prohibited dependencies
+- Naming conventions
+- Configuration ownership
+- Build and testing responsibilities
+- Reasons for its placement
+
+Document how to initialize the workspace from scratch, including
+toolchains, package management, dependency boundaries, shared
+configurations, build systems and quality checks.
+
+Preserve the original architecture unless a change is justified and
+explicitly documented.
+
+
+7. Phase four — Reconstruct the complete UI design system
+---------------------------------------------------------
+
+This is a critical requirement.
+
+The repository contains original UI specifications, component design
+boards, visual states, design tokens and interaction definitions.
+Recover and preserve them.
+
+Design foundations
+
+- Design principles
+- Visual language
+- Color system
+- Typography
+- Spacing
+- Sizing
+- Borders and radii
+- Elevation and shadows
+- Motion and transitions
+- Design tokens
+- CSS architecture
+- Theme customization
+- Tenant branding
+- Responsive behavior
+- Accessibility
+- Internationalization
+- Right-to-left support
+
+Extract actual values and conventions wherever documented. Clearly
+identify missing values.
+
+Component specifications
+
+Review every original component guide and inspect every associated visual
+reference.
+
+Preserve all 64 original visual references and 28 component guides within
+the reconstructed design documentation, accounting for each one.
+
+Each component specification should include applicable details covering
+the following.
+
+- Purpose and usage
+- Original visual design
+- Anatomy
+- Variants
+- Sizes
+- Design tokens
+- Properties and defaults
+- Slots
+- Events
+- Interaction states
+- Keyboard behavior
+- Accessibility requirements
+- Responsive behavior
+- RTL behavior
+- Loading and disabled behavior
+- Composition rules
+- Acceptance criteria
+- Visual regression expectations
+
+Embed or locally reference the original design images alongside their
+corresponding component specifications.
+
+Do not replace approved visual designs with generic descriptions.
+
+Preserve the original component library architecture, primitives,
+composables, shared utilities, state machines, builders, plugin architecture
+and Storybook requirements.
+
+
+8. Phase five — Reconstruct backend and platform specifications
+---------------------------------------------------------------
+
+Recover all applicable requirements for the following areas.
+
+- API gateway
+- Authentication service
+- Feature flag service
+- Tenant configuration
+- Tenant lifecycle
+- Shared .NET building blocks
+- Shared TypeScript utilities
+- REST API contracts
+- gRPC and Protocol Buffers
+- Data providers
+- MongoDB transaction behavior
+- Redis session management
+- Device-bound authentication
+- Session management
+- Token lifecycle
+- Authorization policies
+- Audit logging
+- Failure handling
+- Concurrency control
+- Configuration validation
+- Data migration
+- Backup and recovery
+
+Preserve precise technical requirements, including algorithms, limits,
+timeouts, validation rules, field definitions, status codes, cache policies
+and concurrency guarantees.
+
+Maintain machine-readable interface contracts where available and useful.
+
+
+9. Security and infrastructure independence
+-------------------------------------------
+
+The resulting SDD must be independent of any specific cloud platform.
+
+Atlas must be capable of deployment on self-managed infrastructure.
+
+Preserve security requirements including the following.
+
+- Mutual TLS
+- Certificate Authority services
+- Public key infrastructure
+- Workload identity
+- Certificate issuance
+- Certificate verification
+- Certificate renewal and rotation
+- Trust bundle management
+- Service authorization
+- Network isolation
+- Secret management
+- Least-privilege access
+- Encryption
+- Key rotation
+- Auditability
+- Disaster recovery
+
+Translate provider-specific implementations into portable technical
+requirements.
+
+For example, a requirement implemented through Google Certificate
+Authority Service should retain its certificate issuance, identity, trust
+and lifecycle guarantees through a provider-independent specification.
+
+Avoid mandatory dependencies on GCP, AWS, Azure, proprietary CI services
+or managed cloud products.
+
+Separate application requirements from infrastructure implementation
+choices.
+
+
+10. Phase six — Define the implementation map
+---------------------------------------------
+
+Only after establishing the architecture, source structure, UI design
+and technical contracts should you create the implementation map.
+
+The implementation map must explain how to build Atlas from zero.
+
+Start with the original dependency graph in specs/README.md. Validate it
+against the detailed requirements and correct discrepancies with
+documented justification.
+
+The expected progression should consider the following work.
+
+ 1. Repository initialization and source structure.
+ 2. Engineering standards and development environment.
+ 3. Frontend and backend toolchains.
+ 4. Shared utilities and technical foundations.
+ 5. Design tokens and UI foundations.
+ 6. Component library architecture.
+ 7. Component implementation.
+ 8. UI integration and Storybook.
+ 9. Backend building blocks and data providers.
+10. Service contracts and communication foundations.
+11. Authentication and security foundations.
+12. API gateway and domain services.
+13. Application integration.
+14. Tenant functionality.
+15. Infrastructure and deployment.
+16. Integration, security, performance and recovery verification.
+
+This is a suggested progression. Determine the correct ordering from
+actual dependencies, including which activities can proceed in parallel.
+
+Each implementation unit must define the following fields.
+
+  Objective
+    What is being built.
+
+  Prerequisites
+    What must already exist.
+
+  Deliverables
+    Exact directories, packages, contracts or outcomes.
+
+  Implementation steps
+    Ordered engineering activities.
+
+  Dependencies
+    Required interfaces and foundations.
+
+  Acceptance criteria
+    Observable definition of completion.
+
+  Verification
+    How completion is demonstrated.
+
+  Next steps
+    What becomes possible afterward.
+
+Provide a dependency diagram and an implementation sequence.
+
+Sprint planning is a secondary deliverable derived from this implementation
+map. Avoid arbitrary sprint counts, timelines and estimates without
+supporting information.
+
+
+11. Specification format
+------------------------
+
+Use plain Markdown as the primary format.
+
+The new SDD must be understandable without installing OpenSpec, Spec Kit
+or any other specification framework.
+
+Each technical specification should be independently understandable and
+focused on one coherent concern.
+
+Use a consistent structure where appropriate.
+
+# Specification title
+
+## Purpose
+
+## Scope
+
+## Design decisions
+
+## Prerequisites
+
+## Source structure
+
+## Technical requirements
+
+## Interfaces and contracts
+
+## Behavior
+
+## Failure handling
+
+## Security considerations
+
+## Acceptance criteria
+
+## Verification
+
+## Open decisions
+
+Adapt the structure to the subject. Omit irrelevant sections.
+
+Write for human engineers.
+
+Avoid the following.
+
+- Excessive requirement identifiers
+- Repetitive boilerplate
+- Artificial compliance language
+- Unnecessary cross-references
+- Large machine-generated tables
+- Generic architectural descriptions
+- Repeated definitions
+- Dense walls of requirements
+- Unexplained terminology
+
+Use concrete examples, diagrams, short explanations and focused tables.
+
+Preserve technical precision.
+
+
+12. Suggested documentation structure
+--------------------------------------
+
+Design the final information architecture based on your analysis.
+
+The following is a starting point, and you may improve it with
+justification.
+
+atlas-sdd/
+├── README.md
+├── 01-product/
+├── 02-architecture/
+├── 03-workspace/
+├── 04-engineering-standards/
+├── 05-design-system/
+│   ├── foundations/
+│   ├── tokens/
+│   ├── components/
+│   └── assets/
+├── 06-shared-libraries/
+├── 07-services/
+├── 08-applications/
+├── 09-contracts/
+├── 10-security/
+├── 11-data/
+├── 12-infrastructure/
+├── 13-implementation/
+├── 14-verification/
+└── decisions/
+
+The main README should provide a clear reading order and a complete
+overview of the system.
+
+Keep the specification hierarchy intuitive and avoid unnecessary
+fragmentation.
+
+
+13. Completeness and traceability
+----------------------------------
+
+The original collection contains approximately 840 files. Consolidation
+must preserve meaningful information.
+
+Perform a coverage audit that accounts for the following.
+
+- Original specifications
+- Requirements
+- Acceptance criteria
+- Architectural decisions
+- Research findings
+- Technical constraints
+- Data models
+- Interface contracts
+- Security requirements
+- UI designs
+- Visual assets
+- Implementation dependencies
+- Known limitations
+
+Classify each original source as one of the following.
+
+- Preserved
+- Consolidated
+- Superseded
+- Duplicate
+- Historical
+- Excluded with justification
+- Unresolved
+
+Maintain a separate review artifact containing source mappings and
+discrepancies. Keep this audit outside the primary reading path.
+
+A file-count comparison alone is insufficient evidence of completeness.
+Compare actual technical content and acceptance behavior.
+
+Do not claim complete coverage without verification.
+
+
+14. Working process
+-------------------
+
+Execute this assignment in the following stages.
+
+Stage A — Discovery
+~~~~~~~~~~~~~~~~~~~
+
+Analyze all original documentation and produce a concise assessment of
+the following.
+
+- Existing system
+- Intended architecture
+- Original design structure
+- Major contradictions
+- Missing information
+- Proposed reconstruction strategy
+- Proposed documentation hierarchy
+
+Stage B — Architecture review
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Present the proposed system architecture, source structure, UI design
+organization and implementation dependency graph.
+
+STOP HERE FOR MY REVIEW BEFORE GENERATING THE COMPLETE SDD.
+
+Stage C — Reconstruction
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+After approval, generate the complete standalone SDD, preserving the
+original documentation and visual assets.
+
+Stage D — Independent verification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Review the resulting SDD against the original source collection.
+
+Check for the following.
+
+- Missing requirements
+- Lost design details
+- Incorrect dependencies
+- Contradictory statements
+- Broken links
+- Missing visual assets
+- Invalid diagrams
+- Inconsistent contracts
+- Cloud-specific dependencies
+- Unresolved decisions
+- Implementation feasibility
+
+Correct detected issues and report remaining limitations honestly.
+
+
+15. Final acceptance criteria
+-----------------------------
+
+The assignment is complete when a new engineering team can receive only
+the atlas-sdd/ folder and confidently understand the following.
+
+ 1. What Atlas is.
+ 2. What the complete system looks like.
+ 3. Which technologies are required and why.
+ 4. How to initialize the repository.
+ 5. Where every application, service and library belongs.
+ 6. How the original UI is designed.
+ 7. How to reproduce the component library.
+ 8. How services communicate.
+ 9. How security and tenant isolation work.
+10. How data is stored and managed.
+11. How to implement the system in the correct dependency order.
+12. How to test, deploy, operate and recover Atlas.
+13. Which decisions remain unresolved.
+
+The resulting specifications must be sufficiently detailed to rebuild
+Atlas without access to the previous implementation, original
+documentation collection or external specification frameworks.
+
+Begin with Stage A and Stage B only. Do not start generating the complete
+specification until I have reviewed and approved the proposed architecture
+and documentation structure.
