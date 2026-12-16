@@ -1,15 +1,13 @@
 openapi: 3.1.0
 info:
-  title: Atlas gateway as observed
-  version: a5450f3
-  description: Static contract. See README.md for conditional routes, proof requirements
-    and RPC semantics.
+  title: Atlas gateway
+  version: 1.0.0-draft
+  description: Target contract. See README.md for profile availability and identity.md for device
+    proof verification.
 paths:
   /healthz:
     get:
       summary: Gateway liveness
-      x-requirement: REQ-WIRE-003
-      x-source: apps/api-gateway/src/server.ts
       security: []
       parameters: []
       responses:
@@ -24,42 +22,41 @@ paths:
                     const: ok
                 required:
                 - status
+  /readyz:
+    get:
+      summary: Profile readiness
+      description: Restrict this diagnostic route to operators. Identify the profile without exposing
+        customer data.
+      responses:
+        '200':
+          description: Required checks passed for the active profile
+        '503':
+          description: One or more required checks failed for the active profile
   /graphql:
     get:
       summary: Yoga GET transport for Query.health
-      x-requirement: REQ-WIRE-003
-      x-source: apps/api-gateway/src/server.ts
       security: []
       parameters: []
       responses:
         default:
-          description: Yoga controls parsing, status and content negotiation. See
-            README.md.
+          description: Yoga controls parsing, status and content negotiation. See README.md.
     post:
       summary: Yoga POST transport for Query.health
-      x-requirement: REQ-WIRE-003
-      x-source: apps/api-gateway/src/server.ts
       security: []
       parameters: []
       responses:
         default:
-          description: Yoga controls parsing, status and content negotiation. See
-            README.md.
+          description: Yoga controls parsing, status and content negotiation. See README.md.
     options:
       summary: Yoga OPTIONS transport for Query.health
-      x-requirement: REQ-WIRE-003
-      x-source: apps/api-gateway/src/server.ts
       security: []
       parameters: []
       responses:
         default:
-          description: Yoga controls parsing, status and content negotiation. See
-            README.md.
+          description: Yoga controls parsing, status and content negotiation. See README.md.
   /api/crypto/keys:
     get:
       summary: Public encryption key discovery
-      x-requirement: REQ-WIRE-002
-      x-source: apps/api-gateway/src/server.ts:33
       security: []
       parameters: []
       responses:
@@ -69,17 +66,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Keys'
+          headers:
+            Cache-Control:
+              description: Public with the configured max-age and must-revalidate
+              schema:
+                type: string
         '503':
           description: keys_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
   /api/auth/login:
     post:
       summary: Establish device-bound session
-      x-requirement: REQ-AUTH-002
-      x-source: apps/api-gateway/src/auth/routes.ts:184
       security:
       - DeviceProof: []
       parameters:
@@ -105,58 +109,92 @@ paths:
               description: Sets atlas_sid
               schema:
                 type: string
+            Cache-Control:
+              schema:
+                const: no-store
         '400':
           description: invalid_request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '401':
           description: unauthenticated
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '403':
           description: forbidden
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '409':
           description: unknown_kid
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '429':
           description: try_again_later
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '502':
           description: invalid_auth_response or auth_failed
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '503':
           description: auth_unavailable or keys_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '504':
           description: auth_timeout
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
       requestBody:
         required: true
-        description: Sealed credentials. See README.md for byte constraints and cleartext
-          schema.
+        description: Sealed credentials. See identity.md for byte constraints and cleartext schema.
         content:
           application/atlas-envelope+json:
             schema:
@@ -164,8 +202,6 @@ paths:
   /api/auth/logout:
     post:
       summary: Clear session if present
-      x-requirement: REQ-AUTH-003
-      x-source: apps/api-gateway/src/auth/routes.ts:325
       security:
       - SessionCookie: []
         DeviceProof: []
@@ -189,41 +225,62 @@ paths:
               description: Expires atlas_sid
               schema:
                 type: string
+            Cache-Control:
+              schema:
+                const: no-store
         '400':
           description: invalid_request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '401':
           description: unauthenticated
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '403':
           description: forbidden
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '502':
           description: invalid_auth_response or auth_failed
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '503':
           description: auth_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
   /api/auth/session:
     get:
       summary: Read session state
-      x-requirement: REQ-AUTH-003
-      x-source: apps/api-gateway/src/auth/routes.ts:371
       security:
       - SessionCookie: []
         DeviceProof: []
@@ -236,53 +293,83 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Session'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '400':
           description: invalid_request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '401':
           description: unauthenticated
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '403':
           description: forbidden
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '429':
           description: try_again_later
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '502':
           description: invalid_auth_response or auth_failed
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '503':
           description: auth_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '504':
           description: auth_timeout
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
   /api/me:
     get:
       summary: Read tenant account
-      x-requirement: REQ-ACCESS-001
-      x-source: apps/api-gateway/src/auth/routes.ts:254
       security:
       - SessionCookie: []
         DeviceProof: []
@@ -292,6 +379,7 @@ paths:
         required: true
         schema:
           type: string
+          pattern: ^[a-z0-9-]{1,48}$
       responses:
         '200':
           description: Success
@@ -299,53 +387,83 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Me'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '400':
           description: invalid_request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '401':
           description: unauthenticated
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '403':
           description: forbidden
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '429':
           description: try_again_later
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '502':
           description: invalid_auth_response or auth_failed
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '503':
           description: auth_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '504':
           description: auth_timeout
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
   /api/flags:
     get:
       summary: Read tenant flags in development
-      x-requirement: REQ-FLAGS-001
-      x-source: apps/api-gateway/src/flags/route.ts:247
       security:
       - SessionCookie: []
         DeviceProof: []
@@ -363,53 +481,83 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Flags'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '400':
           description: invalid_request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '401':
           description: unauthenticated
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '403':
           description: forbidden
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '429':
           description: try_again_later
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '502':
           description: invalid_auth_response or auth_failed
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '503':
           description: flags_unavailable or auth_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
         '504':
           description: auth_timeout
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: private, no-store
   /api/tenant/config:
     get:
       summary: Read tenant appearance in development
-      x-requirement: REQ-TENANT-002
-      x-source: apps/api-gateway/src/tenant-config/route.ts:21
       security:
       - SessionCookie: []
         DeviceProof: []
@@ -437,6 +585,9 @@ paths:
               schema:
                 type: string
               description: Quoted SHA-256 digest of JSON response bytes
+            Cache-Control:
+              schema:
+                const: private, no-cache
         '304':
           description: Matching validator, empty body
           headers:
@@ -444,53 +595,82 @@ paths:
               schema:
                 type: string
               description: Quoted SHA-256 digest of JSON response bytes
+            Cache-Control:
+              schema:
+                const: private, no-cache
         '400':
           description: invalid_request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '401':
           description: unauthenticated
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '403':
           description: forbidden
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '429':
           description: try_again_later
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '502':
           description: invalid_auth_response or auth_failed
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '503':
           description: auth_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '504':
           description: auth_timeout
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
   /api/tenant/assets/{assetId}:
     get:
       summary: Read published asset in development
-      x-requirement: REQ-TENANT-004
-      x-source: apps/api-gateway/src/tenant-config/assets.ts:18
       security: []
       parameters:
       - name: assetId
@@ -506,25 +686,54 @@ paths:
             image/png: {}
             image/webp: {}
             image/svg+xml: {}
+          headers:
+            X-Content-Type-Options:
+              schema:
+                const: nosniff
+            Content-Security-Policy:
+              schema:
+                const: sandbox; default-src 'none'
+            Cache-Control:
+              schema:
+                const: public, max-age=31536000, immutable
         '404':
           description: not_found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
         '503':
           description: asset_unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+          headers:
+            Cache-Control:
+              schema:
+                const: no-store
 components:
   schemas:
     Error:
       type: object
       properties:
         error:
-          type: string
+          type: object
+          additionalProperties: false
+          properties:
+            code:
+              type: string
+              minLength: 1
+            message:
+              type: string
+              minLength: 1
+          required:
+          - code
+          - message
       required:
       - error
     User:
@@ -563,16 +772,25 @@ components:
           minLength: 1
         B:
           type: string
+          pattern: ^[a-zA-Z0-9_-]+$
+          minLength: 512
+          maxLength: 512
         iv:
           type: string
+          pattern: ^[a-zA-Z0-9_-]+$
+          minLength: 16
+          maxLength: 16
         A:
           type: string
+          pattern: ^[a-zA-Z0-9_-]+$
+          minLength: 22
       required:
       - v
       - kid
       - B
       - iv
       - A
+      additionalProperties: false
     Login:
       type: object
       properties:
@@ -672,6 +890,7 @@ components:
             alt:
               type: string
               maxLength: 160
+              minLength: 1
           required:
           - url
           - alt
@@ -694,6 +913,7 @@ components:
             type: string
             minLength: 1
             maxLength: 128
+            pattern: \S
           additionalProperties:
             type: object
             properties:
@@ -703,11 +923,14 @@ components:
                 type: string
                 minLength: 1
                 maxLength: 128
+                pattern: \S
             required:
             - enabled
+            additionalProperties: false
       required:
       - degraded
       - flags
+      additionalProperties: false
     Keys:
       type: object
       properties:
