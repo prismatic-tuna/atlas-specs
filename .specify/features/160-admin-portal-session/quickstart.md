@@ -2,7 +2,7 @@
 
 **Where checks run**: acceptance runs only on GitHub-hosted Actions (G-1), in the
 `quality` job of `.github/workflows/ci.yml` on each pull request. Do not run these
-checks on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
+checks on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
 If hosted Actions is unavailable, queue the run or escalate.
 
 ## Prerequisites

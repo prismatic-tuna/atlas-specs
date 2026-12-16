@@ -2,7 +2,7 @@
 
 **Where this runs**: only on GitHub-hosted Actions (`.github/workflows/ci.yml`, `ubuntu-latest`), against the PR head (G-1).
 
-- Do not run these commands on agent compute, Capy compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
+- Do not run these commands on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
 - If hosted Actions is unavailable, queue the run or escalate it.
 - If the workflow lacks a step below, add the step to `ci.yml` in the same PR. It goes through review like any other change.
 - Record each result and the head SHA in the PR body.
@@ -15,7 +15,7 @@
 
 ## Check sequence
 
-These are the package gate commands from `packages/libs/atlas-vue/AGENTS.md`, run as CI steps from the repository root:
+These are the package gate commands from repository policy, run as CI steps from the repository root:
 
 ```sh
 npm ci

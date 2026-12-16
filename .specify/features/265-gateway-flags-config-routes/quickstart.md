@@ -1,7 +1,7 @@
 # Quickstart: validating the flags and tenant config routes
 
 **Where it runs**: GitHub-hosted Actions only (G-1). Do not run these checks on
-agent compute, on a developer VM, or against the shared GKE cluster.
+local compute, on a developer VM, or against the shared GKE cluster.
 
 ## Prerequisites
 

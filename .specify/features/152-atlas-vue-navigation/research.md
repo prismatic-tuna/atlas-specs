@@ -212,9 +212,9 @@ tsconfig.test.json`, which `npm run typecheck` runs, then fails if the
   in `.github/workflows/ci.yml` already runs `npm run lint`,
   `test:lint-rules`, `format:check`, `typecheck`, `build`, `lint:package -w
 atlas-vue` and `npm test`, Storybook included, on `ubuntu-latest`. If hosted
-  Actions is unavailable, queue the checks or escalate. Do not use agent
+  Actions is unavailable, queue the checks or escalate. Do not use local
   compute, the retired `atlas-sandbox` VM, or the shared GKE cluster.
-- **Conflict**: `packages/libs/atlas-vue/AGENTS.md` says "CI is currently
+- **Conflict**: repository policy says "CI is currently
   disabled; these local checks are the gate". This contradicts both G-1 and
   the current `ci.yml`. The constitution wins. Raise this with the owner, as
   feature 141 did.

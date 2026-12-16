@@ -2,11 +2,11 @@
 
 ## Where checks run
 
-Under constitution G-1 and the root `AGENTS.md`, **every command below runs on
+Under constitution G-1 and the root repository policy, **every command below runs on
 GitHub-hosted Actions runners** through `.github/workflows/ci.yml` on the PR head.
-Do not run them on a developer machine, agent compute, the retired
+Do not run them on a developer machine, local compute, the retired
 `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable,
-queue or escalate. The package `AGENTS.md` says that local checks are the gate;
+queue or escalate. The package repository policy says that local checks are the gate;
 that is superseded by G-1 (see plan, Constitution Check).
 
 ## Prerequisites

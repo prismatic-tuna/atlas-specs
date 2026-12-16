@@ -137,12 +137,12 @@ test`") could not pass. The spec's tree shows a `tests/` folder, but its
 
 - **Decision**: All builds, tests and checks for this feature run on
   GitHub-hosted Actions runners.
-- **Rationale**: Constitution G-1, the root `AGENTS.md` and the Atlas
+- **Rationale**: Constitution G-1, the root repository policy and the Atlas
   Execution Requirements all require hosted runners. The package guide
-  (`packages/libs/atlas-vue/AGENTS.md`) says "CI is currently disabled; these
+  (repository policy) says "CI is currently disabled; these
   local checks are the gate", which conflicts. The constitution and root
   instructions take precedence. If hosted Actions is unavailable, queue the
-  work or escalate. Do not run the checks on agent compute or the shared GKE
+  work or escalate. Do not run the checks on local compute or the shared GKE
   cluster.
 
 ## Edge cases settled for implementation

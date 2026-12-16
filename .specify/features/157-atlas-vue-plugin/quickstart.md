@@ -5,8 +5,8 @@
 ## Where this runs
 
 All builds, tests and checks for this feature run on **GitHub-hosted Actions
-runners only** (constitution G-1; repository `AGENTS.md`). Do not run them on
-agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If
+runners only** (constitution G-1; repository repository policy). Do not run them on
+local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If
 hosted Actions is not available, queue the run or escalate; do not fall back.
 
 The commands below are the steps the hosted CI job runs. They are listed so

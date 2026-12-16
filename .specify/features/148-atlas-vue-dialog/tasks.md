@@ -28,7 +28,7 @@ exists, so tasks edit existing files unless they say "create".
 - `PKG` = `packages/libs/atlas-vue` (repository-relative). `DLG` = `PKG/src/components/Dialog`. `TST` = `PKG/src/tests/components/Dialog`.
 - Imports use `@atlas-vue/...` aliases, never `../` (`domain-imports` lint). Every public export gets JSDoc. No `any`.
 - Field citations point to `data-model.md` as `Entity.field`. Props are cited as `Props.<Part>.<prop>`, and machine rows as `DialogState` row `<from> --<EVENT>--> <to>`.
-- **Execution rule**: The implementer does not run builds, tests or checks locally, in a VM or against the shared GKE cluster. Every task's tests are verified by the `quality` job in `.github/workflows/ci.yml` on GitHub-hosted Actions (constitution G-1; root `AGENTS.md`). If hosted Actions is unavailable, queue or escalate. Root `AGENTS.md` and the constitution take precedence over `PKG/AGENTS.md`, which says "CI is currently disabled".
+- **Execution rule**: The implementer does not run builds, tests or checks locally, in a VM or against the shared GKE cluster. Every task's tests are verified by the `quality` job in `.github/workflows/ci.yml` on GitHub-hosted Actions (constitution G-1; root repository policy). If hosted Actions is unavailable, queue or escalate. Root repository policy and the constitution take precedence over repository policy, which says "CI is currently disabled".
 
 ---
 

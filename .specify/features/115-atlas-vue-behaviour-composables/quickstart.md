@@ -3,7 +3,7 @@
 ## Where this runs
 
 Every command below runs **only on GitHub-hosted Actions runners** (constitution
-G-1). Do not run them on a developer machine, on agent compute or on the shared
+G-1). Do not run them on a developer machine, on local compute or on the shared
 cluster. If hosted Actions is unavailable, queue or escalate
 ([research.md § R-13](./research.md#r-13-where-acceptance-checks-run)).
 

@@ -76,7 +76,7 @@ These constraints describe the target derived from the numbered specifications.
 Review changes against the applicable requirement IDs.
 
 - **Layout (100, 105).** Keep project tooling with its project. Cross-cutting
-  guides live in `docs/`, agent rules in `agents/` and cloud definitions in
+  guides live in `docs/` and cloud definitions in
   `infra/gcp/`. Maintain standalone specifications under `specs/`.
 - **Frontend (105, 110–120, 160–170).** Under `apps/atlas-monorepo/`, use
   Node 24, npm workspaces, Nx and strict TypeScript. Keep Vue 3.5 components
@@ -123,7 +123,7 @@ Review changes against the applicable requirement IDs.
 ## Atlas Execution and Merge Requirements
 
 - Atlas work MUST run builds, tests and checks only on GitHub-hosted Actions runners,
-  never on agent compute or the shared GKE cluster.
+  never on the shared GKE cluster.
 - Merges MUST have explicit owner authorisation and pass all review, spend and
   deployment gates.
 - Proposals MUST identify the acceptance scenario, owner, changed contracts

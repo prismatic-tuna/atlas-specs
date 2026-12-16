@@ -1,7 +1,7 @@
 # Quickstart: validating atlas-vue Dialog
 
 All checks run on **GitHub-hosted Actions** (constitution G-1; root
-`AGENTS.md`). Do not run them on agent compute, the retired `atlas-sandbox`
+repository policy). Do not run them on local compute, the retired `atlas-sandbox`
 VM, or the shared GKE cluster. If hosted Actions is unavailable, queue the
 run or escalate.
 

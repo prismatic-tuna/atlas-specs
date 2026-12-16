@@ -111,7 +111,7 @@ flowchart LR
 | Cross-cutting | [010 GitHub workflows](010-github-workflows.md)                                 | Every `.github/workflows/` file: CI areas, `ci-pass`, deploy gate     | 100                |
 | Cross-cutting | [020 Docker images](020-docker.md)                                              | Every Dockerfile, its build context and ignore rules                  | 100                |
 | Cross-cutting | [030 Dependency updates](030-dependency-updates.md)                             | Dependabot                                                            | 100                |
-| Monorepo      | [100 Repository foundation](100-repository.md)                                  | Root layout, ignore rules, agent rules                                | –                  |
+| Monorepo      | [100 Repository foundation](100-repository.md)                                  | Root layout, ignore rules                                | –                  |
 | Monorepo      | [105 Frontend toolchain](105-frontend-toolchain.md)                             | npm + Nx workspace, TypeScript, ESLint, Prettier, Git hooks           | 100                |
 | Monorepo      | [110 atlas-vue package shell](110-atlas-vue-package.md)                         | Build, entries, dependencies, package checks                          | 105                |
 | Monorepo      | [111 atlas-vue theme tokens](111-atlas-vue-theme-tokens.md)                     | Design tokens and the Tailwind bridge                                 | 110, 120           |
@@ -188,8 +188,6 @@ outline:
 ```
 atlas-workspace/
 ├── .github/                     # workflows (SPEC-010), dependabot (SPEC-030)
-├── AGENTS.md                    # agent rules
-├── agents/                      # README.md only, for now
 ├── docs/                        # cross-cutting guides
 ├── specs/                       # this folder
 ├── infra/gcp/

@@ -30,7 +30,7 @@ tests may pass when first written. That is expected. Tests against the new
 
 **Execution rule (all phases)**: Run every build, test, lint and typecheck on
 GitHub-hosted Actions runners for the PR head (Constitution G-1, root
-`AGENTS.md`, research D8). Do not run them on agent compute, the retired
+repository policy, research D8). Do not run them on local compute, the retired
 `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is
 unavailable, queue the work or escalate. "Verify" in a task below means
 "verify in hosted CI".

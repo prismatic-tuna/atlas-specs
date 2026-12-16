@@ -128,11 +128,11 @@ additive and matches the Button opt-out, so I keep it and document it.
 
 - **Decision**: Every check in [quickstart.md](./quickstart.md) runs on
   GitHub-hosted Actions runners. If hosted Actions is unavailable, queue the
-  checks or escalate. Do not run them on agent compute, the retired
+  checks or escalate. Do not run them on local compute, the retired
   `atlas-sandbox` VM, or the shared GKE cluster.
-- **Conflict found**: `packages/libs/atlas-vue/AGENTS.md` says "CI is currently
+- **Conflict found**: repository policy says "CI is currently
   disabled; these local checks are the gate". That conflicts with constitution
-  G-1 and the root `AGENTS.md`, and the constitution takes precedence. The
+  G-1 and the root repository policy, and the constitution takes precedence. The
   command list from that guide is reused, but only on hosted runners. Raise the
   conflict with the owner.
 

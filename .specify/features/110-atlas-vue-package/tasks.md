@@ -29,8 +29,8 @@ description: "Task list for the atlas-vue package shell"
 
 ## Execution rules for every task
 
-- **Where checks run**: builds, tests, typecheck and lint run only on GitHub-hosted Actions: the `quality` job in `.github/workflows/ci.yml` on the PR. Do not use agent compute, a developer machine as the gate, the retired `atlas-sandbox` VM or the shared GKE cluster. This overrides "local checks are the gate" in `packages/libs/atlas-vue/AGENTS.md` (research R12). If hosted Actions is unavailable, queue or escalate.
-- **Size caps**: never raise an existing cap. If a measurement exceeds a carried-over cap, stop and bring the exact bytes to the package owner (`packages/libs/atlas-vue/AGENTS.md`, D59).
+- **Where checks run**: builds, tests, typecheck and lint run only on GitHub-hosted Actions: the `quality` job in `.github/workflows/ci.yml` on the PR. Do not use local compute, a developer machine as the gate, the retired `atlas-sandbox` VM or the shared GKE cluster. This overrides "local checks are the gate" in repository policy (research R12). If hosted Actions is unavailable, queue or escalate.
+- **Size caps**: never raise an existing cap. If a measurement exceeds a carried-over cap, stop and bring the exact bytes to the package owner (repository policy, D59).
 - **Fail closed (G-3)**: every new check reports a failure as an error. A missing budget or an unresolved specifier must never cause a skip.
 - **Scope (G-8)**: do not change what existing entries export, do not edit the per-concern `bundleSize` tests, and do not edit `apps/storybook-vue/`.
 - **Merge**: merge requires explicit owner authorization and all review gates, including the CodeRabbit review of the current head. These tasks grant no merge authority.
@@ -53,7 +53,7 @@ description: "Task list for the atlas-vue package shell"
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
 - [ ] T003 Pin every tool in `packages/libs/atlas-vue/package.json` `devDependencies` to the exact version in research R4 (no `^`/`~`), and add `"typescript": "7.0.2"`. Pin `@vitejs/plugin-vue` 6.0.11, `vue-tsc` 3.3.14, `vitest` 5.1.2, `publint` 0.3.25, `@arethetypeswrong/cli` 0.18.5, `tailwindcss` 4.3.5, `tsc-alias` 1.9.12, `@tailwindcss/vite` 4.3.5, `@tailwindcss/node` 4.3.5 and `@tsconfig/strictest` 2.0.9. Keep `vite` at 8.3.8. Leave `dependencies` and `peerDependencies` ranges unchanged. Cite data-model.md `Dependency policy.devDependencies`.
-- [ ] T004 Update `package-lock.json` so that only the atlas-vue workspace specifiers and the newly declared `typescript` 7.0.2 change, and every other resolved version stays the same (G-7). Generate it with `npm install` in an environment the repository rules allow (not Capy compute). Review the diff and reject unrelated version changes.
+- [ ] T004 Update `package-lock.json` so that only the atlas-vue workspace specifiers and the newly declared `typescript` 7.0.2 change, and every other resolved version stays the same (G-7). Generate it with `npm install` in an environment the repository rules allow (not local compute). Review the diff and reject unrelated version changes.
 - [ ] T005 Write `packages/libs/atlas-vue/src/tests/package/entries.test.ts` with a first `describe("tool pins")` block. It reads `packages/libs/atlas-vue/package.json` and asserts that every tool listed in T003 is declared in `devDependencies` with a specifier matching `/^\d+\.\d+\.\d+$/`, and that `typescript` is `7.0.2` (R-110-11; data-model.md `Dependency policy.devDependencies`).
 - [ ] T006 **Checkpoint (hosted CI)**: push T003–T005 and check that the `quality` job's `npm run typecheck` and `npm run build` pass with TypeScript 7.0.2 resolved for atlas-vue (quickstart scenario 0). **If vue-tsc 3.3.14 cannot run on TypeScript 7.0.2, stop and escalate to the spec owner.** Do not fall back to 5.9.3 on your own (research R3). Record the head SHA and the result for the PR body.
 
@@ -131,7 +131,7 @@ description: "Task list for the atlas-vue package shell"
 
   | Entry             | raw / gzip      | Reason source                       |
   | ----------------- | --------------- | ----------------------------------- |
-  | `builder`         | 27,860 / 10,690 | `packages/libs/atlas-vue/AGENTS.md` |
+  | `builder`         | 27,860 / 10,690 | repository policy |
   | `flags`           | 3,700 / 1,800   | D62                                 |
   | `flags/unleash`   | 1,010 / 605     | D62 / ATLAS-167                     |
   | `flags/flagsmith` | 1,360 / 770     | D62 amendment / ATLAS-167           |
@@ -140,10 +140,10 @@ description: "Task list for the atlas-vue package shell"
   | `policy/router`   | 555 / 372       |                                     |
   | `flags/router`    | 530 / 380       |                                     |
 
-  Each `reason` quotes the decision or comment from the existing `src/tests/<concern>/bundleSize.test.ts` or from `AGENTS.md`. Leave `atlas-vue` and `testing` out of the table until T016, so the generic test fails closed for them.
+  Each `reason` quotes the decision or comment from the existing `src/tests/<concern>/bundleSize.test.ts` or from repository policy. Leave `atlas-vue` and `testing` out of the table until T016, so the generic test fails closed for them.
 
 - [ ] T016 [US2] After the first hosted CI run of T013, add `atlas-vue` and `testing` rows to `packages/libs/atlas-vue/src/tests/package/budgets.ts`. Use the measured raw/gzip from the CI log plus about 5%, rounded up to the nearest 10. Set `reason` to "measured on <SHA> plus about 5%; proposed, awaiting owner approval" (data-model.md `Budget.reason`; state `proposed`). List both numbers in the PR body's "Owner decisions". Do not merge until the owner approves them (research R8).
-- [ ] T017 [US2] **Escalation gate**: if `entrySize.test.ts` shows that a carried-over cap from T015 is exceeded because the generic exclusive-chunk measurement differs from the old per-concern measurement (for example, `flags/unleash` and `flags/flagsmith` were measured as single files), do not change the cap. Report the exact bytes and the measurement difference to the package owner and record them in the PR body (`packages/libs/atlas-vue/AGENTS.md`, D59).
+- [ ] T017 [US2] **Escalation gate**: if `entrySize.test.ts` shows that a carried-over cap from T015 is exceeded because the generic exclusive-chunk measurement differs from the old per-concern measurement (for example, `flags/unleash` and `flags/flagsmith` were measured as single files), do not change the cap. Report the exact bytes and the measurement difference to the package owner and record them in the PR body (repository policy, D59).
 - [ ] T018 [P] [US2] In `eslint.config.js`, replace the hand-written `files` list of the `atlas/exported-jsdoc` block (lines 734–745) with a list derived from `packages/libs/atlas-vue/package.json` `exports`. Read it with `readFileSync` + `JSON.parse`, keep the keys whose value is an object (JS entries; data-model.md `Asset export` exclusion), and map `.` → `atlasSrc + "/index.ts"` and `./<name>` → `atlasSrc + "/<name>.ts"` (data-model.md `Entry.source`; R-110-10). Keep the rule and plugin configuration unchanged.
 - [ ] T019 [US2] **Verify on hosted CI**: `entries.test.ts`, `budget.test.ts`, `entrySize.test.ts` and `npm run lint` pass. The derived lint list still covers all 10 existing entry sources. On a throwaway branch only, run the quickstart negative checks "Add an `exports` key without a `lib.entry` or budget" and "Change `vue-tsc` to `^3.3.14`", and confirm each fails `entries.test.ts`.
 
@@ -224,7 +224,7 @@ description: "Task list for the atlas-vue package shell"
 
 - [ ] T032 [P] Confirm, without editing, that `eslint.config.js` still applies `no-restricted-imports` with `(^|/)\.\./` to `packages/libs/atlas-vue/src/**`, and that `eslint-rules/domain-imports.test.js` still contains the `../` negative case (AC-110-4; R-110-7). Its hosted CI result is quickstart scenario 5 (`npm run test:lint-rules`).
 - [ ] T033 [P] Confirm, without editing, that `packages/libs/atlas-vue/vitest.config.ts` uses `mergeConfig` with `vite.config.ts` and does not redeclare aliases, and that `packages/libs/atlas-vue/tsconfig.json` `compilerOptions.paths` remains the only alias declaration (data-model.md `Path alias.alias → path`; R-110-7).
-- [ ] T034 [P] Search `docs/` for atlas-vue entry points or browser targets (`css-target`, `cssTarget`, "browser floor"). In the same PR, update any page that documents them so it covers the `atlas-vue/css-target` entry and the three-edit "add an entry" rule from contracts/package-exports.md (required by `packages/libs/atlas-vue/AGENTS.md`). If no page covers them, say so in the PR body.
+- [ ] T034 [P] Search `docs/` for atlas-vue entry points or browser targets (`css-target`, `cssTarget`, "browser floor"). In the same PR, update any page that documents them so it covers the `atlas-vue/css-target` entry and the three-edit "add an entry" rule from contracts/package-exports.md (required by repository policy). If no page covers them, say so in the PR body.
 - [ ] T035 Run all of quickstart scenarios 0–6 from `.specify/features/110-atlas-vue-package/quickstart.md` on the final PR head through the hosted `quality` job. Record the head SHA and every result in the PR body, including the throwaway-branch negative-check SHAs from T010, T019 and T024, and any failures or unavailable prerequisites.
 - [ ] T036 Complete the PR body "Owner decisions" section drafted in T002 with the R1/R10/R11 confirmations and the R8 budget approvals for `atlas-vue`, `testing` and `css-target`. Wait for the automatic CodeRabbit review of the final head and address every finding. Do not merge without explicit owner authorization and all gates passing.
 

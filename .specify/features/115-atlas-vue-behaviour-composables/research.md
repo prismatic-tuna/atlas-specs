@@ -3,7 +3,7 @@
 Phase 0 output for [plan.md](./plan.md). The Technical Context had no
 `NEEDS CLARIFICATION` entries; these items resolve the design questions behind
 it. Sources: the spec's Stack field and Design section, the existing files in
-`packages/libs/atlas-vue/src/composables/`, and `packages/libs/atlas-vue/AGENTS.md`.
+`packages/libs/atlas-vue/src/composables/`, and repository policy.
 Nothing was built, run or fetched.
 
 ## R-1 Existing code versus the Design layout
@@ -196,9 +196,9 @@ Nothing was built, run or fetched.
 - **Decision**: Run every check (`npm test`, typecheck, type tests, lint and the
   lint-rule tests) on GitHub-hosted Actions only. The package guide states that
   "CI is currently disabled" and that local checks are the gate. That conflicts
-  with constitution G-1 and the repository `AGENTS.md`, which take precedence. If
+  with constitution G-1 and the repository repository policy, which take precedence. If
   hosted Actions is unavailable, queue or escalate. Do not run the checks on a
-  developer machine, on agent compute or on the shared cluster.
+  developer machine, on local compute or on the shared cluster.
 - **Rationale**: G-1 and the Atlas execution rules.
 - **Alternatives considered**: Follow the package guide's local gate. Rejected
   because it violates G-1.

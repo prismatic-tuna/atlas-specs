@@ -2,7 +2,7 @@
 
 Phase 0 output for [plan.md](plan.md). Sources: the spec's Stack field and
 Design section, the Atlas constitution, the repository's infrastructure
-instructions (`infra/atlas-terraform/AGENTS.md`), the legacy mesh files in
+instructions (repository policy), the legacy mesh files in
 the current checkout (`infra/gke/install-mesh.sh`, `infra/gke/verify.sh`,
 `infra/gke/apps/mesh-policy.yaml`, `infra/atlas-terraform/environments/gke/cas.tf`,
 read as prior art only), the AuthService and gateway sources, and general

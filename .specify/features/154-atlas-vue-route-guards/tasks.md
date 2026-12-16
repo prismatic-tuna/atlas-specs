@@ -15,10 +15,10 @@ description: "Task list for atlas-vue route guards"
 **Execution rules (apply to every task)**:
 
 - All paths are relative to the repository root. The package root is `packages/libs/atlas-vue/` (shortened to `atlas-vue/` below).
-- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate (constitution G-1, root `AGENTS.md`).
+- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate (constitution G-1, root repository policy).
 - Never edit `.specify/features/154-atlas-vue-route-guards/spec.md` (a read-only symlink).
 - Never change a size cap (D59). Only the owner sets caps.
-- Use `@atlas-vue/...` aliases (no `../` imports). Add JSDoc to every public export, and avoid `any` (package `AGENTS.md`).
+- Use `@atlas-vue/...` aliases (no `../` imports). Add JSDoc to every public export, and avoid `any` (package repository policy).
 - Merge requires explicit owner authorisation, a completed CodeRabbit review of the current head, and passing checks. These tasks grant no merge authority.
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -140,11 +140,11 @@ description: "Task list for atlas-vue route guards"
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-**Purpose**: Docs and agent-guide updates (gap G-5), then a full hosted validation
+**Purpose**: Documentation updates (gap G-5), then a full hosted validation
 
-- [ ] T025 [P] Update `packages/libs/atlas-vue/AGENTS.md` (gap G-5). Replace "CI is currently disabled; these local checks are the gate" with wording that says the GitHub-hosted `quality` job is the gate, checks run only on hosted Actions, and a run is queued or escalated when Actions is unavailable (constitution G-1). Make the same change in "Before you open a PR". Add `src/tests/router/bundleSize.test.ts` to the size-test command, and change "Run both builder and flags size tests" to include the router size test. Add the router caps to the cap list **only after** T024's ratification, using the ratified numbers
+- [ ] T025 [P] Update repository policy (gap G-5). Replace "CI is currently disabled; these local checks are the gate" with wording that says the GitHub-hosted `quality` job is the gate, checks run only on hosted Actions, and a run is queued or escalated when Actions is unavailable (constitution G-1). Make the same change in "Before you open a PR". Add `src/tests/router/bundleSize.test.ts` to the size-test command, and change "Run both builder and flags size tests" to include the router size test. Add the router caps to the cap list **only after** T024's ratification, using the ratified numbers
 - [ ] T026 [P] Update §5 "Route gating" in `docs/policy.md` (gap G-5). State that `meta.flag` and `meta.policy` are now typed through the `RouteMeta` augmentation in `atlas-vue/router`, matching the component options (`data-model.md` `RouteMeta.flag`, `RouteMeta.policy`). Show that a wrong type fails type checking, and that a guard waiting on a gate that throws or never settles denies as `forbidden`. Keep the existing statement that guards are not security, because the server enforces access (spec Risks). Update §8 "Size" only with caps that T024 ratified
-- [ ] T027 Check the JSDoc and alias rules from the package `AGENTS.md` for every export and augmentation touched in `atlas-vue/src/router/index.ts`, `atlas-vue/src/flags/router.ts` and `atlas-vue/src/policy/router.ts`: JSDoc on public exports, no `any`, `@atlas-vue/...` aliases only, no `../` imports
+- [ ] T027 Check the JSDoc and alias rules from the package repository policy for every export and augmentation touched in `atlas-vue/src/router/index.ts`, `atlas-vue/src/flags/router.ts` and `atlas-vue/src/policy/router.ts`: JSDoc on public exports, no `any`, `@atlas-vue/...` aliases only, no `../` imports
 - [ ] T028 Run quickstart.md steps 1–5 on the GitHub-hosted `quality` job for the PR head, as `.specify/features/154-atlas-vue-route-guards/quickstart.md` describes. Record each result and the tested head SHA in the PR body. If hosted Actions is unavailable, queue the run or escalate; do not run it elsewhere
 - [ ] T029 Record the open owner items in the PR body. These are the spec Assumes text ("vue-router 4") against Stack and the package (`^5`) (research.md R-1); whether D-154-1 needs a guard timeout and its duration (research.md R-4); and cap ratification (T024). Wait for CodeRabbit's automatic review of the current head and answer every finding, without triggering it manually. Do not merge without explicit owner authorisation
 
@@ -228,7 +228,7 @@ Task: "T023 Add /^vue-router/ to external in atlas-vue/vite.config.ts"
 ### Polish
 
 ```text
-Task: "T025 Update packages/libs/atlas-vue/AGENTS.md"
+Task: "T025 Update repository policy"
 Task: "T026 Update docs/policy.md §5"
 ```
 
@@ -248,7 +248,7 @@ Task: "T026 Update docs/policy.md §5"
 2. US2: an open page leaves when a gate changes (AC-154-6)
 3. US3: rule types are checked (AC-154-7; G-1)
 4. US4: the router entry stays lean (AC-154-8; G-4, plus the G-3 owner ratification)
-5. Polish: docs and the agent guide (G-5), full hosted validation, owner items
+5. Polish: docs (G-5), full hosted validation, owner items
 
 All stories can ship in one PR. The merge stays blocked on T024 (cap ratification) and on explicit owner authorisation.
 

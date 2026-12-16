@@ -14,7 +14,7 @@ description: "Task list for SPEC-120 conformance of @atlas/pure-utils"
 
 **Execution rules (apply to every task)**:
 
-- Builds, tests, lint, typecheck, size checks and `npm install`/`npm ci` run **only on GitHub-hosted Actions**, in the `quality` job of `.github/workflows/ci.yml` (G-1, root `AGENTS.md`). Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate.
+- Builds, tests, lint, typecheck, size checks and `npm install`/`npm ci` run **only on GitHub-hosted Actions**, in the `quality` job of `.github/workflows/ci.yml` (G-1, root repository policy). Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate.
 - Where a task says "confirm it fails first", that means a hosted CI run on the task branch. It does not mean a local run.
 - Never edit `spec.md`. Approved size caps are never raised. Provisional caps need the package owner's approval before merge. Nothing in this file grants merge authority.
 
@@ -262,13 +262,13 @@ description: "Task list for SPEC-120 conformance of @atlas/pure-utils"
 - [ ] T041 In the PR description:
   - list the provisional size caps (root, secure, branding) with measured bytes, and request the package owner's approval;
   - flag the R-120-4 "full URL" reading (research R12) for the spec owner;
-  - flag the stale "CI is currently disabled" line in `packages/utils/pure-utils/AGENTS.md` for its owner (research R13). Do not edit that file in this feature.
+  - flag the stale "CI is currently disabled" line in repository policy for its owner (research R13). Do not edit that file in this feature.
 - [ ] T042 Confirm the merge gates before requesting merge:
   - the hosted run is green;
   - required reviews are present;
   - the owner has approved the caps.
 
-  Do not merge without explicit user authorisation (root `AGENTS.md`, constitution "Atlas Execution and Merge Requirements").
+  Do not merge without explicit user authorisation (root repository policy, constitution "Atlas Execution and Merge Requirements").
 
 ---
 
@@ -376,4 +376,4 @@ Each increment is validated by a hosted `quality` run and must not break earlier
 
 - `[P]` means different files and no dependency on an incomplete task. The same-file table above overrides `[P]`.
 - Every constrained field in [data-model.md](./data-model.md) is cited by name in at least one implementing or test task above. The tasks do not restate those constraints; data-model.md is the source of truth.
-- Do not edit `spec.md` (a read-only symlink to `specs/120-utils-pure-utils.md`) or `packages/utils/pure-utils/AGENTS.md`.
+- Do not edit `spec.md` (a read-only symlink to `specs/120-utils-pure-utils.md`) or repository policy.

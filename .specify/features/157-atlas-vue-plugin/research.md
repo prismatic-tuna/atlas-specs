@@ -124,7 +124,7 @@ decision made from the spec and the constitution.
 | AC-157-4 | Server-render test in the Node environment (see R7).                                                                                                                                                                                                                                                                                 |
 
 All of these run through `npm run test` in `packages/libs/atlas-vue/` on
-GitHub-hosted Actions runners only (constitution G-1). They are not run on agent
+GitHub-hosted Actions runners only (constitution G-1). They are not run on local
 compute, a VM or the shared cluster.
 
 ## R9. Toolchain (constitution G-7)

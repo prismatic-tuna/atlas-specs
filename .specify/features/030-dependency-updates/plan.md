@@ -117,7 +117,7 @@ The covered folders are listed in [data-model.md](data-model.md#current-resolved
 | `directories` limit or grouping behaves differently than documented                                 | Quickstart Scenario 4 checks the first run. Fallback: one entry per folder with a split limit.                                   |
 | `*.Dockerfile` or `.slnx` not detected                                                              | Quickstart Scenario 4. Fallback: list the project folders (research R5).                                                         |
 | Pins outside Dependabot (Terraform CLI, .NET SDK, CI tool versions) never move                      | Recorded as a gap (research R6). Out of this spec's concern.                                                                     |
-| Merging a Terraform provider bump is mistaken for applying it                                       | `infra/atlas-terraform/AGENTS.md`: apply only via the approval-gated `GKE deploy`.                                               |
+| Merging a Terraform provider bump is mistaken for applying it                                       | repository policy: apply only via the approval-gated `GKE deploy`.                                               |
 
 ## Complexity Tracking
 

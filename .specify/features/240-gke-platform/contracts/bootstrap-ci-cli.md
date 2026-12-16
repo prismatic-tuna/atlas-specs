@@ -1,7 +1,7 @@
 # Contract: `infra/gcp/bootstrap-ci.sh`
 
 The project owner runs it once, and may re-run it safely. It is never run by
-an agent, CI or the deploy.
+CI or the deploy.
 
 ## Invocation
 

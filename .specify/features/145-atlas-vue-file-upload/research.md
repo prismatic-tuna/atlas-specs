@@ -87,7 +87,7 @@ These assumptions are recorded under Complexity Tracking in `plan.md`. The owner
 - **Decision**: Put the tests in `src/tests/components/FileUpload/`.
 - **Rationale**:
   - `vitest.config.ts` includes only `src/tests/**/*.test.ts`.
-  - The package `AGENTS.md` says to put tests in `src/tests`.
+  - The package repository policy says to put tests in `src/tests`.
   - The existing FileUpload test is already there.
   - A `src/components/FileUpload/tests/` folder, as in the Design, would never run.
 - **Alternatives considered**: Widening the Vitest `include` and lint globs for one family. Rejected as a convention break.
@@ -110,7 +110,7 @@ These assumptions are recorded under Complexity Tracking in `plan.md`. The owner
 
 ## R-10: Validation location (G-1)
 
-- **Decision**: Every command in `quickstart.md` runs on the hosted Actions workflow `.github/workflows/ci.yml` against the PR head. If that workflow does not yet cover a command (for example the size tests or `@atlas/storybook-vue`), add the step to the workflow in the same PR, with review. If hosted Actions is unavailable, queue or escalate. Do not run the commands on agent compute.
-- **Rationale**: The constitution (G-1 and the Atlas Execution requirements) and root `AGENTS.md` override the package `AGENTS.md` line that says CI is disabled and local checks are the gate.
+- **Decision**: Every command in `quickstart.md` runs on the hosted Actions workflow `.github/workflows/ci.yml` against the PR head. If that workflow does not yet cover a command (for example the size tests or `@atlas/storybook-vue`), add the step to the workflow in the same PR, with review. If hosted Actions is unavailable, queue or escalate. Do not run the commands on local compute.
+- **Rationale**: The constitution (G-1 and the Atlas Execution requirements) and root repository policy override the package repository policy line that says CI is disabled and local checks are the gate.
 
 No **NEEDS CLARIFICATION** items remain open. Two points are marked "confirm on the first hosted run": the jsdom `files` setter (R-3) and the logical-properties scope (R-8). Each has a fallback that keeps the design valid.

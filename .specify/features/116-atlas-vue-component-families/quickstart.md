@@ -1,7 +1,7 @@
 # Quickstart: validating the family contract
 
 > **Where to run**: Run these commands only on GitHub-hosted Actions runners, in the
-> `quality` job of `.github/workflows/ci.yml` (G-1). Don't run them on agent compute,
+> `quality` job of `.github/workflows/ci.yml` (G-1). Don't run them on local compute,
 > a VM, or the shared cluster. The commands below are the steps that job runs. To
 > validate a change, open or update the PR and read the job log.
 

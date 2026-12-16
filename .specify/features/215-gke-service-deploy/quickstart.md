@@ -1,7 +1,7 @@
 # Quickstart: validating the GKE service deploy
 
 Every scenario below runs on **GitHub-hosted Actions**, either in a PR job
-or in the approval-gated `GKE deploy` workflow. Don't run any of it on agent
+or in the approval-gated `GKE deploy` workflow. Don't run any of it on local
 compute, on a developer machine as acceptance evidence, or against the
 shared cluster outside an approved deploy (G-1, G-5).
 

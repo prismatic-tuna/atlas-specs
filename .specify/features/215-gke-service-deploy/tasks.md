@@ -28,8 +28,8 @@ description: "Task list for SPEC-215: Deploying services to GKE"
 ## Execution rules (apply to every task)
 
 - Write only under `infra/gcp/gke/`. Don't change `infra/gke/`, any workflow, the app code or `spec.md`.
-- **Don't run builds, tests, linters, `kubectl` or `kubeconform` on agent compute or against the shared GKE cluster.** All checks run on GitHub-hosted Actions runners (constitution G-1, `AGENTS.md`). If hosted Actions isn't available, queue or escalate.
-- No GCP configuration change is planned. If one turns out to be needed (for example a Workload Identity binding), stop and follow `infra/atlas-terraform/AGENTS.md`.
+- **Don't run builds, tests, linters, `kubectl` or `kubeconform` on local compute or against the shared GKE cluster.** All checks run on GitHub-hosted Actions runners (constitution G-1, repository policy). If hosted Actions isn't available, queue or escalate.
+- No GCP configuration change is planned. If one turns out to be needed (for example a Workload Identity binding), stop and follow repository policy.
 - Never put a version, checksum or Kubernetes version into the repo unless it comes from an official source or from the owner (research R1, R6).
 - This task list grants no merge or deploy authority (G-5).
 
@@ -166,7 +166,7 @@ Everything is delivered under `infra/gcp/gke/` at the repository root (plan.md �
 
   Fix what you find by reading the code. Don't run anything locally.
 
-- [ ] T020 Hand quickstart §1–3 (`.specify/features/215-gke-service-deploy/quickstart.md`) to hosted CI. No workflow runs the new scripts yet, and changing workflows is out of scope (plan Open dependency 3). Ask the workflow owner for a GitHub-hosted job that installs the tools from `infra/gcp/gke/tools.env` and runs `check-manifests.sh`, `check-deploy-args.sh`, and `shellcheck` v0.11.0 on `infra/gcp/gke/*.sh` and `infra/gcp/gke/checks/*.sh`. Record the run links. If hosted Actions isn't available, queue or escalate. Never use agent compute instead.
+- [ ] T020 Hand quickstart §1–3 (`.specify/features/215-gke-service-deploy/quickstart.md`) to hosted CI. No workflow runs the new scripts yet, and changing workflows is out of scope (plan Open dependency 3). Ask the workflow owner for a GitHub-hosted job that installs the tools from `infra/gcp/gke/tools.env` and runs `check-manifests.sh`, `check-deploy-args.sh`, and `shellcheck` v0.11.0 on `infra/gcp/gke/*.sh` and `infra/gcp/gke/checks/*.sh`. Record the run links. If hosted Actions isn't available, queue or escalate. Never use local compute instead.
 - [ ] T021 Owner-gated live acceptance of `infra/gcp/gke/deploy.sh` and `infra/gcp/gke/verify.sh` (quickstart §4–5, AC-215-5, AC-215-6), run only inside the approved `GKE deploy` workflow, after these are resolved:
   - Open dependency 1: api-gateway serves `GET /readyz`.
   - Open dependency 2: images are pushed by digest from the owner's chosen build path.

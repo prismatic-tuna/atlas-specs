@@ -21,7 +21,7 @@ description: "Task list for SPEC-117: atlas-vue static families (Icon, Skeleton,
 
 ## Ground rules for every task
 
-- **Where checks run**: Typecheck, lint, format, build and every test run **only on GitHub-hosted Actions** (constitution G-1, root `AGENTS.md`, research R-11). Never run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Confirm the test fails" means seeing it fail on a hosted Actions run of the task branch.
+- **Where checks run**: Typecheck, lint, format, build and every test run **only on GitHub-hosted Actions** (constitution G-1, root repository policy, research R-11). Never run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Confirm the test fails" means seeing it fail on a hosted Actions run of the task branch.
 - **Package root**: All source paths below are relative to `packages/libs/atlas-vue/` unless they start with `docs/` or name another workspace.
 - **Imports**: Use `@atlas-vue/...` aliases, never `../` (`domain-imports` lint). Every public export needs JSDoc. No `any`. Use logical CSS properties.
 - **Test location**: Tests go in `src/tests/components/<Family>/` and `src/tests/styles/`, not `src/components/<Family>/tests/` (deviation R-9, flagged in plan.md for the spec owner).
@@ -183,7 +183,7 @@ description: "Task list for SPEC-117: atlas-vue static families (Icon, Skeleton,
 - [ ] T036 [P] In the `@atlas/storybook-vue` workspace, update every story that imports `@atlas-vue/components/Icons`, uses `AtlasIcon`'s `asChild`, or relies on the old Avatar sizing (research R-12). If none are found, note that in the PR body.
 - [ ] T037 Search `packages/libs/atlas-vue/src/` and confirm no file imports `@atlas-vue/components/Icons`, `src/types/icon` or `src/types/avatar`, and that `src/styles/atlas-vue.css` no longer holds `.atlas-icon`, `.atlas-skeleton`, `.atlas-avatar` or `.atlas-card` rules except through the four `@import` lines (quickstart "Smoke test").
 - [ ] T038 Run every command in `.specify/features/117-atlas-vue-static-families/quickstart.md` ("Check commands") on **GitHub-hosted Actions only**, including the build-output smoke checks and both bundle-size tests. If hosted Actions is unavailable, queue or escalate; never fall back to other compute. Record the tested head SHA, every result (including failures and missing prerequisites) and the exact bundle-size bytes. Never raise a size cap; if one is exceeded, take the numbers to the owner (research R-12).
-- [ ] T039 Write the PR body for `117-atlas-vue-static-families`. Include the T002 `warnOnce` result, the T038 results, and the three deviations from plan.md "Deviations from the spec's Design" (test location R-9, the `warnOnce` precondition R-4, hosted-only validation versus the package `AGENTS.md` "CI is currently disabled" note R-11), flagged for spec-owner review. Keep every existing review, spend, deployment and merge gate. This task gives no merge authority.
+- [ ] T039 Write the PR body for `117-atlas-vue-static-families`. Include the T002 `warnOnce` result, the T038 results, and the three deviations from plan.md "Deviations from the spec's Design" (test location R-9, the `warnOnce` precondition R-4, hosted-only validation versus the package repository policy "CI is currently disabled" note R-11), flagged for spec-owner review. Keep every existing review, spend, deployment and merge gate. This task gives no merge authority.
 
 ---
 
@@ -293,5 +293,5 @@ After Foundational, one worker per family is possible. Edits to the shared files
 
 - `[P]` means a different file and no dependency on an unfinished task.
 - `spec.md` is a read-only symlink to the approved spec. Never edit it. Raise spec deviations with the owner (plan.md "Deviations").
-- No builds, tests or checks on agent compute, the `atlas-sandbox` VM or the shared GKE cluster.
+- No builds, tests or checks on local compute, the `atlas-sandbox` VM or the shared GKE cluster.
 - Never raise a bundle-size cap. Never merge without explicit owner authorization and every gate passing.

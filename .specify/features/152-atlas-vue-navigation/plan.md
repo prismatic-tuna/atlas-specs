@@ -64,7 +64,7 @@ no DOM access before mount, and `useDismiss` already guards `document`.
 
 **Project Type**: Library (Vue component package in a monorepo)
 
-**Performance Goals**: The fixed bundle-size caps in `atlas-vue/AGENTS.md`
+**Performance Goals**: The fixed bundle-size caps in repository policy
 still pass. They are never raised.
 
 **Constraints**:
@@ -96,7 +96,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 | G-1 Hosted CI only         | PASS               | All checks run in the hosted `quality` job ([quickstart.md](./quickstart.md)). The package guide's "CI disabled, local checks are the gate" line conflicts with G-1 and is escalated, not followed (R-11)                                        |
 | G-2 No secrets in Git      | PASS               | No credentials or env files involved                                                                                                                                                                                                             |
 | G-3 Fail closed            | PASS               | A missing `label` is a compile error, not a silent unlabelled landmark. Disabled items block navigation and `select`, and do not close the dropdown                                                                                              |
-| G-4 Additive cloud IAM     | N/A                | No GCP changes. `infra/atlas-terraform/AGENTS.md` is not triggered                                                                                                                                                                               |
+| G-4 Additive cloud IAM     | N/A                | No GCP changes. Repository policy is not triggered                                                                                                                                                                               |
 | G-5 Approval gates         | PASS               | The plan makes no deploy or merge                                                                                                                                                                                                                |
 | G-6 One owner per contract | PASS               | `atlas-vue` owns the Navigation and Dropdown contracts ([contracts/](./contracts/)). One declaration site per type (R-2)                                                                                                                         |
 | G-7 Reproducible builds    | PASS (conditional) | If jsdom and axe-core are not already present from 141, they are exact-pinned and the lockfile is committed                                                                                                                                      |

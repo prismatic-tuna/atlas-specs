@@ -26,9 +26,9 @@ description: "Task list for 157-atlas-vue-plugin (createAtlas)"
 
 ## Execution rules (apply to every task)
 
-- Builds, tests, type checks and bundle checks run **only on GitHub-hosted Actions runners** (constitution G-1, root `AGENTS.md`). Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate; do not fall back.
+- Builds, tests, type checks and bundle checks run **only on GitHub-hosted Actions runners** (constitution G-1, root repository policy). Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate; do not fall back.
 - No new dependencies and no lockfile change (G-7).
-- Use `@atlas-vue/...` path aliases, not `../` imports; add JSDoc to public exports; avoid `any`; tests live in `PKG/src/tests` (package `AGENTS.md`).
+- Use `@atlas-vue/...` path aliases, not `../` imports; add JSDoc to public exports; avoid `any`; tests live in `PKG/src/tests` (package repository policy).
 - Do not edit the spec. Do not name spec IDs in code or docs (G-8).
 - No merge without explicit owner authorisation and all review, spend and deployment gates.
 
@@ -130,7 +130,7 @@ Part of this feature already exists. Tasks below close the gaps against the cont
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-**Purpose**: Docs in the same PR (package `AGENTS.md`: update docs with every API or behaviour change), then hosted validation.
+**Purpose**: Docs in the same PR (package repository policy: update docs with every API or behaviour change), then hosted validation.
 
 - [ ] T014 [P] Update `docs/i18n.md`. The API table row for `createAtlas(options?)` (around line 149) lists only `locale`; list all four options. The design note "Today the only domain is `locale`" (around line 547) is out of date; change it to describe the four optional fields. State the install order flags → policy → locale → builder. Do not name spec IDs (G-8).
 - [ ] T015 [P] Update `docs/feature-flags.md` and `docs/policy.md` next to their `createAtlas` setup examples. Add one sentence each: flags and policy install before locale and builder, so their stores exist before the first render. Also mention that `createAtlas` installs them through `app.use`, so installing the same plugin object directly as well does not install it twice. Do not name spec IDs (G-8).
@@ -205,6 +205,6 @@ Task: "T015 Update docs/feature-flags.md and docs/policy.md"
 
 ## Notes
 
-- Instruction conflict to resolve before execution: `packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled; these local checks are the gate". The root `AGENTS.md` and constitution G-1 require GitHub-hosted Actions only, with queue or escalate as the fallback. These tasks follow the root rules. The owner should confirm, or hosted CI should be enabled, before T016.
-- Package size caps (package `AGENTS.md`, D59) are unaffected by design. If any existing `bundleSize` test exceeds a cap in the hosted run, report the exact bytes to the owner; never raise a cap.
+- Instruction conflict to resolve before execution: repository policy says "CI is currently disabled; these local checks are the gate". The root repository policy and constitution G-1 require GitHub-hosted Actions only, with queue or escalate as the fallback. These tasks follow the root rules. The owner should confirm, or hosted CI should be enabled, before T016.
+- Package size caps (package repository policy, D59) are unaffected by design. If any existing `bundleSize` test exceeds a cap in the hosted run, report the exact bytes to the owner; never raise a cap.
 - [P] tasks = different files, no dependency on incomplete tasks. [USn] maps to the story table at the top.

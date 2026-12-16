@@ -1,6 +1,6 @@
 # Atlas repository inventory
 
-Snapshot `a5450f3765ec9b7ad77e46a852a12a47a42aa769` on the requested main checkout. [All paths and classifications](files.csv) come from the HEAD tree, excluding this report, installed dependencies and local build outputs.
+Snapshot `a5450f3765ec9b7ad77e46a852a12a47a42aa769` on the requested main checkout. [Selected paths and classifications](files.csv) come from the HEAD tree, excluding this report, installed dependencies and local build outputs.
 
 | Area | Files | How to navigate |
 |---|---:|---|
@@ -10,7 +10,9 @@ Snapshot `a5450f3765ec9b7ad77e46a852a12a47a42aa769` on the requested main checko
 | infra | 87 | Mesh, GKE, Terraform, portal images and proposals. [Stack and deployment](technology-stack.md) distinguishes fixtures from workloads. |
 | scripts, eslint-rules, .github | 30 | Developer wrappers, smoke and deployment checks, lint rules, five workflows and Dependabot |
 | docs, specs, openspec, .specify | 880 | Guides, images, target designs and workflow records. See [framework review](../../analysis/frameworks.md). |
-| Remaining paths | 43 | Root tooling, policies, agent skills, licensing, editor settings and reports |
+| Remaining paths | 43 | Root tooling, policies, licensing, editor settings and reports |
+
+Counts describe the full source snapshot. The linked inventory includes only selected paths.
 
 ## Operational evidence
 

@@ -9,7 +9,7 @@ This guide proves the feature works end to end. The APIs are in
 
 Every command runs on the **GitHub-hosted `quality` job** in
 `.github/workflows/ci.yml` on the pull request (constitution G-1). Do not run
-them on agent compute, a VM or the shared GKE cluster. If hosted Actions is
+them on local compute, a VM or the shared GKE cluster. If hosted Actions is
 unavailable, queue the run or escalate. The PR body records the head SHA tested.
 
 ## Prerequisites

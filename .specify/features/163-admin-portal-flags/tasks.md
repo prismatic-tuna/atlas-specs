@@ -15,7 +15,7 @@ description: "Task list for the admin-portal flag reader"
 **Execution rules (apply to every task)**:
 
 - The app root is `apps/admin-portal/` (not `apps/atlas-monorepo/admin-portal/` as the spec says; research.md Finding 0, open item O-1). Paths below are relative to the repository root.
-- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Never on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate (constitution G-1, root `AGENTS.md`).
+- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Never on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate (constitution G-1, root repository policy).
 - Never edit `.specify/features/163-admin-portal-flags/spec.md` (read-only symlink).
 - Use the `@/` alias (no `../` imports). Do not change `src/stores/session.ts` recheck machinery (plan.md Complexity Tracking) unless a task below shows it failing.
 - Merge requires explicit owner authorisation and all gates. These tasks grant no merge authority.

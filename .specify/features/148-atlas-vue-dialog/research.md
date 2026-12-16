@@ -87,7 +87,7 @@ resolves one open question.
 - **Rationale**: jsdom 27 does not implement modal top-layer focus behaviour,
   so focus return after a native close can only be proven in a browser.
 - **Alternatives considered**: running checks on a developer machine or a VM.
-  Rejected by G-1 and the root `AGENTS.md`.
+  Rejected by G-1 and the root repository policy.
 
 ## R6. Accessibility checks (AC-148-5)
 
@@ -108,7 +108,7 @@ resolves one open question.
 ## R7. Test location
 
 - **Decision**: `src/tests/components/Dialog/`.
-- **Rationale**: The package `AGENTS.md` and the `exported-jsdoc` lint expect
+- **Rationale**: The package repository policy and the `exported-jsdoc` lint expect
   tests in `src/tests`. The Vitest `include` is `src/tests/**/*.test.ts`. A
   `tests/` folder inside the family folder would not be collected.
 - **Alternatives considered**: `src/components/Dialog/tests/`, as in the

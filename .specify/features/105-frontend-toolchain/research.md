@@ -208,7 +208,7 @@ only (G-1).
 different owner (G-6).
 **Decision.** This plan adds no workflow. The acceptance commands
 (contracts/workspace-scripts.md) are what a hosted job runs. Acceptance waits
-until that job exists. Nothing is run locally or on agent compute instead.
+until that job exists. Nothing is run locally or on local compute instead.
 
 ## R-12 Spec inconsistency: AC-105-1 command
 

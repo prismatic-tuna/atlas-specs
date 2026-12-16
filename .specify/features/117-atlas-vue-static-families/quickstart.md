@@ -4,7 +4,7 @@ Use this guide to check that the feature works end to end. It's not an implement
 
 ## Where this runs
 
-**Only on GitHub-hosted Actions runners** (constitution G-1). Don't run these commands on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. Record the tested head SHA and every result (including failures and missing prerequisites) in the PR body.
+**Only on GitHub-hosted Actions runners** (constitution G-1). Don't run these commands on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. Record the tested head SHA and every result (including failures and missing prerequisites) in the PR body.
 
 ## Prerequisites
 

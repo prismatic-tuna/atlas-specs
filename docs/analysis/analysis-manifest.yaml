@@ -5,7 +5,6 @@ scope: tracked HEAD tree
 gate: 5
 status: r0_review_open
 frameworks:
-  bmad_method: 7.2.1
   openspec: 2.4.1
   existing_openspec_strict_passed: 24
   spec_kit_integration: 1.5.1.dev0

@@ -30,7 +30,7 @@ description: "Task list for atlas-vue actions: Button and Link"
 - Cross-domain imports use `@atlas-vue/...` aliases, never `../` (package rule, `domain-imports` lint).
 - Every public export gets JSDoc. Do not use `any`.
 - Tests live in `PKG/src/tests/components/<Family>/` (research R-4), start with `// @vitest-environment jsdom`, and mount with Vue's `createApp` + `h` like the existing tests in `PKG/src/tests/components/`.
-- **Execution (G-1)**: every install, build, test and check runs on GitHub-hosted Actions runners only. Do not use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+- **Execution (G-1)**: every install, build, test and check runs on GitHub-hosted Actions runners only. Do not use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 ---
 
@@ -190,7 +190,7 @@ description: "Task list for atlas-vue actions: Button and Link"
 - [ ] T030 In the PR body, list the owner follow-ups that `spec.md` cannot carry (it must not be edited), from plan.md "Spec deviations and owner follow-ups":
   - R-1: `useDisabledControl` is exported from `@atlas-vue/composables`.
   - R-4: tests live in `src/tests/components/…`.
-  - R-7: `PKG/AGENTS.md` "local checks are the gate" conflicts with G-1.
+  - R-7: repository policy "local checks are the gate" conflicts with G-1.
 
   Leave the merge to the existing review gates (CodeRabbit on the current head included). No merge authority is assumed.
 
@@ -296,4 +296,4 @@ After Phase 2, developer A takes US1 then US2 (Button), and developer B takes US
 - [P] tasks touch different files and have no incomplete dependencies.
 - `spec.md` is a read-only symlink. Record deviations in the PR body (T030), never in the spec.
 - Already-met behaviour (R-141-2/3/4/7 and most of R-141-5/6) changes only where research R-6 says so. Otherwise the tests prove it.
-- No GCP changes, so `infra/atlas-terraform/AGENTS.md` does not apply.
+- No GCP changes, so repository policy does not apply.

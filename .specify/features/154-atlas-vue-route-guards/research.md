@@ -101,7 +101,7 @@ Gaps G-1 to G-5 below feed `tasks.md`.
 - **Current state**: `src/tests/router/bundleSize.test.ts` enforces caps that it
   labels as "Proposed D79": `router.js` 1,600 raw / 800 gzip,
   `policy/router.js` 555 / 372, and `flags/router.js` 530 / 380. The package's
-  `AGENTS.md` lists the fixed caps, says only the owner may change them (D59),
+  repository policy lists the fixed caps, says only the owner may change them (D59),
   and contains **no router caps**. Its size-test command also omits the router
   test.
 - **Decision**: Treat the existing numbers as the working budget. **Do not
@@ -133,11 +133,11 @@ Gaps G-1 to G-5 below feed `tasks.md`.
   `.github/workflows/ci.yml` (`ubuntu-latest`). It runs typecheck, build,
   `lint:package` and `npm test`, in that order, so `dist/` exists when the size
   tests run. If hosted Actions is unavailable, queue or escalate. Do not run the
-  checks on agent compute or the shared GKE cluster.
-- **Conflict found**: The package's `AGENTS.md` says "CI is currently disabled;
+  checks on local compute or the shared GKE cluster.
+- **Conflict found**: The package's repository policy says "CI is currently disabled;
   these local checks are the gate". That conflicts with constitution G-1 and the
-  root `AGENTS.md`, which take precedence. The `quality` job also has no
-  `if: false`, so the note looks stale. The package `AGENTS.md` should be updated
+  root repository policy, which take precedence. The `quality` job also has no
+  `if: false`, so the note looks stale. The package repository policy should be updated
   in the same PR (gap G-5), which also adds the router size test to its command list.
 
 ## R-8 Best practices confirmed in the existing design
@@ -162,7 +162,7 @@ Gaps G-1 to G-5 below feed `tasks.md`.
 | G-2 | R-154-4, AC-154-3           | Catch a synchronous throw from `whenReady` and add a test                                                                                                                                                   |
 | G-3 | AC-154-8                    | Get the owner to ratify the router caps (no cap edits)                                                                                                                                                      |
 | G-4 | AC-154-8, D-154-2           | Mark `vue-router` as external in `vite.config.ts`                                                                                                                                                           |
-| G-5 | Constitution G-1, docs rule | Update package `AGENTS.md` (hosted CI, router size test); update `docs/policy.md` §5 for typed `RouteMeta`. The risk mitigation ("not security") is already in `docs/policy.md` and `docs/feature-flags.md` |
+| G-5 | Constitution G-1, docs rule | Update package repository policy (hosted CI, router size test); update `docs/policy.md` §5 for typed `RouteMeta`. The risk mitigation ("not security") is already in `docs/policy.md` and `docs/feature-flags.md` |
 
 All `NEEDS CLARIFICATION` items are resolved. Open items for the owner, not
 blocking the design: the stale Assumes text (R-1), the never-settling timeout

@@ -14,7 +14,7 @@ description: "Task list for SPEC-170 docs-portal product story index"
 
 **Delivery path**: All source paths are under `apps/docs-portal/`, the existing `@atlas/docs-portal` workspace, not the spec's `apps/atlas-monorepo/docs-portal/` (plan.md "Structure Decision", research R1). This is a conformance pass on an existing app: keep what already meets the spec and change only what the tasks name.
 
-**Execution rule**: Do not run builds, tests or type checks on agent compute or the shared GKE cluster. Acceptance runs only in the `quality` job of `.github/workflows/ci.yml` on GitHub-hosted Actions (constitution G-1, quickstart.md). If hosted Actions is unavailable, queue the run or escalate.
+**Execution rule**: Do not run builds, tests or type checks on local compute or the shared GKE cluster. Acceptance runs only in the `quality` job of `.github/workflows/ci.yml` on GitHub-hosted Actions (constitution G-1, quickstart.md). If hosted Actions is unavailable, queue the run or escalate.
 
 ## Format: `[ID] [P?] [Story] Description`
 

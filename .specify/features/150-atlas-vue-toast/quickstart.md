@@ -3,7 +3,7 @@
 ## Where this runs
 
 Every command below runs on **GitHub-hosted Actions runners** only (constitution
-G-1). Do not run them on agent compute, a developer machine, the retired
+G-1). Do not run them on local compute, a developer machine, the retired
 `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable,
 queue or escalate.
 

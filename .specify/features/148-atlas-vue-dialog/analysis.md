@@ -60,7 +60,7 @@
 
 The dev-warning conditions in data-model.md:44–48 are cited only as a group, by T017, and are not `Entity.field` definitions. Their behaviour is covered by T016–T018.
 
-**Constitution Alignment Issues:** None. G-1 is respected: every check runs on hosted Actions. The conflict with `PKG/AGENTS.md` ("CI is currently disabled") is correctly resolved in favour of the root rules. G-7 is respected through T013's pinned dev dependency, lockfile entry and escalation step. The merge and approval gates are kept in T023.
+**Constitution Alignment Issues:** None. G-1 is respected: every check runs on hosted Actions. The conflict with repository policy ("CI is currently disabled") is correctly resolved in favour of the root rules. G-7 is respected through T013's pinned dev dependency, lockfile entry and escalation step. The merge and approval gates are kept in T023.
 
 **Unmapped Tasks:** T001 (test helpers), T002 (stylesheet move, from the spec's Design section), T021 (docs, in plan scope), T022 (audit against plan constraints), T023 (hosted validation, G-1 and gates). All of them come from the plan or the constitution and are justified.
 

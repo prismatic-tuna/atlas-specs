@@ -4,8 +4,8 @@
 
 ## Where this runs
 
-Every step below runs **on GitHub-hosted Actions runners** (G-1, root `AGENTS.md`). Do
-not run them on agent compute, a developer machine as the acceptance gate, the retired
+Every step below runs **on GitHub-hosted Actions runners** (G-1, root repository policy). Do
+not run them on local compute, a developer machine as the acceptance gate, the retired
 `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or
 escalate. Record the tested head SHA and every result in the PR body.
 

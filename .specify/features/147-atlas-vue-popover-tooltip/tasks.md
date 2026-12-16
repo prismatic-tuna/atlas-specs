@@ -10,7 +10,7 @@ description: "Task list for SPEC-147 atlas-vue anchored overlays: Popover and To
 
 **Tests**: Included. The spec's acceptance criteria (AC-147-1 … AC-147-6) name component tests, shadow-root tests, fake-timer tests, browser tests and accessibility checks, so each story writes its tests first.
 
-**Execution rule (constitution G-1, Atlas Execution and Merge Requirements)**: No task runs `npm`, Vitest, a build, lint or type check on agent compute, a developer VM, the retired `atlas-sandbox` VM or the shared GKE cluster. Every "verify" step means "verify on the GitHub-hosted Actions run for the task branch". If hosted Actions is unavailable, queue or escalate. Nothing in this file authorizes a merge.
+**Execution rule (constitution G-1, Atlas Execution and Merge Requirements)**: No task runs `npm`, Vitest, a build, lint or type check on local compute, a developer VM, the retired `atlas-sandbox` VM or the shared GKE cluster. Every "verify" step means "verify on the GitHub-hosted Actions run for the task branch". If hosted Actions is unavailable, queue or escalate. Nothing in this file authorizes a merge.
 
 **Organization**: The spec has no numbered user stories. The stories below come from its two delivered families. Each one can be built, tested and shipped on its own:
 

@@ -23,8 +23,8 @@ US1 and US2 are validated statically. The first live deploy carries US1, US2 and
 
 ## Execution rules (apply to every task)
 
-- **Hosted CI only (G-1, AGENTS.md)**: kubeconform, istioctl analyze, shellcheck, Terraform validation and .NET tests run on GitHub-hosted Actions. Never on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
-- **Gates (G-5, `infra/atlas-terraform/AGENTS.md`)**: never run Terraform apply, `install-mesh.sh` or `checks/mesh.sh` against live GCP or the cluster by hand. Live runs happen only through the approval-gated deploy, started and approved by the owner. No merges without explicit owner authorization.
+- **Hosted CI only (G-1, repository policy)**: kubeconform, istioctl analyze, shellcheck, Terraform validation and .NET tests run on GitHub-hosted Actions. Never on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+- **Gates (G-5, repository policy)**: never run Terraform apply, `install-mesh.sh` or `checks/mesh.sh` against live GCP or the cluster by hand. Live runs happen only through the approval-gated deploy, started and approved by the owner. No merges without explicit owner authorization.
 - **Ownership (G-6)**: do not edit `.github/workflows/**`, the bootstrap, the root's other Terraform files, `infra/gcp/gke/manifests/**`, `verify.sh` or the gateway. Hand requests to their owners (T002–T005).
 - **Secrets (G-2)**: never commit or print keys, tokens, PEM bodies, Secret data or kubeconfig. Certificate output is limited to SAN URIs, validity dates and fingerprints (research R-13).
 

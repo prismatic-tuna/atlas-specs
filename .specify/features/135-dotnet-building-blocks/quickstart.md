@@ -2,7 +2,7 @@
 
 This guide lists the scenarios that prove the port works. Every command runs
 on a **GitHub-hosted Actions runner** (G-1), not on a developer machine, an
-agent machine, a VM or the shared cluster. The commands are given so a CI job
+local machine, a VM or the shared cluster. The commands are given so a CI job
 or reviewer can reproduce them. Details are in
 [contracts/checks.md](contracts/checks.md) and
 [contracts/build-settings.md](contracts/build-settings.md).

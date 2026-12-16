@@ -1,7 +1,7 @@
 # Research: atlas-vue Primitive
 
 Phase 0 for [plan.md](./plan.md). The sources were the approved spec (its Stack
-field and Design section), the constitution, the root and package `AGENTS.md`
+field and Design section), the constitution, the root and package repository policy
 files, and the files that exist today under
 `packages/libs/atlas-vue/src/components/Primitive/`. No builds, tests, git or
 network commands were run.
@@ -156,16 +156,16 @@ one element.")` once per render, and only when `attrs` is non-empty. The
   limits the scan of fragment siblings (D-113-2). When a limit is reached, the
   function returns `undefined` rather than guessing (G-3).
 
-## R9: Where checks run (G-1 vs the package `AGENTS.md`)
+## R9: Where checks run (G-1 vs the package repository policy)
 
 - **Decision**: All validation happens in the GitHub-hosted `ci.yml` job on the
   PR. That job runs `npm ci`, `lint`, `test:lint-rules`, `format:check`,
   `typecheck`, `build`, `lint:package -w atlas-vue` and `npm test`, which
   includes the atlas-vue bundle-size tests. If hosted Actions is unavailable,
-  the work is queued or escalated, with no fallback to local, Capy, the
+  the work is queued or escalated, with no fallback to local, the
   `atlas-sandbox` VM or GKE.
 - **Rationale**: The constitution (G-1, Atlas Execution) and the root
-  `AGENTS.md` take precedence over the package guide's "CI is currently
+  repository policy take precedence over the package guide's "CI is currently
   disabled; these local checks are the gate". The `ci.yml` job that runs these
   checks is active for `pull_request`. Only the `data-contracts` job is paused.
 - **Note**: The package guide asks for local check results and a head SHA in

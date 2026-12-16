@@ -11,7 +11,7 @@ This guide proves the feature works from end to end. The full API is in
 
 Every command below runs on the **GitHub-hosted `quality` job** in
 `.github/workflows/ci.yml` (`ubuntu-latest`), which runs on pull requests
-(constitution G-1). Do not run the commands on agent compute, a VM or the shared
+(constitution G-1). Do not run the commands on local compute, a VM or the shared
 GKE cluster. If hosted Actions is unavailable, queue the run or escalate. The
 PR body records the head SHA the run tested.
 

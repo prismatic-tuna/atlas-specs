@@ -4,11 +4,11 @@ This guide shows how to prove the feature works. The API is in [contracts/tabs-c
 
 ## Where this runs
 
-All builds, tests and checks run **only** on GitHub-hosted Actions, in the `quality` job of `.github/workflows/ci.yml`. That job runs on every `pull_request` (constitution G-1, root `AGENTS.md`).
+All builds, tests and checks run **only** on GitHub-hosted Actions, in the `quality` job of `.github/workflows/ci.yml`. That job runs on every `pull_request` (constitution G-1, root repository policy).
 
-- Do not run these checks on a developer machine, agent (Capy) compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
+- Do not run these checks on a developer machine, local compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
 - If hosted Actions is unavailable, queue or escalate. Do not fall back to another runner.
-- `packages/libs/atlas-vue/AGENTS.md` says local checks are the gate. That guidance is out of date and overridden here (research R11).
+- repository policy says local checks are the gate. That guidance is out of date and overridden here (research R11).
 
 ## Prerequisites
 

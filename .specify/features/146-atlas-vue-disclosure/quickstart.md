@@ -7,7 +7,7 @@ The guide to proving the feature works. Behaviour is defined in
 ## Where this runs
 
 Run all commands on **GitHub-hosted Actions** against the final PR head (G-1). Do not
-use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted
+use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted
 Actions is unavailable, queue or escalate. Record each result and the tested head SHA in
 the PR body.
 
@@ -49,5 +49,5 @@ To focus on the family, run `npm test -w atlas-vue -- src/tests/components/Discl
 | 9   | axe-core run in open, closed and disabled states                              | Zero violations, including closed `aria-controls` with unmounted content                                                                            | AC-146-4            |
 | 10  | Dropdown and HeaderProductMenu: outside click / Escape while open             | Still close, behaviour preserved                                                                                                                    | research R3         |
 | 11  | Navbar at `md` and up with the mobile menu closed                             | Navigation visible; below `md`, hidden until toggled                                                                                                | research R4         |
-| 12  | Size tests                                                                    | Under the caps. If over, report the exact bytes to the owner; never raise a cap                                                                     | AGENTS size rule    |
+| 12  | Size tests                                                                    | Under the caps. If over, report the exact bytes to the owner; never raise a cap                                                                     | Repository size rule    |
 | 13  | `docs/components/Disclosure.md`                                               | API and CSS sections match the contract; change history lists the three breaking changes                                                            | Docs rule           |

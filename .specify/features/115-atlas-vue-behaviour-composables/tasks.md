@@ -12,7 +12,7 @@ description: "Task list for SPEC-115 atlas-vue behaviour composables"
 
 **Organization**: The spec lists requirements (R-115-1 … R-115-15), not user stories. They are grouped below into eight independently testable stories. Priority follows how much later work depends on each group.
 
-**Where checks run**: Every build, test, typecheck and lint step runs **only on GitHub-hosted Actions** (constitution G-1, repository `AGENTS.md`, [research.md § R-13](./research.md#r-13-where-acceptance-checks-run)). "Confirm it fails" or "passes" in any task below means "in the hosted CI run". If hosted Actions is unavailable, queue or escalate. Do not run checks on a developer machine, on agent compute or on the shared GKE cluster.
+**Where checks run**: Every build, test, typecheck and lint step runs **only on GitHub-hosted Actions** (constitution G-1, repository repository policy, [research.md § R-13](./research.md#r-13-where-acceptance-checks-run)). "Confirm it fails" or "passes" in any task below means "in the hosted CI run". If hosted Actions is unavailable, queue or escalate. Do not run checks on a developer machine, on local compute or on the shared GKE cluster.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -355,7 +355,7 @@ The tasks below resolve these. Items marked **owner** are also listed in T045.
 - [ ] T044 Run the whole [quickstart.md](./quickstart.md) workflow on GitHub-hosted Actions only (`.github/workflows/ci.yml`), including both bundle-size tests:
   - Record each result and the tested head SHA in the PR description.
   - If a size cap is exceeded, report the exact byte counts to the owner; never raise a cap.
-  - If hosted Actions is unavailable, queue or escalate; never fall back to local, agent or cluster compute.
+  - If hosted Actions is unavailable, queue or escalate; never fall back to local or cluster compute.
 - [ ] T045 List these open items for the owner in the PR description:
   1. Hosted CI availability (plan.md Open item 1).
   2. The test folder `CMP/tests/` versus the package guide's `src/tests` (plan.md Open item 2), and the lint override from T003.
@@ -455,7 +455,7 @@ US1 | US2 | US4 | US6 | US7 | US8 tests (T038) can all proceed in parallel
 
 ### Parallel team strategy
 
-After Foundational, separate workers can take US1, US2, US4, US6, US7 and US8 at the same time. US3 and US5 start their `useAnchoredLayer` and `useAnnouncer` parts once T017 and T018 are done. Each worker follows the repository `AGENTS.md` handoff rules: a pinned commit SHA, `agents/worker.md`, and hosted CI only.
+After Foundational, separate workers can take US1, US2, US4, US6, US7 and US8 at the same time. US3 and US5 start their `useAnchoredLayer` and `useAnnouncer` parts once T017 and T018 are done.
 
 ---
 

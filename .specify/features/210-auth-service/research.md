@@ -263,6 +263,6 @@ devices:manage}, atlas-sandbox: member {account:read}])`. It is idempotent:
 
   The workflow itself belongs to the workflows owner.
 
-- **Rationale**: Constitution G-1 and the repository instructions: no agent
+- **Rationale**: Constitution G-1 and the repository instructions: no local
   compute, retired VM or shared GKE cluster.
 - **Alternatives considered**: None permitted.

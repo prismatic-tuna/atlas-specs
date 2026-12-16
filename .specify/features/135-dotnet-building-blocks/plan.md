@@ -96,7 +96,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 | Rule                             | Status | How the plan complies                                                                                                                                                                                                       |
 | -------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| G-1 Hosted CI only               | PASS*  | Every AC command runs on hosted runners ([quickstart](quickstart.md)). Lock files are generated on a hosted runner, not on agent compute. *The zero-skip script and SDK install still need CI wiring (O-1, O-2)             |
+| G-1 Hosted CI only               | PASS*  | Every AC command runs on hosted runners ([quickstart](quickstart.md)). Lock files are generated on a hosted runner, not on local compute. *The zero-skip script and SDK install still need CI wiring (O-1, O-2)             |
 | G-2 No secrets in Git            | PASS   | `ATLAS_TEST_MONGO_URL` points at a disposable, credential-free loopback replica set in CI. No `.env` is added. The fallback to the application `MONGODB_URI` is removed                                                     |
 | G-3 Fail closed                  | PASS   | The provider gate fails instead of skipping. Scripts exit 2 on environment errors. Guard targets fail the build. Admission behaviour (`DataStatus.Failed` default, `InvalidTenant`, `Unavailable`) is ported unchanged      |
 | G-4 Additive cloud IAM           | N/A    | No cloud resources                                                                                                                                                                                                          |
@@ -201,7 +201,7 @@ on hosted CI is incomplete.
   `apps/atlas-services/*/Dockerfile` must match the pinned version.
 - **O-3 Lock-file bootstrap.** The first `packages.lock.json` set must come
   from a restore on a hosted runner, for example a non-locked restore whose
-  lock files are uploaded as an artifact and committed. No agent machine or
+  lock files are uploaded as an artifact and committed. No local machine or
   cluster may generate them.
 - **O-4 Spec wording.** AC-135-2 names `ATLAS_TEST_MONGO_URL`, while the
   source and its CI use `ATLAS_TEST_MONGODB_URI`. This plan follows the spec

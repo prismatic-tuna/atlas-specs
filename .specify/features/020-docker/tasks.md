@@ -22,9 +22,9 @@ description: "Task list for 020-docker: Docker images"
 
 ## Execution rules (apply to every task)
 
-- **Hosted CI only (G-1, AGENTS.md)**: every build, hadolint, Trivy, gitleaks, `docker` and digest lookup runs on GitHub-hosted Actions. Never run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+- **Hosted CI only (G-1, repository policy)**: every build, hadolint, Trivy, gitleaks, `docker` and digest lookup runs on GitHub-hosted Actions. Never run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 - **Digests (research R-2)**: never invent a `sha256`. Resolve each one with `docker buildx imagetools inspect <image>:<tag>` in a hosted Actions run, or take it from a dependency-update PR.
-- **Ownership (G-6)**: do not edit `.github/workflows/**`. Changes to the Cloud Build trigger, service account or registry are GCP changes. They go through `infra/atlas-terraform/AGENTS.md` and are out of scope here.
+- **Ownership (G-6)**: do not edit `.github/workflows/**`. Changes to the Cloud Build trigger, service account or registry are GCP changes. They go through repository policy and are out of scope here.
 - **Gates (G-5)**: no deploys and no merges without explicit owner authorization. Keep all review, spend, deployment and merge gates.
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -272,7 +272,7 @@ These paths come from the spec's _Design_ and the plan's _Source Code_ tree. The
 - [ ] T056 Run quickstart.md _Scenario 1_ negative cases in a throwaway PR on hosted Actions, then revert them. Confirm `infra/docker/check-docker-layout.sh` exits `1` with `AC-020-2b`, `AC-020-2c`, `AC-020-2a`, `R-020-9` and `R-020-5` findings as listed.
 - [ ] T057 Run quickstart.md _Scenario 2_ negative cases in a throwaway PR on hosted Actions, then revert them. Confirm `infra/docker/image-checks.sh` fails AC-020-4, AC-020-6 (value redacted in the log), AC-020-7 and AC-020-5 as listed. Use only fake, pattern-matching secret values. Close the PR without merging.
 - [ ] T058 [P] Review `infra/gcp/cloudbuild/build.yaml` for release parity as in quickstart.md _Scenario 3_: one step per Dockerfile, every tag ends in `:${COMMIT_SHA}`, there is no `latest`, and the R-020-9 rule is green. This is a review only; do not run Cloud Build.
-- [ ] T059 Retire the legacy Docker files listed in T004 (`.dockerignore`, `infra/portal/Dockerfile`, `infra/portal/default.conf.template` and the others) only after the owner approves and the owners of `.github/workflows/gke-deploy.yml` and `infra/gke/cloudbuild-build.yaml` have moved those consumers to the new Dockerfiles. Keep all deploy approval gates (G-5). Any Cloud Build trigger or registry change goes through `infra/atlas-terraform/AGENTS.md`.
+- [ ] T059 Retire the legacy Docker files listed in T004 (`.dockerignore`, `infra/portal/Dockerfile`, `infra/portal/default.conf.template` and the others) only after the owner approves and the owners of `.github/workflows/gke-deploy.yml` and `infra/gke/cloudbuild-build.yaml` have moved those consumers to the new Dockerfiles. Keep all deploy approval gates (G-5). Any Cloud Build trigger or registry change goes through repository policy.
 - [ ] T060 [P] Do a final secrets and pinning review of every new Dockerfile, `Dockerfile.dockerignore`, `apps/atlas-services/.env.example`, `apps/atlas-monorepo/.env.example`, both `docker-compose.yml` files and `infra/gcp/cloudbuild/build.yaml`. Check for:
   - no secret values (G-2);
   - no `latest` tags;

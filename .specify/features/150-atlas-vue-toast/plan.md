@@ -63,7 +63,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 | G-6 One owner per contract | Yes      | PASS   | `atlas-vue` owns the Toast API ([contracts/toast.md](./contracts/toast.md)). Shared code is used only through `@atlas-vue/*` exports (`domain-imports`).                                                      |
 | G-7 Reproducible builds    | Yes      | PASS   | No new dependencies here. jsdom and axe-core arrive pinned with the family-rules precondition.                                                                                                                |
 | G-8 One spec, one concern  | Yes      | PASS   | This plan builds only the Toast family. Locale, lint and test-helper infrastructure are preconditions, not built here. No other spec is referenced.                                                           |
-| Atlas execution and merge  | Yes      | PASS   | No agent-compute runs. Merge needs explicit owner authorisation and all gates.                                                                                                                                |
+| Atlas execution and merge  | Yes      | PASS   | No local runs. Merge needs explicit owner authorisation and all gates.                                                                                                                                |
 
 **Post-design re-check (after Phase 1)**: PASS. The design adds no dependencies or
 infrastructure and keeps all validation on hosted CI. Moving `useToast` out of

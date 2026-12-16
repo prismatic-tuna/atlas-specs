@@ -10,6 +10,6 @@ Documentation snapshot from [prismatic-tuna/atlas-monorepo at ee5f804](https://g
 | Contracts | [OpenAPI](docs/as-is/contracts/openapi.yaml) · [Protocol Buffers](proto/) |
 | Findings | [Analysis](docs/analysis/) · [Validation evidence](docs/as-is/validation/) · [Reports](reports/) |
 | Guides | [Components](docs/components/) · [Applications](apps/) · [Packages](packages/) · [Infrastructure](infra/) · [Script guides](scripts/) |
-| Project practices | [Constitution](.specify/memory/constitution.md) · [Templates](.specify/templates/) · [Team reference](agents/) · [Archived skills](agent-reference/skills/) |
+| Project practices | [Constitution](.specify/memory/constitution.md) · [Templates](.specify/templates/) |
 
-The snapshot preserves source content. Links to implementation files and runnable examples may require the original monorepo. Its README is stored as MONOREPO.md, its AGENTS.md files as MONOREPO-AGENTS.md, and its .agents/skills documents under agent-reference/skills to keep them inactive.
+This collection focuses on product and engineering documentation. Links to implementation files and runnable examples may require the original monorepo. Its README is stored as MONOREPO.md.

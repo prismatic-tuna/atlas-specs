@@ -69,7 +69,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 | G-6 One owner per contract | Yes              | `atlas-vue` owns the locale API ([contracts/locale-api.md](./contracts/locale-api.md)). Each family owns its keys ([contracts/message-keys.md](./contracts/message-keys.md)). The locale module owns no key.                  | PASS   |
 | G-7 Reproducible builds    | Yes              | No dependency added. jsdom is deliberately not added (R8). The lockfile is unchanged.                                                                                                                                         | PASS   |
 | G-8 One spec, one concern  | Yes, with a note | The plan names files, not other specs. Moving each family's keys into an augmentation block in that family's folder is the minimum edit needed to keep the package compiling. It changes no component text or behaviour (R3). | PASS   |
-| Execution & merge          | Yes              | No agent-compute or cluster checks. Merging needs explicit owner authorization and all gates.                                                                                                                                 | PASS   |
+| Execution & merge          | Yes              | No local or cluster checks. Merging needs explicit owner authorization and all gates.                                                                                                                                 | PASS   |
 
 **Post-design re-check (after Phase 1)**: PASS. The design adds no dependency, service or infrastructure. The one external effect, the removed `atlas-vue/testing` export, is disclosed and gated on owner sign-off (R7).
 

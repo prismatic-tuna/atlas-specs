@@ -8,9 +8,9 @@ not an implementation guide.
 ## Where it runs
 
 All builds, tests and checks run **only on GitHub-hosted Actions** (G-1 and
-the root `AGENTS.md`). Nothing below runs on a developer machine, on agent
+the root repository policy). Nothing below runs on a developer machine, on local
 compute, on the shared GKE cluster or on `atlas-sandbox`. The
-`packages/libs/atlas-vue/AGENTS.md` line "CI is currently disabled; these
+repository policy line "CI is currently disabled; these
 local checks are the gate" is superseded (research R10). If hosted Actions is
 unavailable, queue the run or escalate to the owner. Do not fall back.
 

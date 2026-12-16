@@ -6,8 +6,8 @@ Where each scenario runs:
 - **Owner**: by the project owner only.
 - **Deploy**: inside the approval-gated deploy.
 
-Agents do not run these commands against the cloud, the shared cluster or
-agent compute (G-1, G-5). Interfaces: [terraform-root](contracts/terraform-root.md),
+Do not run these commands against the cloud, the shared cluster or
+local compute (G-1, G-5). Interfaces: [terraform-root](contracts/terraform-root.md),
 [bootstrap-ci](contracts/bootstrap-ci-cli.md), [tools.env](contracts/tools-env.md),
 [check-iam](contracts/check-iam-cli.md).
 

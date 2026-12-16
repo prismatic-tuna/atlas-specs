@@ -15,7 +15,7 @@ description: "Task list for admin-portal app shell and session"
 **Execution rules (apply to every task)**:
 
 - All paths are relative to the repository root. The app root is `apps/admin-portal/` (shortened to `portal/` below). The spec's `apps/atlas-monorepo/admin-portal/` is owner item O-1 (research.md R-1).
-- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate (constitution G-1, root `AGENTS.md`).
+- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate (constitution G-1, root repository policy).
 - Never edit `.specify/features/160-admin-portal-session/spec.md` (a read-only symlink).
 - Do not change tenant switching, tenant presentation or flag-read behaviour (`portal/src/stores/tenant.ts`, `portal/src/api/tenant-*.ts`, `portal/src/api/flags.ts`, `portal/src/modules/flags/`, `portal/src/tenants/`), except the shared request-chain header in T018. Do not edit `@atlas/pure-utils` or the gateway (G-6).
 - Never write credentials, passwords or `.env` files. Tests use placeholder values such as `demo@example.test` / `example`.

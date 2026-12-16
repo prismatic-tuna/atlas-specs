@@ -143,9 +143,9 @@ run.
 ## R9: Where checks run (G-1)
 
 - **Decision**: All checks run on GitHub-hosted Actions. The package-level
-  `AGENTS.md` statement "CI is currently disabled; these local checks are the gate"
-  is superseded by the constitution (G-1) and the root `AGENTS.md`. If hosted Actions is
-  unavailable, queue or escalate. Do not run locally, on agent compute, on the retired
+  repository policy statement "CI is currently disabled; these local checks are the gate"
+  is superseded by the constitution (G-1) and the root repository policy. If hosted Actions is
+  unavailable, queue or escalate. Do not run locally, on local compute, on the retired
   `atlas-sandbox` VM or on the shared GKE cluster.
 - **Rationale**: The constitution takes precedence.
 - **Follow-up**: Raise the stale package-level line with the owner. Fixing it is outside

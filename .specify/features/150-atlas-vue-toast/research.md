@@ -297,7 +297,7 @@ is found. Parts keep the standard `createContext` error.
 
 **Rationale**: The Design and the Stack field.
 
-**Owner check**: the package guide (`packages/libs/atlas-vue/AGENTS.md`) says to put
+**Owner check**: the package guide (repository policy) says to put
 tests in `src/tests`. The approved Design says `src/components/Toast/tests/`. This
 plan follows the approved Design. If the lint rules reject that location, stop and
 ask the owner; do not pick a location silently.
@@ -305,13 +305,13 @@ ask the owner; do not pick a location silently.
 ## R-14 Where checks run
 
 **Decision**: Every build, test, typecheck, lint and size check runs on
-**GitHub-hosted Actions runners** only (G-1, root `AGENTS.md`). If hosted Actions is
-unavailable, queue or escalate. Do not run checks on agent compute, a developer
+**GitHub-hosted Actions runners** only (G-1, root repository policy). If hosted Actions is
+unavailable, queue or escalate. Do not run checks on local compute, a developer
 machine, the retired `atlas-sandbox` VM, or the shared GKE cluster.
 
-**Owner check**: `packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled;
+**Owner check**: repository policy says "CI is currently disabled;
 these local checks are the gate". That conflicts with the constitution and the
-root `AGENTS.md`. The constitution governs, so this plan does not use local runs as
+root repository policy. The constitution governs, so this plan does not use local runs as
 the gate. The owner should reconcile the package guide.
 
 ## R-15 Size caps and docs

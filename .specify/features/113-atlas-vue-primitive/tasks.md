@@ -12,7 +12,7 @@ description: "Task list for SPEC-113 atlas-vue Primitive"
 
 **Organization**: The spec has no user-story section. The stories below come from the spec's Goals and acceptance criteria, in the order the spec lists them. Each story maps to specific requirements (R-…) and acceptance criteria (AC-…).
 
-**Where checks run (G-1, research R9)**: Every lint, typecheck, build and test result is accepted only from the GitHub-hosted `ci.yml` job on the PR. Do not run checks on agent compute, a developer machine, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. A "Checkpoint" below means "green in a hosted run", not "green locally".
+**Where checks run (G-1, research R9)**: Every lint, typecheck, build and test result is accepted only from the GitHub-hosted `ci.yml` job on the PR. Do not run checks on local compute, a developer machine, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. A "Checkpoint" below means "green in a hosted run", not "green locally".
 
 **Citations**: `data-model.md › Entity.field` points to the canonical constraint in [data-model.md](./data-model.md). Tasks do not restate those constraints.
 

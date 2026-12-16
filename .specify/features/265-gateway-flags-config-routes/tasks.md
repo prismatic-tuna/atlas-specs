@@ -28,10 +28,10 @@ R-265-10 (rollout order) is covered in the Polish phase.
 
 ## Execution rules (apply to every task)
 
-- Run builds, tests and checks **only on GitHub-hosted Actions** (G-1, quickstart.md). Do not run them on agent compute, a VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+- Run builds, tests and checks **only on GitHub-hosted Actions** (G-1, quickstart.md). Do not run them on local compute, a VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 - If a listed file already exists, **adapt it to this spec** and keep the existing behaviour other routes rely on. Do not replace it blindly.
 - Add no dependency beyond the spec's Stack (G-7). Never log, persist or return the flags token or the cache revision (R-265-2, R-265-5, G-2).
-- If a task finds that a GCP change is needed, stop and follow `infra/atlas-terraform/AGENTS.md`.
+- If a task finds that a GCP change is needed, stop and follow repository policy.
 
 ---
 

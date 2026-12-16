@@ -200,7 +200,7 @@ GAP-1 … GAP-10. It does not rebuild the feature.
 - The hosted `quality` job (`ubuntu-latest`) runs `npm ci`, lint, format check,
   `npm run typecheck`, `npm run build`, then `npm test`. Nx includes the
   `admin-portal` project. No workflow change is needed. If Actions is unavailable,
-  queue or escalate; never run on agent compute or the shared GKE cluster.
+  queue or escalate; never run on local compute or the shared GKE cluster.
 
 ## Summary of gaps feeding tasks
 

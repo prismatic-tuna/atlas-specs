@@ -8,7 +8,7 @@ description: "Task list for 030-dependency-updates"
 
 **Prerequisites**: plan.md, spec.md (symlink to the approved `specs/030-dependency-updates.md`; read-only), research.md, data-model.md, contracts/, quickstart.md
 
-**Tests**: The spec doesn't ask for unit tests or TDD, so there are no test-writing tasks. AC-030-2 asks for a coverage check script, which is implementation work (US2). Acceptance runs only on GitHub-hosted Actions (G-1) as described in `quickstart.md`. Don't run builds, tests or checks on agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Tests**: The spec doesn't ask for unit tests or TDD, so there are no test-writing tasks. AC-030-2 asks for a coverage check script, which is implementation work (US2). Acceptance runs only on GitHub-hosted Actions (G-1) as described in `quickstart.md`. Don't run builds, tests or checks on local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 **Organization**: The spec lists requirements (R-030-1 to R-030-4) and acceptance criteria rather than user stories. The stories below come from its two Goals and two acceptance criteria:
 
@@ -64,9 +64,9 @@ This is repository configuration plus one CI script, at the repository root: `.g
 - [ ] T008 [US1] Add the NuGet entry to `.github/dependabot.yml`. Use `package-ecosystem: nuget` (`data-model.md` `UpdateEntry.package-ecosystem`) and a `directories:` list (`UpdateEntry.directory / directories`) with the confirmed NuGet paths from the data-model mapping, including the `/packages/dotnet/*` glob. Use the same policy fields as T006 (`UpdateEntry.schedule.interval`, `UpdateEntry.open-pull-requests-limit`, `UpdateEntry.groups.minor-and-patch.update-types`), and no `ignore`.
 - [ ] T009 [US1] Add the Docker entry to `.github/dependabot.yml`. Use `package-ecosystem: docker` (`data-model.md` `UpdateEntry.package-ecosystem`) and a `directories:` list (`UpdateEntry.directory / directories`) with the confirmed Docker paths. Use the same policy fields (`UpdateEntry.schedule.interval`, `UpdateEntry.open-pull-requests-limit`, `UpdateEntry.groups.minor-and-patch.update-types`). Keep existing `@sha256:` digest pins in the Dockerfiles as they are (G-7).
 - [ ] T010 [US1] Rewrite the GitHub Actions entry in `.github/dependabot.yml`: `package-ecosystem: github-actions` (`data-model.md` `UpdateEntry.package-ecosystem`) with `directory: /` (`UpdateEntry.directory / directories`). Change the schedule from `monthly` to weekly (`UpdateEntry.schedule.interval`). Add `open-pull-requests-limit` (`UpdateEntry.open-pull-requests-limit`) and the `minor-and-patch` group (`UpdateEntry.groups.minor-and-patch.update-types`). Remove the semver-major ignore (`UpdateEntry.ignore`).
-- [ ] T011 [US1] Read `infra/atlas-terraform/AGENTS.md` first. Then add the Terraform entry to `.github/dependabot.yml`: `package-ecosystem: terraform` (`data-model.md` `UpdateEntry.package-ecosystem`), with the confirmed Terraform path as its `directory` (`UpdateEntry.directory / directories`). Use the same policy fields (`UpdateEntry.schedule.interval`, `UpdateEntry.open-pull-requests-limit`, `UpdateEntry.groups.minor-and-patch.update-types`). This task makes no GCP configuration change. Provider bumps are applied only through the approval-gated `GKE deploy` workflow (research R9).
+- [ ] T011 [US1] Read repository policy first. Then add the Terraform entry to `.github/dependabot.yml`: `package-ecosystem: terraform` (`data-model.md` `UpdateEntry.package-ecosystem`), with the confirmed Terraform path as its `directory` (`UpdateEntry.directory / directories`). Use the same policy fields (`UpdateEntry.schedule.interval`, `UpdateEntry.open-pull-requests-limit`, `UpdateEntry.groups.minor-and-patch.update-types`). This task makes no GCP configuration change. Provider bumps are applied only through the approval-gated `GKE deploy` workflow (research R9).
 - [ ] T012 [US1] Review `.github/dependabot.yml` against `contracts/dependabot-config.md` invariants 1–6 and every `UpdateEntry` field rule in `data-model.md`. Check that there are exactly five entries, that every entry has the `minor-and-patch` group and no other group, that no `ignore` uses `dependency-name: "*"` or `version-update:semver-major`, and that nothing references secrets. Fix any differences in the same file.
-- [ ] T013 [US1] Validate AC-030-1 using quickstart Scenario 1 on the implementing PR. GitHub's Dependabot config check runs on GitHub's side, not on agent compute. If it fails because `directories` or a glob is rejected, apply the research R2/R5 fallback in `.github/dependabot.yml` and record the change in `.specify/features/030-dependency-updates/research.md`.
+- [ ] T013 [US1] Validate AC-030-1 using quickstart Scenario 1 on the implementing PR. GitHub's Dependabot config check runs on GitHub's side, not on local compute. If it fails because `directories` or a glob is rejected, apply the research R2/R5 fallback in `.github/dependabot.yml` and record the change in `.specify/features/030-dependency-updates/research.md`.
 
 **Checkpoint**: US1 is done when AC-030-1 passes. This is the MVP: every ecosystem now has an update source with the required policy.
 
@@ -156,8 +156,8 @@ This is repository configuration plus one CI script, at the repository root: `.g
 
 ```bash
 # All US1 tasks edit .github/dependabot.yml, so they run in order. US2 can run beside them:
-Task: "T005–T012 Rewrite .github/dependabot.yml"                   # agent A
-Task: "T014 Add yaml 2.9.1 devDependency in package.json/package-lock.json"  # agent B
+Task: "T005–T012 Rewrite .github/dependabot.yml"
+Task: "T014 Add yaml 2.9.1 devDependency in package.json/package-lock.json"
 ```
 
 ## Parallel Example: User Story 2
@@ -186,7 +186,7 @@ Task: "T015–T019 Implement scripts/check-dependabot-coverage.mjs"
 3. US2 → coverage check enforced on hosted CI. Preferably ship it in the same PR as US1, so the CI step never runs against the old config.
 4. Polish → R-030-4 audit, PR disclosure, gated merge, first-run verification.
 
-### Execution Constraints (from AGENTS.md and the constitution)
+### Execution Constraints (from repository policy and the constitution)
 
 - Builds, tests and checks run only on GitHub-hosted Actions runners. If hosted Actions is unavailable, queue or escalate.
 - No merge without explicit owner authorization and all gates passing. These tasks grant no merge authority.

@@ -22,8 +22,7 @@ Secrets must be blocked from the first commit, so the ignore rules come first.
 | Story                           | Derived from                                          | Priority                      |
 | ------------------------------- | ----------------------------------------------------- | ----------------------------- |
 | US1 Secret-safe ignore rules    | Goal 2, R-100-3, AC-100-1                             | P1 (MVP)                      |
-| US2 Repository rules for agents | Goal 3, R-100-4                                       | P2                            |
-| US3 Agreed top-level layout     | Goal 1, R-100-1, R-100-2, R-100-5, AC-100-2, AC-100-4 | P3                            |
+| US3 Agreed top-level layout     | Goal 1, R-100-1, R-100-2, R-100-5, AC-100-2 | P3                            |
 | US4 Hosted acceptance harness   | R-100-6, AC-100-3, G-1, research R3/R7/R8             | P4 (gated on the R3 decision) |
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -36,13 +35,13 @@ Secrets must be blocked from the first commit, so the ignore rules come first.
 - All repository paths are relative to the root of the **new** private
   repository `atlas-workspace` (D-100-3, research R10). They are **not** paths in
   this `atlas-monorepo` working tree.
-- Do not copy this working tree's root entries (`.specify/`, `.claude/`,
+- Do not copy this working tree's root entries (`.specify/`,
   `infra/atlas-terraform/`, etc.) into the target. Most are outside the R-100-1
   allowlist.
 - Do not add toolchain config (`package.json`, `nx.json`, `*.sln`,
   `global.json`, `.editorconfig`, etc.) anywhere in this feature (D-100-1, research R1).
 - Builds, tests and checks run only on GitHub-hosted Actions. Never use the
-  retired `atlas-sandbox` VM, agent compute or the shared GKE cluster to accept
+  retired `atlas-sandbox` VM, local compute or the shared GKE cluster to accept
   this spec.
 
 ---
@@ -50,8 +49,7 @@ Secrets must be blocked from the first commit, so the ignore rules come first.
 ## Phase 1: Setup (Shared Infrastructure)
 
 **Purpose**: The target repository exists and can run hosted Actions. T001 and
-T002 are **owner actions** that touch outside systems. Agents may only prepare
-them.
+T002 are **owner actions** that touch outside systems.
 
 - [ ] T001 Owner action: create the private GitHub repository `atlas-workspace` with an empty default branch (D-100-3; quickstart.md Prerequisites 1). Record the repository URL and default branch name in the feature PR description, the PR opened in T018
 - [ ] T002 Owner action: enable GitHub Actions on `atlas-workspace`. Under Settings → Actions → General, choose "Allow all actions" or an allowlist that includes `actions/checkout` (R-100-6; quickstart.md Prerequisites 2). Acceptance is blocked until this is done
@@ -61,14 +59,13 @@ them.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: The spec index. The root `README.md` (US3) and the root `AGENTS.md`
-(US2) both link to it (research R10, Dependency).
+**Purpose**: The spec index. The root `README.md` (US3) links to it.
 
-**⚠️ CRITICAL**: Do not start US2 or US3 until this phase is complete.
+**⚠️ CRITICAL**: Do not start US3 until this phase is complete.
 
-- [ ] T004 Copy the spec index from this working tree's `specs/README.md` to `specs/README.md`, and the approved spec from `specs/100-repository.md` to `specs/100-repository.md`, without changing their content. Copy other spec files only if the owner names them. Do not copy `specs/build-order.txt`, `specs/structure.*` or other files unless the owner asks. Note any relative links in `specs/README.md` that point at spec files you did not copy, and list them in the PR description. AC-100-4 does not check these links, but reviewers should know about them
+- [ ] T004 Copy the spec index from this working tree's `specs/README.md` to `specs/README.md`, and the approved spec from `specs/100-repository.md` to `specs/100-repository.md`, without changing their content. Copy other spec files only if the owner names them. Do not copy `specs/build-order.txt`, `specs/structure.*` or other files unless the owner asks. Note any relative links in `specs/README.md` that point at spec files you did not copy, and list them in the PR description.
 
-**Checkpoint**: `specs/README.md` exists, so links to it from `README.md` and `AGENTS.md` can resolve.
+**Checkpoint**: `specs/README.md` exists, so links to it from `README.md` can resolve.
 
 ---
 
@@ -98,43 +95,15 @@ result under `git check-ignore --no-index -q`.
 
 ---
 
-## Phase 4: User Story 2 - Repository rules for agents (Priority: P2)
-
-**Goal**: One root `AGENTS.md` holds the repository rules where agent tools load
-it. `agents/` holds only a `README.md` that explains the folder.
-
-**Independent Test**: Review against the "Root `AGENTS.md`" section of
-contracts/checks.md, and quickstart.md Scenario 3. Every relative link in
-`AGENTS.md` points to a file in the branch. `agents/` contains only
-`README.md`, and there is no `agents/AGENTS.md`. In US3, `check-layout.sh`
-automates this check.
-
-### Implementation for User Story 2
-
-- [ ] T007 [P] [US2] Create the root `AGENTS.md` with the four rules required by contracts/checks.md → "Root `AGENTS.md`":
-  - hosted-Actions-only
-  - no secrets in Git
-  - approval-gate and merge rules: a green run is not merge authorisation, and a merged PR is not deploy approval
-  - "a new top-level entry requires a spec change first; toolchain config lives in the project folder that uses it"
-
-  Cite data-model.md `AgentRulesFile.path` (exactly one root rules file) and `AgentRulesFile.links[]`. Its only relative links are `specs/README.md` and, if wanted, `agents/README.md`. Do not link to paths that exist only in this `atlas-monorepo` working tree, such as `agents/worker.md`, `infra/atlas-terraform/AGENTS.md` or `.agents/skills/…`. Those links would not resolve. Do not name other specs by number (G-8). Point to `specs/README.md` instead
-
-- [ ] T008 [P] [US2] Create `agents/README.md`. It says what the folder is for, and that a file is added here only in the same change that links it from the root `AGENTS.md` (and is removed when that link is removed). Cite data-model.md `AgentsFolderEntry.path` and the E5 state rule. Do not create `agents/AGENTS.md`, and do not add any other file under `agents/`
-
-**Checkpoint**: US2 is complete. Its files can be reviewed without US3.
-
----
-
 ## Phase 5: User Story 3 - Agreed top-level layout (Priority: P3)
 
 **Goal**: The root holds only the R-100-1 allowlist. Every R-100-2 folder is
 tracked. The root `README.md` explains Atlas and its layout. `check-layout.sh`
-enforces AC-100-2 and AC-100-4.
+enforces AC-100-2.
 
 **Independent Test**: In a hosted Actions job, or the US4 workflow,
 `bash .github/scripts/check-layout.sh` prints `OK layout` and exits 0. A full
-pass also needs US1's `.gitignore` and US2's `AGENTS.md` and
-`agents/README.md`, because they are required root entries.
+pass also needs US1's `.gitignore`.
 
 ### Implementation for User Story 3
 
@@ -145,9 +114,6 @@ pass also needs US1's `.gitignore` and US2's `AGENTS.md` and
   - **Root entries**: take them from `git ls-files` (first path segment, de-duplicated; untracked files and `.git` excluded). Check them against data-model.md `RootEntry.name`. A name not on the allowlist gives `FAIL root-entry-not-allowed: <name>`.
   - **Required entries**: enforce data-model.md `RootEntry.required` and `RootEntry.kind`. Each required file entry must be a tracked path equal to its name. Each required directory entry must have at least one tracked file under it. Report a failure of either as `FAIL missing-required: <name>` (task-specific: a kind mismatch reuses this code rather than adding a new one).
   - **Required folders**: every data-model.md `RequiredFolder` path must contain at least one tracked file. Otherwise report `FAIL missing-required: <path>/`.
-  - **Root `AGENTS.md`**: enforce data-model.md `AgentRulesFile.path`. A missing file gives `FAIL missing-required: AGENTS.md`.
-  - **`agents/` contents**: enforce data-model.md `AgentsFolderEntry.path`. A tracked `agents/AGENTS.md` gives `FAIL forbidden-file: agents/AGENTS.md`. Every other file under `agents/` except `README.md` must be a link target, or it gives `FAIL unlinked-agents-file: <path>`. Allow nested `AGENTS.md` files outside `agents/` (data-model.md E6 `NestedAgentRules`).
-  - **Links**: enforce data-model.md `AgentRulesFile.links[]` using the research R9 parser. Read inline `[text](target)` links and reference definitions `[id]: target`. Skip targets with a URL scheme and targets that are only `#anchor`. Strip any `#fragment`, and resolve the rest relative to the repository root. Task-specific narrowing: a target resolves only if it is a tracked file, or a directory with tracked files. Otherwise report `FAIL broken-link: <target>`.
   - **Environment errors**: exit 2 if `<repo-root>` is not a Git work tree (G-3).
   - **Output**: use the shape of data-model.md `CheckResult.check` (`layout`), `CheckResult.status` and `CheckResult.violations[]`. Never print file contents.
 
@@ -157,7 +123,7 @@ pass also needs US1's `.gitignore` and US2's `AGENTS.md` and
 
 ## Phase 6: User Story 4 - Hosted acceptance harness (Priority: P4)
 
-**Goal**: One GitHub-hosted workflow runs AC-100-1 to AC-100-4 on every PR and
+**Goal**: One GitHub-hosted workflow runs AC-100-1 to AC-100-3 on every PR and
 on every push to the default branch, with pinned tools and read-only permissions.
 
 **Gate**: The spec lists "CI and deploy workflows" as out of scope. The plan's
@@ -186,7 +152,7 @@ prints the stdout listed in quickstart.md Scenario 1.
   - Run `gitleaks detect --source . --redact`, or the full-history equivalent that the pinned version documents, always with `--redact`.
   - Use the default ruleset, and do not add a root `.gitleaks.toml`.
   - This step is data-model.md `CheckResult.check` value `secrets`.
-- [ ] T016 [US4] Owner action: after the first green run, make `repository-checks` a required status check on the default branch of `atlas-workspace` (contracts/checks.md → Required check). Agents only prepare the request
+- [ ] T016 [US4] Owner action: after the first green run, make `repository-checks` a required status check on the default branch of `atlas-workspace` (contracts/checks.md → Required check).
 
 **Checkpoint**: All four ACs run automatically on hosted Actions.
 
@@ -201,7 +167,7 @@ hosted Actions or in PR review, never locally.
 - [ ] T018 Open the feature PR on `atlas-workspace` from branch `100-repository`. In the PR description, list the delivered files, the T004 notes on `specs/README.md` links, the T013 R3 decision, and the pinned `actions/checkout` SHA and `gitleaks` version and hash from `.github/workflows/repository-checks.yml`
 - [ ] T019 Run quickstart.md Scenario 1 by letting `repository-checks` run on the PR. Record the green run URL in the PR description
 - [ ] T020 Run quickstart.md Scenario 2 on a throwaway branch of `atlas-workspace`. Push each negative change listed there and record the expected `FAIL …` line from each hosted run. For the gitleaks case, use only a fake but realistic-looking key and confirm the value is redacted in the log. Then delete the branch, and never open it for merge (G-2)
-- [ ] T021 Work through the quickstart.md Scenario 3 manual review items for `README.md`, `agents/README.md`, and the absence of `.github/README.md`, as a checklist in the PR description
+- [ ] T021 Work through the quickstart.md Scenario 3 manual review items for `README.md`, and the absence of `.github/README.md`, as a checklist in the PR description
 - [ ] T022 Stop before merge. Merge only with the owner's explicit authorisation and when every review, spend and deployment gate passes. A green run is not authorisation (constitution, Atlas Execution and Merge Requirements). Record the authorisation in the PR
 
 ---
@@ -211,10 +177,9 @@ hosted Actions or in PR review, never locally.
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: T001 → T002 → T003. These are owner actions and block everything.
-- **Foundational (Phase 2)**: T004 depends on T003 and blocks US2 and US3. It does not block US1.
+- **Foundational (Phase 2)**: T004 depends on T003 and blocks US3. It does not block US1.
 - **US1 (Phase 3)**: Depends only on T003.
-- **US2 (Phase 4)**: Depends on T004.
-- **US3 (Phase 5)**: Writing its files depends on T004. A passing `check-layout.sh` also needs US1 (T005) and US2 (T007, T008), because those files are required root entries.
+- **US3 (Phase 5)**: Writing its files depends on T004. A passing `check-layout.sh` also needs US1 (T005), because those files are required root entries.
 - **US4 (Phase 6)**: Depends on T013 (owner approval of R3) and T002. Its workflow runs green only once US1–US3 are complete.
 - **Polish (Phase 7)**: Depends on all the stories you include. T022 is always the last step.
 
@@ -222,7 +187,6 @@ hosted Actions or in PR review, never locally.
 
 ```text
 T001 → T002 → T003 ─┬─────────────→ US1 (T005, T006) ─────┐
-                    └→ T004 ─┬────→ US2 (T007, T008) ─────┤
                              └────→ US3 (T009–T012) ──────┤
                      T013 (owner R3 decision) → US4 (T014 → T015 → T016*)
                                                           └→ Polish (T017–T022)
@@ -232,8 +196,7 @@ T001 → T002 → T003 ─┬─────────────→ US1 (T00
 ### Within Each User Story
 
 - US1: T005 and T006 are independent files.
-- US2: T007 and T008 are independent files.
-- US3: T009, T010 and T011 are independent. T012 can be written in parallel, but it only passes once all of them and US1/US2 exist.
+- US3: T009, T010 and T011 are independent. T012 can be written in parallel, but it only passes once all of them and US1 exist.
 - US4: T013 → T014 → T015. T014 and T015 edit the same file, so they run in order. T016 comes after the first green run.
 
 ### Parallel Opportunities
@@ -249,13 +212,6 @@ T001 → T002 → T003 ─┬─────────────→ US1 (T00
 ```bash
 Task: "Create the root .gitignore per contracts/ignore-rules.md"            # T005
 Task: "Create .github/scripts/check-ignore-rules.sh per contracts/checks.md" # T006
-```
-
-## Parallel Example: User Story 2
-
-```bash
-Task: "Create root AGENTS.md per contracts/checks.md → Root AGENTS.md"  # T007
-Task: "Create agents/README.md"                                           # T008
 ```
 
 ## Parallel Example: User Story 3
@@ -283,7 +239,7 @@ No parallel tasks. T014 and T015 edit the same file, and T013 and T016 are owner
 
 ### Incremental Delivery
 
-1. Setup + Foundational → US1 → US2 → US3, all on one feature branch and in one PR. The spec delivers a single first commit layout.
+1. Setup + Foundational → US1 → US3, all on one feature branch and in one PR. The spec delivers a single first commit layout.
 2. Add US4 once the owner approves R3. Otherwise hand the workflow to the spec that owns CI.
 3. Polish: Scenario 1 green, Scenario 2 failures seen, Scenario 3 reviewed. Then wait for explicit merge authorisation.
 

@@ -204,7 +204,7 @@ layer, and no new file shows up in the package output that `lint:package` reject
 `src/components/Busy/tests/` folder shown in the spec's Design tree. Move the
 current `useBusy.test.ts` and `useDisabledControl.test.ts` there.
 
-**Rationale.** The package rule (`packages/libs/atlas-vue/AGENTS.md`) says
+**Rationale.** The package rule (repository policy) says
 "put tests in `src/tests`", and the existing Busy test is already there. The
 spec's tree reads as "this family's tests", and the package's place for those is
 `src/tests`.
@@ -225,12 +225,12 @@ rejected as the only check, because AC-140-6 says these are component tests.
 ## R11. Where checks run
 
 **Decision.** Every build, test, lint and size check for this feature runs on
-**GitHub-hosted Actions** (constitution G-1, root `AGENTS.md`).
+**GitHub-hosted Actions** (constitution G-1, root repository policy).
 
-`packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled; these local
+repository policy says "CI is currently disabled; these local
 checks are the gate". That conflicts with the higher-priority rules, and they
 win. If hosted Actions is unavailable, queue the work or escalate it. Do not
-run the checks on agent compute, the retired `atlas-sandbox` VM or the shared
+run the checks on local compute, the retired `atlas-sandbox` VM or the shared
 GKE cluster.
 
 **Size caps.** Moving code into Busy and adding `provideDisabledScope` changes

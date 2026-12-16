@@ -18,7 +18,7 @@ description: "Task list for SPEC-143 atlas-vue text inputs"
 
 Every story covers R-143-1, R-143-2, R-143-4, R-143-5 and R-143-6 for its own components. US3 also covers R-143-3.
 
-**Execution rule (constitution G-1, AGENTS.md)**: builds, tests, lint and accessibility checks run **only on GitHub-hosted Actions runners**, in the PR's job with working directory `packages/libs/atlas-vue/`. Do not run them on agent compute, a developer machine, the shared GKE cluster or the retired `atlas-sandbox` VM. A task that says "verify" means "check the hosted Actions result". No new dependencies, so the lockfile stays unchanged (G-7).
+**Execution rule (constitution G-1, repository policy)**: builds, tests, lint and accessibility checks run **only on GitHub-hosted Actions runners**, in the PR's job with working directory `packages/libs/atlas-vue/`. Do not run them on local compute, a developer machine, the shared GKE cluster or the retired `atlas-sandbox` VM. A task that says "verify" means "check the hosted Actions result". No new dependencies, so the lockfile stays unchanged (G-7).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -154,7 +154,7 @@ Every story covers R-143-1, R-143-2, R-143-4, R-143-5 and R-143-6 for its own co
   - No `useLocale` and no `AtlasMessages` keys (the components render no text).
   - Imports come only from published entries (`domain-imports`).
   - No custom date picker or mask, no choice controls, no validation (spec Out of scope).
-- [ ] T022 Push the branch and check the hosted Actions PR job in `packages/libs/atlas-vue/` (`npm ci`, `npm run test`, plus the package's existing lint job including `domain-imports`). Every quickstart scenario (1 to 9) must be green, and the lockfile must be unchanged. If hosted Actions is unavailable, queue or escalate. Do not fall back to agent compute, a VM or the shared GKE cluster. Merging needs explicit owner authorization and all existing gates. This task grants neither.
+- [ ] T022 Push the branch and check the hosted Actions PR job in `packages/libs/atlas-vue/` (`npm ci`, `npm run test`, plus the package's existing lint job including `domain-imports`). Every quickstart scenario (1 to 9) must be green, and the lockfile must be unchanged. If hosted Actions is unavailable, queue or escalate. Do not fall back to local compute, a VM or the shared GKE cluster. Merging needs explicit owner authorization and all existing gates. This task grants neither.
 
 ---
 

@@ -51,7 +51,7 @@ devDependencies (research R-5).
 
 **Project Type**: Library (Vue component package in a monorepo)
 
-**Performance Goals**: The fixed bundle-size caps in `atlas-vue/AGENTS.md` must
+**Performance Goals**: The fixed bundle-size caps in repository policy must
 still pass (builder and flags size tests). Caps are never raised.
 
 **Constraints**:
@@ -76,7 +76,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 | G-1 Hosted CI only         | PASS               | All checks in [quickstart.md](./quickstart.md) run on GitHub-hosted runners. The package guide says "CI is disabled, local checks are the gate". That conflicts with G-1 and is escalated, not followed (research R-7). |
 | G-2 No secrets in Git      | PASS               | No credentials or env files involved                                                                                                                                                                                    |
 | G-3 Fail closed            | PASS               | Disabled and busy states block activation. An undefined `disabled` inherits from the form rather than defaulting to enabled                                                                                             |
-| G-4 Additive cloud IAM     | N/A                | No GCP changes. `infra/atlas-terraform/AGENTS.md` is not triggered                                                                                                                                                      |
+| G-4 Additive cloud IAM     | N/A                | No GCP changes. Repository policy is not triggered                                                                                                                                                      |
 | G-5 Approval gates         | PASS               | The plan makes no deploy or merge. Normal review gates apply to the PR, including the CodeRabbit gate                                                                                                                   |
 | G-6 One owner per contract | PASS               | `atlas-vue` owns the Button and Link contracts ([contracts/](./contracts/))                                                                                                                                             |
 | G-7 Reproducible builds    | PASS (conditional) | New devDependencies are exact-pinned and the lockfile is committed                                                                                                                                                      |
@@ -143,7 +143,7 @@ These are recorded here because `spec.md` must not be edited.
    `@atlas-vue/composables`, not by the Busy family (R-1).
 2. **Design tree**: tests go in `src/tests/components/…`, not family `tests/`
    (R-4).
-3. **Package guide vs G-1**: `atlas-vue/AGENTS.md` treats local checks as the
+3. **Package guide vs G-1**: repository policy treats local checks as the
    gate. This plan uses hosted Actions only (R-7).
 
 ## Complexity Tracking

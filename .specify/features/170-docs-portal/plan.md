@@ -1,6 +1,6 @@
 # Implementation Plan: docs-portal product story index
 
-**Branch**: `claude/speckit-run-179692370012737` | **Date**: 2026-12-11 | **Spec**: [spec.md](spec.md)
+**Date**: 2026-12-11 | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `.specify/features/170-docs-portal/spec.md` (symlink to `specs/170-docs-portal.md`)
 
@@ -63,7 +63,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 | Rule                             | Assessment                                                                                                                                                                                                                                                                                                               | Status |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| G-1 Hosted CI only               | Root `npm run typecheck`, `npm run build` and `npm test` (Nx `run-many`) already run in the `quality` job of `.github/workflows/ci.yml` on `ubuntu-latest`. Nx picks up `apps/docs-portal/project.json`. The new tests need no workflow change. The quickstart runs only in CI, not on agent compute or the GKE cluster. | PASS   |
+| G-1 Hosted CI only               | Root `npm run typecheck`, `npm run build` and `npm test` (Nx `run-many`) already run in the `quality` job of `.github/workflows/ci.yml` on `ubuntu-latest`. Nx picks up `apps/docs-portal/project.json`. The new tests need no workflow change. The quickstart runs only in CI, not on local compute or the GKE cluster. | PASS   |
 | G-2 No secrets in Git            | No env files, keys or config secrets. Content is public by design.                                                                                                                                                                                                                                                       | PASS   |
 | G-3 Fail closed                  | No access control. Unknown paths redirect to a public page, which grants nothing. Content tests fail the build on invalid content instead of rendering it.                                                                                                                                                               | PASS   |
 | G-4 Additive cloud IAM           | No infrastructure change                                                                                                                                                                                                                                                                                                 | N/A    |

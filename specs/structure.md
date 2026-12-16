@@ -13,8 +13,6 @@ atlas-workspace/
 │   └── workflows/
 ├── .husky/                                     # SPEC-105
 ├── .vscode/
-├── agents/
-│   └── README.md
 ├── docs/
 ├── specs/
 │   ├── README.md                               # index, build order, global rules
@@ -83,7 +81,7 @@ atlas-workspace/
 │       ├── bootstrap-ci.sh                     # SPEC-240: CI identities, after GitHub environments are verified
 │       ├── cloudbuild/
 │       │   └── build.yaml                      # SPEC-020: release image build
-│       ├── terraform/                          # SPEC-240, SPEC-250 (cas.tf); keeps its own AGENTS.md
+│       ├── terraform/                          # SPEC-240, SPEC-250 (cas.tf)
 │       └── gke/                                # Google Kubernetes Engine only
 │           ├── README.md
 │           ├── manifests/                      # SPEC-240
@@ -157,7 +155,6 @@ atlas-workspace/
 │       ├── package.json
 │       ├── package-lock.json
 │       └── docker-compose.yml
-├── AGENTS.md                                   # agent rules (SPEC-100)
 ├── .gitignore
 └── README.md
 ```
@@ -170,8 +167,6 @@ during design discussion:
 | Change                                                                           | Reason                                                                                         |
 | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `specs/` added at the root                                                       | This folder.                                                                                   |
-| `AGENTS.md` moved from `agents/` to the root                                     | Agent tools load rules only from the root (R-100-4, D-100-2).                                  |
-| `agents/` holds only `README.md` for now                                         | Kept clean; files are added only when the root `AGENTS.md` links to them (R-100-4).            |
 | `proto/atlas/gateway/v1/gateway.proto` not listed                                | No gateway gRPC service is specified yet; add it with the spec that needs it.                  |
 | `proto/placeholder/v1/ping.proto` removed                                        | The placeholder service is not carried over (R-230-9).                                         |
 | `.env` files are never committed                                                 | Only `.env.example` is tracked (G-2, R-100-3).                                                 |

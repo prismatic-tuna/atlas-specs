@@ -12,7 +12,7 @@ description: "Task list for SPEC-140 atlas-vue busy and disabled state"
 
 **Organization**: The spec lists requirements (R-140-1 … R-140-9), not user stories. They are grouped below into six stories that can each be tested on their own. A story's priority reflects how much later work depends on it.
 
-**Where checks run**: Every install, build, test, typecheck, lint and size check runs **only on GitHub-hosted Actions** (constitution G-1, root `AGENTS.md`, [research.md § R11](./research.md#r11-where-checks-run)). In the tasks below, "confirm it fails" or "passes" means "in the hosted CI run". If hosted Actions is unavailable, queue or escalate. Do not run checks on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. `packages/libs/atlas-vue/AGENTS.md` says local checks are the gate; the higher-priority rules override it.
+**Where checks run**: Every install, build, test, typecheck, lint and size check runs **only on GitHub-hosted Actions** (constitution G-1, root repository policy, [research.md § R11](./research.md#r11-where-checks-run)). In the tasks below, "confirm it fails" or "passes" means "in the hosted CI run". If hosted Actions is unavailable, queue or escalate. Do not run checks on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. Repository policy says local checks are the gate; the higher-priority rules override it.
 
 **Merge**: These tasks grant no merge or deploy authority. Merging needs explicit owner authorisation and every review, spend and deployment gate (G-5).
 
@@ -40,7 +40,7 @@ These came from reading the code only. Items marked **owner** are added to the c
 **Purpose**: Owner gates, dependencies, the lint boundary and the DOM test environment.
 
 - [ ] T001 **Blocking gate.** Get the owner's explicit confirmation of: R1, the `eslint.config.js` allow-list change; R5, removing the throttle; R10, adding `axe-core`; and Fact 1, adding `jsdom`. Record the answers under "Open decisions" in `.specify/features/140-atlas-vue-busy-state/plan.md`. Stop if R1 is refused: every later task depends on it. If R5 or R10/Fact 1 is refused, drop T046 or T060–T062 respectively and record that the matching AC is not met.
-- [ ] T002 Add `axe-core` and `jsdom` (27.x) as exact-pinned devDependencies (no `^` or `~`) in `PKG/package.json`. Commit the regenerated root `package-lock.json` (G-7, [research.md § R10](./research.md#r10-accessibility-checks-ac-140-6)). Generate the lockfile in a hosted Actions run or have the owner supply it; do not run `npm install` on agent compute. Runtime `dependencies` must not change.
+- [ ] T002 Add `axe-core` and `jsdom` (27.x) as exact-pinned devDependencies (no `^` or `~`) in `PKG/package.json`. Commit the regenerated root `package-lock.json` (G-7, [research.md § R10](./research.md#r10-accessibility-checks-ac-140-6)). Generate the lockfile in a hosted Actions run or have the owner supply it; do not run `npm install` on local compute. Runtime `dependencies` must not change.
 - [ ] T003 [P] In `eslint.config.js`, change the `atlasComponentImports` pattern from `components/(?:Icons|Link)$` to `components/(?:Icons|Link|Busy)$`. Update its message to name Busy as a layer-0 family ([research.md § R1](./research.md#r1-where-the-busy-family-can-live-under-the-domain-imports-lint-blocking), step 1).
 - [ ] T004 [P] In `eslint-rules/domain-imports.test.js`, add two cases. Valid: a family file (for example under `components/Buttons/`) imports `@atlas-vue/components/Busy`. Invalid: the same file imports `@atlas-vue/components/Busy/useDisabledControl`, which must still be rejected as a deep path. Confirm in CI (`npm run test:lint-rules`) that the valid case fails before T003 and passes after it.
 - [ ] T005 [P] Create `TBUSY/dom.ts`, a test helper for jsdom tests. It provides `mount(component, props, slots)`, which creates the app on a fresh `document.body` container and returns `{ container, unmount }`, and `flush()`, which awaits `nextTick` and pending microtasks. Every DOM test file in `TBUSY/` starts with `// @vitest-environment jsdom`. Leave `PKG/vitest.config.ts` at `environment: "node"`.
@@ -315,5 +315,5 @@ All of this can ship as one PR. The spec requires the docs to be updated in the 
 
 - `spec.md` is a read-only symlink to the approved spec. Never edit it. Record decisions in plan.md (T001).
 - [P] tasks touch different files and do not depend on unfinished tasks.
-- Every "confirm in CI" step runs on GitHub-hosted Actions only. No fallback to agent compute or the shared GKE cluster.
+- Every "confirm in CI" step runs on GitHub-hosted Actions only. No fallback to local compute or the shared GKE cluster.
 - Keep `useDisabledControl` the only place where busy and disabled rules live. Families must not add their own busy logic.

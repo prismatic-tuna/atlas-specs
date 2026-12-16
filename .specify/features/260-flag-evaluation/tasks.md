@@ -15,7 +15,7 @@ description: "Task list for feature-flag-service flag model and evaluation"
 - **P1**: the validated atomic snapshot (Goal 1), the stable rollout bucket (Goal 3), then precedence evaluation (Goal 2), which needs both.
 - **P2**: the 15-second snapshot cache, then the cache revision.
 
-**Execution rule (G-1, repository instructions)**: Every restore, build and test in this list runs on **GitHub-hosted Actions runners only**. Never use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Execution rule (G-1, repository instructions)**: Every restore, build and test in this list runs on **GitHub-hosted Actions runners only**. Never use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 **Open items carried from plan.md** (none blocks writing code):
 
@@ -47,7 +47,7 @@ The two delivered source files sit directly in `FFS/src/` (spec Design). Tests a
 - [ ] T002 If absent, create `SRC/Atlas.FeatureFlagService.csproj` as a `Microsoft.NET.Sdk` library (no `TargetFramework`, `Nullable` or `TreatWarningsAsErrors`; these are inherited) with `FrameworkReference Microsoft.AspNetCore.App`, `ProjectReference`s to `../../building-blocks/Atlas.Data.Abstractions/Atlas.Data.Abstractions.csproj` and `../../building-blocks/Atlas.TenantSettings.Contracts/Atlas.TenantSettings.Contracts.csproj`, and `InternalsVisibleTo Atlas.FeatureFlagService.Tests`. Do **not** add `Grpc.AspNetCore`, `Protobuf` items or `MongoDB.Driver` (research R-1, O-1).
 - [ ] T003 Create `TST/Atlas.FeatureFlagService.Tests.csproj` with exact pins: `xunit` 2.9.x, `xunit.runner.visualstudio`, `Microsoft.NET.Test.Sdk`, `Microsoft.Extensions.TimeProvider.Testing` 10.0.x; `ProjectReference`s to `../src/Atlas.FeatureFlagService.csproj` and `../../building-blocks/Atlas.Data.InMemory/Atlas.Data.InMemory.csproj`. Depends on T001/T002.
 - [ ] T004 If absent, create `FFS/Atlas.FeatureFlagService.slnx` listing the src and tests projects, and add the same two entries to `apps/atlas-services/Atlas.Services.slnx` (entries only; change nothing else). Depends on T003.
-- [ ] T005 Generate `SRC/packages.lock.json` and `TST/packages.lock.json` on a GitHub-hosted Actions run with lock-file restore enabled, then commit them. Never on agent compute (G-1, G-7, O-5). Depends on T003.
+- [ ] T005 Generate `SRC/packages.lock.json` and `TST/packages.lock.json` on a GitHub-hosted Actions run with lock-file restore enabled, then commit them. Never on local compute (G-1, G-7, O-5). Depends on T003.
 
 ---
 

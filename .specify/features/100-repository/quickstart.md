@@ -24,7 +24,7 @@ every step passing:
 | -------------------------- | -------------------------------- |
 | shellcheck                 | no findings                      |
 | `check-ignore-rules.sh`    | `OK ignore-rules` (AC-100-1)     |
-| `check-layout.sh`          | `OK layout` (AC-100-2, AC-100-4) |
+| `check-layout.sh`          | `OK layout` (AC-100-2) |
 | `gitleaks detect --redact` | `no leaks found` (AC-100-3)      |
 
 ## Scenario 2: negative checks
@@ -37,9 +37,6 @@ the line shown. Discard the branch afterwards. Never merge it.
 | Add a root `package.json`                                 | `FAIL root-entry-not-allowed: package.json`        |
 | Add a `!*.tfvars.example` line to `.gitignore`            | `FAIL forbidden-negation: line <n>`                |
 | Change `**/src/gen/` to `src/gen/`                        | `FAIL ignored-expected: apps/x/src/gen/a.ts`       |
-| Add `agents/notes.md` without linking it from `AGENTS.md` | `FAIL unlinked-agents-file: agents/notes.md`       |
-| Add `agents/AGENTS.md`                                    | `FAIL forbidden-file: agents/AGENTS.md`            |
-| Add a link `[x](docs/missing.md)` to `AGENTS.md`          | `FAIL broken-link: docs/missing.md`                |
 | Commit a fake but realistic-looking key in a test file    | gitleaks fails, with the value redacted in the log |
 
 The gitleaks scenario adds the fake key to that branch's history. Delete the
@@ -49,7 +46,6 @@ branch and make sure it is never merged. Never use a real credential (G-2).
 
 - `README.md` says what Atlas is, shows the layout and links to
   `specs/README.md` (R-100-5).
-- `agents/README.md` says what the folder is for (R-100-4).
 - No `.github/README.md` exists ([research R6](research.md#r6-keeping-empty-top-level-folders-in-git)).
 
 ## Accept

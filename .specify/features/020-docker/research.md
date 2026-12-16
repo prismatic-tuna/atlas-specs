@@ -34,7 +34,7 @@ hosted CI (see R-2).
 - **Decision**: Write every `FROM` as `FROM <image>:<tag>@sha256:<digest>`.
   Resolve digests with `docker buildx imagetools inspect <image>:<tag>` in a
   hosted Actions run, or take them from dependency-update PRs. The Cloud
-  Build builder image is pinned the same way. Agents never invent a digest or
+  Build builder image is pinned the same way. Never invent a digest or
   resolve one on their own compute.
 - **Rationale**: The tag keeps the pin readable and lets the dependency
   updater find it. The digest makes the build reproducible.

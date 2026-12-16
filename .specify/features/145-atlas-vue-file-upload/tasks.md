@@ -12,7 +12,7 @@ description: "Task list for atlas-vue file upload (SPEC-145)"
 
 **Organization**: This is a **gap-closing** change. The FileUpload family already exists and meets most of the spec (plan.md → Summary). Many implementation tasks therefore say "verify against the contract and fix any deviation", not "create". The spec has no prioritised user stories, so the stories below come from its Goals and Requirements. Their priorities are this document's choice.
 
-**Execution rule (G-1, root `AGENTS.md`)**: Do not run builds, tests, lint or type checks on agent compute, Capy compute, the retired `atlas-sandbox` VM or the shared GKE cluster. Every check runs on GitHub-hosted Actions (`.github/workflows/ci.yml`) against the PR head. If hosted Actions is unavailable, queue or escalate.
+**Execution rule (G-1, root repository policy)**: Do not run builds, tests, lint or type checks on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. Every check runs on GitHub-hosted Actions (`.github/workflows/ci.yml`) against the PR head. If hosted Actions is unavailable, queue or escalate.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -32,7 +32,7 @@ description: "Task list for atlas-vue file upload (SPEC-145)"
 
 **Purpose**: Test dependencies and the hosted CI steps that every story's checks need.
 
-- [ ] T001 Add `jsdom` `27.4.0` and `axe-core` `4.14.1` as **exact** (no `^`/`~`) `devDependencies` in `packages/libs/atlas-vue/package.json`. Update the matching workspace entry in `package-lock.json` to the versions the lockfile already resolves (research R-3, R-4; G-7). Do not run `npm install` on agent compute; the hosted `npm ci` step validates the lockfile.
+- [ ] T001 Add `jsdom` `27.4.0` and `axe-core` `4.14.1` as **exact** (no `^`/`~`) `devDependencies` in `packages/libs/atlas-vue/package.json`. Update the matching workspace entry in `package-lock.json` to the versions the lockfile already resolves (research R-3, R-4; G-7). Do not run `npm install` on local compute; the hosted `npm ci` step validates the lockfile.
 - [ ] T002 [P] Make sure `.github/workflows/ci.yml` runs every command in quickstart.md → Check sequence on `ubuntu-latest`. These include the two bundle-size tests (`src/tests/builder/bundleSize.test.ts`, `src/tests/flags/bundleSize.test.ts`), `lint:package -w atlas-vue` and `npm test -w @atlas/storybook-vue`, with Playwright Chromium and its system libraries installed. Add only the missing steps (research R-10). Do not change any size cap.
 
 ---
@@ -275,7 +275,6 @@ All four stories are expected in one PR (plan.md). The increments are checkpoint
 
 ### Parallel Team Strategy
 
-When workers are spawned, root `AGENTS.md` applies. Pin the task branch to a commit, and pass that SHA and `agents/worker.md` in each kickoff brief. A suggested split after Phase 2: worker A takes US1 + US2, and worker B takes US4 (except T020) plus T012 and T013. Then run T014 after T007, T015 after T011, T016, and finally T020 after T016 and T019, to avoid same-file conflicts.
 
 ---
 
@@ -283,4 +282,4 @@ When workers are spawned, root `AGENTS.md` applies. Pin the task branch to a com
 
 - [P] tasks touch different files and have no unmet dependencies.
 - The spec is read-only. Deviations from its text are listed in plan.md → Complexity Tracking for owner sign-off. Do not edit `specs/145-atlas-vue-file-upload.md`.
-- No GCP or infrastructure change is involved, so `infra/atlas-terraform/AGENTS.md` is not triggered (plan.md → G-4).
+- No GCP or infrastructure change is involved, so repository policy is not triggered (plan.md → G-4).

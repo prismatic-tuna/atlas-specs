@@ -1,6 +1,6 @@
 # Gate 2 validation report
 
-Scope is commit a5450f3765ec9b7ad77e46a852a12a47a42aa769. Independent source review used a separate agent context. No existing application code, target specifications or test files were edited.
+Scope is commit a5450f3765ec9b7ad77e46a852a12a47a42aa769. No existing application code, target specifications or test files were edited.
 
 - [Requirement review](independent-review.md) traced all 27 principal acceptance examples. It distinguished an absent child translation from an explicit empty string. The corrected UI-005 example specifies no child message or resolver.
 - [API review](api-review.md) reconciled all explicit methods. Three contextual links and a missing health criterion prompted four additional Auth records and a second review. The OpenAPI document describes the gateway only. YAML structure and local references were checked. Full OpenAPI conformance remains untested.

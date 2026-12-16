@@ -129,7 +129,7 @@ The Goal "every pinned dependency has an update source" isn't fully met by Depen
   - No Dependabot secrets.
   - Dependabot PRs merge only through the normal review gate.
   - A merged Terraform provider bump changes live GCP only through the approval-gated
-    `GKE deploy` workflow (`infra/atlas-terraform/AGENTS.md`).
+    `GKE deploy` workflow (repository policy).
 - **Rationale**: R-030-4, G-2, G-5.
 
 ## R8. Where AC-030-2's coverage check lives and runs
@@ -156,7 +156,7 @@ The Goal "every pinned dependency has an update source" isn't fully met by Depen
 
 ## R9. Constraint from repo instructions
 
-`AGENTS.md` and `infra/atlas-terraform/AGENTS.md` apply because Terraform is covered.
+repository policy and repository policy apply because Terraform is covered.
 This feature changes no GCP configuration itself. It only makes Dependabot propose
 provider bumps as PRs. Those PRs trigger `terraform-validate.yml`, which runs on hosted
 runners without credentials. They are applied only through the gated deploy.

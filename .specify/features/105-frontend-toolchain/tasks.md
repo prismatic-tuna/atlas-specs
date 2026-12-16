@@ -27,7 +27,7 @@ description: "Task list for 105-frontend-toolchain"
 ## Conventions for every task
 
 - **Citations.** `data-model.md` `E-n.field` means the row or item named `field` in entity E-n of `data-model.md`. "E-n Rules" means the **Rules.** list under that entity. The data model is the source of truth for those values. Tasks don't repeat them.
-- **Where checks run (G-1, AGENTS.md).** Every `npm`, `npx`, `nx`, Node, ESLint, Vitest or hook-test command runs **only on a GitHub-hosted Actions runner**. Don't run them on agent compute, the shared GKE cluster or the retired `atlas-sandbox` VM. This feature adds no workflow, because `.github/workflows/` has a different owner (research R-11). If no hosted job is available, queue the validation task or escalate it. Don't run it some other way.
+- **Where checks run (G-1, repository policy).** Every `npm`, `npx`, `nx`, Node, ESLint, Vitest or hook-test command runs **only on a GitHub-hosted Actions runner**. Don't run them on local compute, the shared GKE cluster or the retired `atlas-sandbox` VM. This feature adds no workflow, because `.github/workflows/` has a different owner (research R-11). If no hosted job is available, queue the validation task or escalate it. Don't run it some other way.
 - **Fail closed (G-3).** Never set `legacy-peer-deps`, `--force`, `|| true` or `--passWithNoTests`.
 - **Scope.** Create only the files in plan.md › Project Structure › Source Code, plus any `<rule>.js` files that a later spec adds. Don't add toolchain files at the repo root other than inside `.husky/`.
 

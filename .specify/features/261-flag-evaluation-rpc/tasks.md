@@ -15,7 +15,7 @@ description: "Task list for the feature-flag-service evaluation RPC"
 - **P1**: US1 verified caller (Goal 1), US2 signed identity only, US3 live membership and admission (Goal 2). Together they are the trust boundary; US1 is the MVP.
 - **P2**: US4 results (Goal 3, R-261-7/8), US5 safe startup and operations (R-261-9/10).
 
-**Execution rule (G-1, repository instructions)**: Every restore, build and test in this list runs on **GitHub-hosted Actions runners only**. Never use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Execution rule (G-1, repository instructions)**: Every restore, build and test in this list runs on **GitHub-hosted Actions runners only**. Never use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 **Open items carried from plan.md** (none blocks writing code):
 
@@ -49,7 +49,7 @@ The existing service project `SRC/Atlas.FeatureFlagService.csproj` (with `FlagEn
   - `ProjectReference`s to `../../building-blocks/Atlas.Auth.Contracts` and `../../building-blocks/Atlas.TenantSettings.Contracts` if not already present.
   - `InternalsVisibleTo Atlas.FeatureFlagService.Tests` if not already present.
 - [ ] T003 Edit `TST/Atlas.FeatureFlagService.Tests.csproj`: exact-pinned `Microsoft.AspNetCore.TestHost` 10.0.x, `Grpc.Net.Client` (version matched to Grpc.AspNetCore 2.76.0) and `Microsoft.Extensions.TimeProvider.Testing` 10.0.x; `ProjectReference` to `../../building-blocks/Atlas.Data.Contracts.Tests/Atlas.Data.Contracts.Tests.csproj` for `ProviderFact`/`RequiresProviderEnvironment` (research R-12). Depends on T002.
-- [ ] T004 Regenerate `SRC/packages.lock.json` and `TST/packages.lock.json` on a GitHub-hosted Actions run and commit them. Never on agent compute (G-1, G-7, O-5). Depends on T002 and T003.
+- [ ] T004 Regenerate `SRC/packages.lock.json` and `TST/packages.lock.json` on a GitHub-hosted Actions run and commit them. Never on local compute (G-1, G-7, O-5). Depends on T002 and T003.
 
 ---
 

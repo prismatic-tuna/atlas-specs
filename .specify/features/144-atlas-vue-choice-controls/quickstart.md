@@ -10,7 +10,7 @@ task branch and open or update its PR. The package's CI job runs:
 npm run test
 ```
 
-Do not run these checks on agent compute, the retired `atlas-sandbox` VM, or
+Do not run these checks on local compute, the retired `atlas-sandbox` VM, or
 the shared GKE cluster. If hosted Actions is unavailable, queue the run or
 escalate.
 

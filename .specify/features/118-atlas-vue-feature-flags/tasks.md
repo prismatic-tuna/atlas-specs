@@ -28,8 +28,8 @@ All other requirements are already met (plan.md, Gap analysis). Phase 2 only con
 
 ## Ground rules for every task
 
-- **Where checks run**: only on GitHub-hosted Actions (constitution G-1, root `AGENTS.md`). `packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled; these local checks are the gate". That conflicts with the root rules, and the root rules apply: if hosted Actions is unavailable, queue or escalate. Do not run checks locally, on Capy compute, on the retired `atlas-sandbox` VM or on the shared GKE cluster.
-- **Size caps are fixed** (package `AGENTS.md`, D59/D62). If a size test goes over a cap, report the exact bytes to the cap owner. Do not raise a cap, change the measurement or add a minify step. This narrows the plan's "raise the budget through the D62 amendment process" option: only the owner can take that path.
+- **Where checks run**: only on GitHub-hosted Actions (constitution G-1, root repository policy). Repository policy says "CI is currently disabled; these local checks are the gate". That conflicts with the root rules, and the root rules apply: if hosted Actions is unavailable, queue or escalate. Do not run checks locally, on local compute, on the retired `atlas-sandbox` VM or on the shared GKE cluster.
+- **Size caps are fixed** (package repository policy, D59/D62). If a size test goes over a cap, report the exact bytes to the cap owner. Do not raise a cap, change the measurement or add a minify step. This narrows the plan's "raise the budget through the D62 amendment process" option: only the owner can take that path.
 - No new dependencies. Do not touch `src/flags/router.ts` or its export (research R6). Use `@atlas-vue/...` aliases, not `../` imports. Every public export needs JSDoc. Do not use `any`.
 - Do not edit `spec.md`.
 
@@ -136,13 +136,13 @@ All other requirements are already met (plan.md, Gap analysis). Phase 2 only con
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T020 [P] Update `docs/feature-flags.md` (repository root) in the same PR, as package `AGENTS.md` requires (GUIDE 11, D58). Document three changes:
+- [ ] T020 [P] Update `docs/feature-flags.md` (repository root) in the same PR, as package repository policy requires (GUIDE 11, D58). Document three changes:
   - Before the adapter is ready, including after a timeout or a failed start, reads come only from bootstrap.
   - The contract kit now rejects an empty `probeKeys` and a `start` that does not reach ready. Its errors name the rule in the `Flag adapter contract broken (R-118-…)` format, and it waits for `start` and `setContext` only up to a deadline.
   - The Unleash and Flagsmith budgets now count exclusive chunks.
-- [ ] T021 [P] Check the changed files (`src/flags/store.ts`, `src/flags/types.ts`, `src/flags/contract.ts` and the four test files) against package `AGENTS.md`: JSDoc on every public export, no `any`, and no `../` imports.
+- [ ] T021 [P] Check the changed files (`src/flags/store.ts`, `src/flags/types.ts`, `src/flags/contract.ts` and the four test files) against package repository policy: JSDoc on every public export, no `any`, and no `../` imports.
 - [ ] T022 Check that the diff is limited to the files named in this task list. `package.json`, `package-lock.json`, `vite.config.ts`, `vitest.config.ts`, `src/flags/router.ts` and the cap constants must be unchanged.
-- [ ] T023 Validate on GitHub-hosted Actions only. Push the task branch, then open or refresh its PR. Confirm that the `quality` job passes quickstart.md scenarios 1–11, and that the hosted run also covers the remaining commands in package `AGENTS.md` "Build and test" (lint, format:check, test:lint-rules, both size-test files, lint:package, and the Storybook tests). Record every result and the tested head SHA in the PR body. If hosted Actions is unavailable or a command is missing from the workflow, queue or escalate. Do not run it elsewhere.
+- [ ] T023 Validate on GitHub-hosted Actions only. Push the task branch, then open or refresh its PR. Confirm that the `quality` job passes quickstart.md scenarios 1–11, and that the hosted run also covers the remaining commands in package repository policy "Build and test" (lint, format:check, test:lint-rules, both size-test files, lint:package, and the Storybook tests). Record every result and the tested head SHA in the PR body. If hosted Actions is unavailable or a command is missing from the workflow, queue or escalate. Do not run it elsewhere.
 - [ ] T024 In the PR body, ask reviewers to confirm the research R3 interpretation: bootstrap keeps answering after a failed `start` rather than following a strict "off" reading. If reviewers want the strict reading, only `src/flags/store.ts` `read()` and its tests change. Wait for CodeRabbit's automatic review of the current head and address every finding without triggering it manually. Do not merge without explicit user authorization and all review, spend and deployment gates passing.
 
 ---

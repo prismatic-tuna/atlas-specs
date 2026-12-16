@@ -163,7 +163,7 @@ a cross-family module.
 | Breaking changes surprise consumers                                | The PR body lists the removals (contracts/app-frame-api.md). Stories and docs are updated in the same change.           |
 | The three SFCs drift apart                                         | The shared contract suite (V6) runs against all three                                                                   |
 | Duplicate ids from twice-rendered slots                            | Panel contents mount only while open. Generated ids differ per surface. Docs warning. a11y checks (V5).                 |
-| The package guide contradicts the constitution on where checks run | Follow the constitution. Report the stale line in `packages/libs/atlas-vue/AGENTS.md` to the owner (out of scope here). |
+| The package guide contradicts the constitution on where checks run | Follow the constitution. Report the stale line in repository policy to the owner (out of scope here). |
 
 ## Complexity Tracking
 

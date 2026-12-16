@@ -2,7 +2,7 @@
 
 **Where these run**: Only on GitHub-hosted Actions runners (G-1), through the
 `quality` job in `.github/workflows/ci.yml` on the feature PR. Do not run them
-on agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster.
+on local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster.
 If hosted Actions is unavailable, queue the checks or escalate
 ([research R-11](./research.md#r-11-where-checks-run-g-1)).
 
@@ -16,7 +16,7 @@ If hosted Actions is unavailable, queue the checks or escalate
 
 ## Checks and expected outcomes
 
-The commands are the ones from `packages/libs/atlas-vue/AGENTS.md`, executed
+The commands are the ones from repository policy, executed
 by the hosted job.
 
 | Step | Command (hosted runner, repo root)                                                                 | Expected                                                                                                                                                        |

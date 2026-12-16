@@ -2,7 +2,7 @@
 
 All steps run on a **GitHub-hosted Ubuntu runner** (G-1). The runner sets up
 Node with `actions/setup-node` and `node-version-file: apps/atlas-monorepo/.nvmrc`.
-Never run them on agent compute, the shared GKE cluster or a retired VM.
+Never run them on local compute, the shared GKE cluster or a retired VM.
 
 ## Prerequisites
 

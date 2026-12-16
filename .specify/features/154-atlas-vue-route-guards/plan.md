@@ -26,7 +26,7 @@ five gaps:
 | G-2 | R-154-4, AC-154-3           | Treat a synchronous throw from `whenReady()` as a failed wait (deny `forbidden`) and add a test                                   |
 | G-3 | AC-154-8                    | Get the owner to ratify the "Proposed D79" router size caps. Do not edit them (D59)                                               |
 | G-4 | AC-154-8, D-154-2           | Add `vue-router` to `rollupOptions.external`                                                                                      |
-| G-5 | Constitution G-1, docs rule | Update package `AGENTS.md` (hosted CI; add the router size test to the command list) and `docs/policy.md` §5 (typed `RouteMeta`)  |
+| G-5 | Constitution G-1, docs rule | Update package repository policy (hosted CI; add the router size test to the command list) and `docs/policy.md` §5 (typed `RouteMeta`)  |
 
 ## Technical Context
 
@@ -54,7 +54,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 | Rule                       | Assessment                                                                                                                                                                                                                                                                                                                      | Status                                   |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| G-1 Hosted CI only         | Every acceptance check runs in the hosted `quality` job (`ci.yml`). The package `AGENTS.md` says "CI is currently disabled; local checks are the gate". That conflicts with G-1 and the root `AGENTS.md`, which win, so G-5 corrects it. If Actions is unavailable, queue or escalate; never run checks on agent compute or GKE | PASS                                     |
+| G-1 Hosted CI only         | Every acceptance check runs in the hosted `quality` job (`ci.yml`). The package repository policy says "CI is currently disabled; local checks are the gate". That conflicts with G-1 and the root repository policy, which win, so G-5 corrects it. If Actions is unavailable, queue or escalate; never run checks on local compute or GKE | PASS                                     |
 | G-2 No secrets in Git      | No credentials, config or env files are involved                                                                                                                                                                                                                                                                                | PASS                                     |
 | G-3 Fail closed            | A missing store, an unsettled identity on the server, a throwing gate, a failed wait or a still-waiting gate all **deny**. An unknown flag key denies. G-2 closes the remaining synchronous-throw path                                                                                                                          | PASS (after G-2)                         |
 | G-4 Additive cloud IAM     | No cloud resources                                                                                                                                                                                                                                                                                                              | N/A                                      |
@@ -105,7 +105,6 @@ dependency, no cap change and no new entry.
 packages/libs/atlas-vue/
 ├── package.json                     # exports ./router, ./flags/router, ./policy/router (exist); peer vue-router ^5
 ├── vite.config.ts                   # entries exist; G-4: add vue-router to external
-├── AGENTS.md                        # G-5: hosted CI wording; add router bundleSize test to the command list
 └── src/
     ├── router.ts                    # build entry; re-exports @atlas-vue/router (exists)
     ├── router/index.ts              # atlasGuard, Gate, GateFactory, Denial, DenyReason (exists)

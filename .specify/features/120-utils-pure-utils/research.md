@@ -331,13 +331,13 @@ Flagged for the spec owner, but this plan is not blocked.
 `test:lint-rules`, `format:check`, `typecheck`, `build`,
 `lint:package -w atlas-vue` and `npm test`. `npm test` runs `nx run-many -t test`,
 which runs pure-utils' `test` script (`npm run build && vitest run`). That includes
-`size.test.ts`. `packages/utils/pure-utils/AGENTS.md` says "CI is currently disabled;
+`size.test.ts`. Repository policy says "CI is currently disabled;
 these local checks are the gate".
 
 **Decision**: All acceptance runs in that hosted job (plus the new `lint:package`
-step). Nothing runs on agent compute, `atlas-sandbox` or GKE. If hosted Actions is
+step). Nothing runs on local compute, `atlas-sandbox` or GKE. If hosted Actions is
 unavailable, queue the run or escalate. The package guide's CI line is stale and
-conflicts with G-1 and the root `AGENTS.md`. Its owner should correct it. This
+conflicts with G-1 and the root repository policy. Its owner should correct it. This
 feature does not depend on it.
 
 **Rationale**: The constitution takes precedence over a package guide.

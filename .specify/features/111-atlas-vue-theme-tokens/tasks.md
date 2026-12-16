@@ -18,11 +18,11 @@ before the implementation they cover.
 its three Goals, in the order the Goals are listed, and each maps to specific
 requirements and acceptance criteria.
 
-**Where checks run (constitution G-1, root `AGENTS.md`)**: every "run" or "verify" step
+**Where checks run (constitution G-1, root repository policy)**: every "run" or "verify" step
 below means a GitHub-hosted Actions job on the PR head. Never run builds, tests or checks
-on a developer machine, agent compute, the retired `atlas-sandbox` VM or the shared GKE
+on a developer machine, local compute, the retired `atlas-sandbox` VM or the shared GKE
 cluster. If hosted Actions is unavailable, queue or escalate. The line in
-`packages/libs/atlas-vue/AGENTS.md` saying "CI is currently disabled; these local checks
+repository policy saying "CI is currently disabled; these local checks
 are the gate" is superseded (research R9); do not follow it and do not fix it here.
 
 **Open owner decisions**: research R1 (`#fff` branding-reference exemption from `oklch()`)
@@ -155,8 +155,8 @@ compile to `var(--atlas-…)`.
 
 **Purpose**: Release-level verification and review hand-off
 
-- [ ] T025 Verify on hosted Actions, from the repo root, quickstart scenarios 5–7: `npm run build -w atlas-vue` (layer statement first in `packages/libs/atlas-vue/dist/atlas-vue.css`, tokens inside `@layer theme`), `npm run lint:package -w atlas-vue` (exports unchanged), and the full "Build and test" gate list in `packages/libs/atlas-vue/AGENTS.md` (bundle-size caps unchanged since no JS changed). Confirm by reading that `packages/libs/atlas-vue/package.json` and `vite.config.ts` are unchanged
-- [ ] T026 Draft the PR description for `packages/libs/atlas-vue/src/styles/tokens.css` and related changes so it calls out for explicit owner decision: (1) the `#fff` branding-reference exemption (research R1, T012), (2) the 2xs line-height change `1rem` → `0.875rem` visible in the Indicator badge (research R2, T013), (3) the newly declared `--atlas-z-popover: 50` (T014), (4) the three declarations moved out of the token set (T004), (5) the stale "CI is currently disabled" line in `packages/libs/atlas-vue/AGENTS.md` as a separate follow-up. The PR must not be merged until the owner confirms (1) and (2), gives explicit merge authorisation, and all review, spend and deployment gates pass (G-5); a merged PR is not approval to deploy
+- [ ] T025 Verify on hosted Actions, from the repo root, quickstart scenarios 5–7: `npm run build -w atlas-vue` (layer statement first in `packages/libs/atlas-vue/dist/atlas-vue.css`, tokens inside `@layer theme`), `npm run lint:package -w atlas-vue` (exports unchanged), and the full "Build and test" gate list in repository policy (bundle-size caps unchanged since no JS changed). Confirm by reading that `packages/libs/atlas-vue/package.json` and `vite.config.ts` are unchanged
+- [ ] T026 Draft the PR description for `packages/libs/atlas-vue/src/styles/tokens.css` and related changes so it calls out for explicit owner decision: (1) the `#fff` branding-reference exemption (research R1, T012), (2) the 2xs line-height change `1rem` → `0.875rem` visible in the Indicator badge (research R2, T013), (3) the newly declared `--atlas-z-popover: 50` (T014), (4) the three declarations moved out of the token set (T004), (5) the stale "CI is currently disabled" line in repository policy as a separate follow-up. The PR must not be merged until the owner confirms (1) and (2), gives explicit merge authorisation, and all review, spend and deployment gates pass (G-5); a merged PR is not approval to deploy
 
 ---
 

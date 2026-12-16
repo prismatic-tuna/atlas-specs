@@ -18,7 +18,7 @@ description: "Task list for atlas-vue core utilities (cn, isDev, warnOnce)"
 | US2 Dev-only diagnostics     | P2       | `isDev`, `warnOnce`, warning convention  | R-112-2, R-112-3, R-112-5, AC-112-2, AC-112-3, Risks |
 | US3 Enforced import boundary | P3       | ESLint rule + negative test              | R-112-4, AC-112-4                                    |
 
-**Execution rule (G-1, AGENTS.md)**: Every typecheck, lint, test and build in this list runs on GitHub-hosted Actions only. Do not run them on agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. No task here grants merge authority.
+**Execution rule (G-1, repository policy)**: Every typecheck, lint, test and build in this list runs on GitHub-hosted Actions only. Do not run them on local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. No task here grants merge authority.
 
 ## Format: `[ID] [P?] [Story] Description`
 

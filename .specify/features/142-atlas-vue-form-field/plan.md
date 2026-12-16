@@ -1,6 +1,6 @@
 # Implementation Plan: atlas-vue Form and Field
 
-**Branch**: `claude/speckit-run-179692370012737` | **Date**: 2026-12-11 | **Spec**: [spec.md](./spec.md) (SPEC-142)
+**Date**: 2026-12-11 | **Spec**: [spec.md](./spec.md) (SPEC-142)
 
 **Input**: Feature specification from `.specify/features/142-atlas-vue-form-field/spec.md`
 
@@ -53,7 +53,7 @@ Requires `FormData(form, submitter)` and `SubmitEvent.submitter`
 
 **Project Type**: Library (Vue component package `packages/libs/atlas-vue`)
 
-**Performance Goals**: The fixed bundle-size caps in the package `AGENTS.md`
+**Performance Goals**: The fixed bundle-size caps in the package repository policy
 must not be exceeded. The "one field" and "nine fields" consumer caps cover
 Field directly. A cap that is exceeded is reported to the owner and never raised.
 
@@ -80,10 +80,10 @@ _GATE: Must pass before Phase 0 research. Re-checked after Phase 1 design._
 
 | Rule                       | Applies  | Pre-research | Post-design | Notes                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | -------------------------- | -------- | ------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| G-1 Hosted CI only         | Yes      | PASS         | PASS        | Every build, test, lint and size check runs on GitHub-hosted Actions (`.github/workflows/ci.yml`). The package `AGENTS.md` says that "CI is currently disabled; these local checks are the gate". **That conflicts with G-1 and the root `AGENTS.md`. G-1 wins.** If hosted Actions is unavailable, queue or escalate. Do not run the checks locally, on agent compute or on GKE. See [quickstart.md](./quickstart.md). |
+| G-1 Hosted CI only         | Yes      | PASS         | PASS        | Every build, test, lint and size check runs on GitHub-hosted Actions (`.github/workflows/ci.yml`). The package repository policy says that "CI is currently disabled; these local checks are the gate". **That conflicts with G-1 and the root repository policy. G-1 wins.** If hosted Actions is unavailable, queue or escalate. Do not run the checks locally, on local compute or on GKE. See [quickstart.md](./quickstart.md). |
 | G-2 No secrets in Git      | Marginal | PASS         | PASS        | No configuration or credentials are involved.                                                                                                                                                                                                                                                                                                                                                                           |
 | G-3 Fail closed            | Yes      | PASS         | PASS        | A form that is `disabled`, `busy` or `blocked` refuses submission (R-142-3). Field parts outside a root throw through `createContext`, not silently. Missing Busy-family exports stop implementation; Form does not re-implement them (R-2).                                                                                                                                                                            |
-| G-4 Additive cloud IAM     | No       | N/A          | N/A         | No cloud changes. No GCP change, so `infra/atlas-terraform/AGENTS.md` is not triggered.                                                                                                                                                                                                                                                                                                                                 |
+| G-4 Additive cloud IAM     | No       | N/A          | N/A         | No cloud changes. No GCP change, so repository policy is not triggered.                                                                                                                                                                                                                                                                                                                                 |
 | G-5 Approval gates         | Yes      | PASS         | PASS        | The plan grants no merge or deploy authority. The PR follows the existing review gates, including CodeRabbit on the current head.                                                                                                                                                                                                                                                                                       |
 | G-6 One owner per contract | Yes      | PASS         | PASS        | Form owns `useForm`, Field owns `useFieldControl`, and Busy owns the busy and disabled scopes. Control families consume `useFieldControl` through the Field family's public entry (R-4).                                                                                                                                                                                                                                |
 | G-7 Reproducible builds    | Yes      | PASS         | PASS        | `axe-core` is added as an exact-pinned dev dependency with the lockfile committed (R-9). No runtime dependency is added.                                                                                                                                                                                                                                                                                                |
@@ -101,7 +101,7 @@ _GATE: Must pass before Phase 0 research. Re-checked after Phase 1 design._
    `useDisabledControl`. Implementation of the Form tasks waits until
    the Busy family provides these exports. This plan does not create them.
 2. **Test location (R-10).** The spec's Design tree puts `tests/` inside each
-   family folder. The package rule, enforced by lint per its `AGENTS.md`,
+   family folder. The package rule, enforced by lint per its repository policy,
    requires tests under `src/tests/`. The plan uses
    `src/tests/components/{Form,Field}/` so the lint gate passes. The spec owner
    must confirm, or the lint rule must allow family `tests/` folders.

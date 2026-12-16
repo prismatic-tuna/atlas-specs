@@ -15,7 +15,7 @@ description: "Task list for admin-portal tenant presentation"
 **Execution rules (apply to every task)**:
 
 - The app root is `apps/admin-portal/` (not `apps/atlas-monorepo/admin-portal/` as the spec says; research.md Finding 0, open item O-1). Paths below are relative to the repository root.
-- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Never on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate (constitution G-1, root `AGENTS.md`).
+- Builds, tests and checks run **only** on the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Never on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate (constitution G-1, root repository policy).
 - Never edit `.specify/features/162-admin-portal-tenant-presentation/spec.md` (read-only symlink).
 - Use the `@/` alias (no `../` imports; existing lint rule). Do not change tenant switching (route commit, epoch, storage) or the session store; this feature only verifies the presentation parts of `src/stores/tenant.ts` and `src/App.vue` (plan.md Complexity Tracking).
 - No new dependency; no `.env` file (constitution G-2, G-7).

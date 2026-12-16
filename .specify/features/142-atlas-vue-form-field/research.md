@@ -161,7 +161,7 @@ nothing was built or run.
 - **Decision**: Put tests in `packages/libs/atlas-vue/src/tests/components/Form/`
   and `.../Field/`.
 - **Conflict**: The spec's Design tree shows `tests/` inside each family folder.
-  The package `AGENTS.md` says to put tests in `src/tests`, enforced by lint.
+  The package repository policy says to put tests in `src/tests`, enforced by lint.
   Every existing family follows the package rule.
 - **Rationale**: A layout that fails the lint gate cannot merge. **The owner must
   confirm** this deviation, or the lint rule must be widened. The spec is not

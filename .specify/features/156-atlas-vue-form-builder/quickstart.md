@@ -2,7 +2,7 @@
 
 These scenarios prove that SPEC-156 works end to end. Per constitution G-1,
 **every command below runs on GitHub-hosted Actions runners**, never on a
-developer machine, agent compute, a VM or the shared GKE cluster. If hosted
+developer machine, local compute, a VM or the shared GKE cluster. If hosted
 Actions is unavailable, queue the run or escalate it.
 
 References: [contracts/form-builder-api.md](./contracts/form-builder-api.md) and

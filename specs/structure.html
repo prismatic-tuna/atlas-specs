@@ -453,8 +453,6 @@
     workflows/
   .husky/ # SPEC-105
   .vscode/
-  agents/
-    README.md
   docs/
   specs/
     README.md # index, build order, global rules
@@ -523,7 +521,7 @@
       bootstrap-ci.sh # SPEC-240: CI identities, after GitHub environments are verified
       cloudbuild/
         build.yaml # SPEC-020: release image build
-      terraform/ # SPEC-240, SPEC-250 (cas.tf); keeps its own AGENTS.md
+      terraform/ # SPEC-240, SPEC-250 (cas.tf)
       gke/ # Google Kubernetes Engine only
         README.md
         manifests/ # SPEC-240
@@ -597,7 +595,6 @@
       package.json
       package-lock.json
       docker-compose.yml
-  AGENTS.md # agent rules (SPEC-100)
   .gitignore
   README.md`;
         const KEY = "atlas-layout-tree-v6";

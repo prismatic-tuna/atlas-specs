@@ -21,7 +21,7 @@ description: "Task list for SPEC-158 atlas-vue Storybook"
 
 ## Execution rules (all tasks)
 
-- Builds, tests, typecheck and the check scripts run **only** on GitHub-hosted Actions (`ci.yml` Node job; constitution G-1, `AGENTS.md`). Never use Capy compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Verify" tasks below mean reading the code, or reading a hosted CI log.
+- Builds, tests, typecheck and the check scripts run **only** on GitHub-hosted Actions (`ci.yml` Node job; constitution G-1, repository policy). Never use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Verify" tasks below mean reading the code, or reading a hosted CI log.
 - Do not import library source anywhere. `packages/libs/atlas-vue/` is not changed by this feature (G-6).
 - Do not merge. This feature grants no merge authority.
 
@@ -262,7 +262,7 @@ description: "Task list for SPEC-158 atlas-vue Storybook"
 ## Phase 8: Polish & Cross-Cutting Concerns
 
 - [ ] T033 Using the hosted CI `npm run typecheck` log, fix the type errors in `apps/storybook-vue/src/stories/` and `apps/storybook-vue/.storybook/` that the stricter `apps/storybook-vue/tsconfig.json` from T004 exposes. Do not loosen the config (AC-158-3)
-- [ ] T034 Push the task branch and validate every scenario in `.specify/features/158-atlas-vue-storybook/quickstart.md` (1–7) against the hosted `ci.yml` run. Record each scenario as pass, fail or blocked in the PR description. If hosted Actions is unavailable, queue or escalate; there is no local, Capy or GKE fallback. Do not merge
+- [ ] T034 Push the task branch and validate every scenario in `.specify/features/158-atlas-vue-storybook/quickstart.md` (1–7) against the hosted `ci.yml` run. Record each scenario as pass, fail or blocked in the PR description. If hosted Actions is unavailable, queue or escalate; there is no local or GKE fallback. Do not merge
 - [ ] T035 Update `.specify/features/158-atlas-vue-storybook/tasks.md` with the final T017 status. If it is still BLOCKED, mark AC-158-4 and R-158-8 as unmet in the PR description, pending the upstream `atlas-vue` `exports["./css-target"]`
 
 ---
@@ -345,4 +345,3 @@ T028 bad-config.json  ‖  T030 screenshot-config.mjs  ‖  T032 button-captures
 ## Notes
 
 - `spec.md` is the approved spec. Do not edit it. Raise any spec discrepancy, such as the R1 workspace path, in the PR description.
-- Each worker gets a pinned commit SHA and `agents/worker.md`, as `AGENTS.md` requires.

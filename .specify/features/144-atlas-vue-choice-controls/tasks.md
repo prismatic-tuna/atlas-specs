@@ -24,10 +24,10 @@ plan.md describes the four families as new, but `packages/libs/atlas-vue/src/com
 
 ## Open discrepancies (owner decision needed; tasks use the recommendation)
 
-1. **Test location.** The spec puts tests in `src/components/<Family>/tests/`. The package's `AGENTS.md` says tests go in `src/tests`, and existing tests live in `src/tests/components/<Family>/`. **Tasks use `src/tests/components/<Family>/`.**
+1. **Test location.** The spec puts tests in `src/components/<Family>/tests/`. The package's repository policy says tests go in `src/tests`, and existing tests live in `src/tests/components/<Family>/`. **Tasks use `src/tests/components/<Family>/`.**
 2. **Radio item class.** contracts/radio-group.md says `atlas-radio-group__item`. The existing code and CSS use `atlas-radio-group-item`, matching every other part's `-` naming. **Tasks keep `atlas-radio-group-item`** (no breaking change). Ask the owner to correct the contract.
 3. **Switch `data-state`.** data-model.md (`Switch.checked`) and contracts/switch.md say `on`/`off`. This is a breaking change for consumers styling `[data-state=checked]`. **Tasks follow the contract** and document the change (T041).
-4. **Hosted CI.** The package's `AGENTS.md` says "CI is currently disabled; these local checks are the gate". The root `AGENTS.md` and constitution G-1 forbid local or agent-compute runs and say to queue or escalate. **T003 escalates before any validation.** No task runs checks locally.
+4. **Hosted CI.** The package's repository policy says "CI is currently disabled; these local checks are the gate". The root repository policy and constitution G-1 forbid local runs and say to queue or escalate. **T003 escalates before any validation.** No task runs checks locally.
 5. **Accessibility helper (AC-144-6).** `package.json`, `src/testing.ts` and `vitest.config.ts` show no accessibility-check library or helper. Research R-9 says to stop and raise this rather than add a dependency. **T001 is a gate, and every `*.a11y.test.ts` task is blocked on it.**
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -44,7 +44,7 @@ plan.md describes the four families as new, but `packages/libs/atlas-vue/src/com
 
 - [ ] T001 Confirm whether `packages/libs/atlas-vue` has an accessibility-check helper (look in `PKG/src/testing.ts`, `PKG/vitest.config.ts`, `PKG/package.json` and `PKG/src/tests/`). If there is none, stop all `*.a11y.test.ts` tasks (T009, T018, T024, T032) and raise the gap with the owner. Do not add a dependency (research R-9, constitution G-7). Record the outcome in the PR description.
 - [ ] T002 [P] Search `packages/` and `apps/` for imports of `injectCheckboxGroupRootContext` and `injectRadioGroupRootContext` outside their own family folders (exported today from `PKG/src/components/Checkbox/index.ts` and `PKG/src/components/RadioGroup/index.ts`). Record each consumer in the PR description. T016 and T030 remove these exports only if no consumer exists. Otherwise, raise it with the owner.
-- [ ] T003 [P] Confirm a GitHub-hosted Actions job runs `npm test -w atlas-vue` and the other checks in `PKG/AGENTS.md` for this branch. If hosted CI is disabled (as `PKG/AGENTS.md` states), escalate to the owner and queue validation. Do not run checks on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster (root `AGENTS.md`, G-1).
+- [ ] T003 [P] Confirm a GitHub-hosted Actions job runs `npm test -w atlas-vue` and the other checks in repository policy for this branch. If hosted CI is disabled (as repository policy states), escalate to the owner and queue validation. Do not run checks on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster (root repository policy, G-1).
 - [ ] T004 [P] Read `useFieldControl`, `useDisabledControl`, `useControllable`, `useCollection`, `restoreNativeChecked` and `restoreNativeValue` in `PKG/src/composables/`. Record in the PR description: (a) whether `useFieldControl` already ORs `disabled`/`invalid`/`required` and de-duplicates `aria-describedby` with the field, per data-model.md `FieldControlState.disabled`, `FieldControlState.invalid`, `FieldControlState.required` and `FieldControlState.ariaDescribedby`; (b) how soft disabled (data-model.md `FieldControlState.softDisabled`) is exposed and whether writes through `useControllable` are already blocked while soft disabled; (c) the signature and timing of the two restore helpers. The story tasks rely on these answers. Do not change these composables: they belong to the Field and Busy families (G-6).
 
 ---
@@ -243,7 +243,7 @@ plan.md describes the four families as new, but `packages/libs/atlas-vue/src/com
   - There's no `any` and no `../` imports (`domain-imports`).
   - No provide/inject key is exported.
   - `PKG/src/index.ts` still re-exports all four families through `src/components/index.ts` (contracts/exports.md).
-- [ ] T042 Push the task branch and validate on **GitHub-hosted Actions only**. Run every check in `PKG/AGENTS.md` "Build and test", including both bundle-size tests (never raise a cap; report the exact bytes if one is exceeded), and quickstart.md scenarios 1–12. If hosted Actions is unavailable, queue or escalate per T003. Record the head SHA and every result in the PR body.
+- [ ] T042 Push the task branch and validate on **GitHub-hosted Actions only**. Run every check in repository policy "Build and test", including both bundle-size tests (never raise a cap; report the exact bytes if one is exceeded), and quickstart.md scenarios 1–12. If hosted Actions is unavailable, queue or escalate per T003. Record the head SHA and every result in the PR body.
 - [ ] T043 Wait for CodeRabbit's automatic review of the current head and answer every finding. This task gives no merge authority: merging needs an explicit owner authorisation and all gates.
 
 ---
@@ -303,11 +303,10 @@ Task: T037  Task: T038  Task: T039  Task: T040
 
 ### Incremental delivery
 
-US2 (smallest), then US3 (keyboard), then US4. Each one is validated on hosted CI as its own increment, and the docs are updated in the same PR (`PKG/AGENTS.md`).
+US2 (smallest), then US3 (keyboard), then US4. Each one is validated on hosted CI as its own increment, and the docs are updated in the same PR (repository policy).
 
 ### Handoff
 
-When a Captain gives a story to a worker, follow the root `AGENTS.md`. Pin the task branch to a commit. Pass that SHA and `agents/worker.md` in the brief, along with this file and the feature directory. The worker must read the contract before starting.
 
 ---
 

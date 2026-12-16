@@ -109,8 +109,8 @@ the constitution and the package's own rules.
 
 - **Decision**: All ACs run through `npm` scripts in `packages/libs/atlas-vue` on
   GitHub-hosted Actions runners.
-- **Rationale**: Constitution G-1 and the root `AGENTS.md`. The package guide says
+- **Rationale**: Constitution G-1 and the root repository policy. The package guide says
   CI is disabled and local checks are the gate, which conflicts with G-1. The
   constitution governs, and the owner has to settle the conflict. If hosted runners
   are unavailable, queue or escalate.
-- **Alternatives considered**: local or agent runs (forbidden by G-1).
+- **Alternatives considered**: local runs (forbidden by G-1).

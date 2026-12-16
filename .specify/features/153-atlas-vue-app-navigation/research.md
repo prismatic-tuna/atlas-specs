@@ -225,10 +225,10 @@ Consumers outside the package that will need updating in the same change:
 - **Decision**: Every build, test and check runs only on GitHub-hosted
   Actions (`.github/workflows/ci.yml` → `quality` job: lint, lint-rule tests,
   format, typecheck, build, package lint, Playwright Chromium, `npm test`).
-  No local or agent-compute runs, no shared GKE, no `atlas-sandbox`. If
+  No local runs, no shared GKE, no `atlas-sandbox`. If
   hosted Actions is unavailable, queue or escalate.
-- **Rationale**: Constitution G-1 and the root `AGENTS.md`.
-  `packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled; these
+- **Rationale**: Constitution G-1 and the root repository policy.
+  repository policy says "CI is currently disabled; these
   local checks are the gate". That conflicts with both and is out of date:
   the `quality` job runs on `pull_request` and `push`, and only the unrelated
   `data-contracts` job is paused. The higher-precedence rules win. The stale

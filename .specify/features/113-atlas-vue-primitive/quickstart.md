@@ -1,7 +1,7 @@
 # Quickstart: validating the atlas-vue Primitive
 
 All checks run on **GitHub-hosted Actions**, in the `ci.yml` job triggered by
-the PR (G-1). Do not run them on agent compute, a developer machine, the
+the PR (G-1). Do not run them on local compute, a developer machine, the
 retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is
 unavailable, queue or escalate.
 

@@ -50,7 +50,7 @@ for accessibility checks; mounted with Vue's `createApp` (no extra test library)
 **Project Type**: Library (Vue component family inside the `atlas-vue` package of the monorepo)
 
 **Performance Goals**: No regression of the fixed bundle-size caps in
-`packages/libs/atlas-vue/AGENTS.md`; removing `useDismiss` from Root should reduce, not grow, bytes
+repository policy; removing `useDismiss` from Root should reduce, not grow, bytes
 
 **Constraints**: `domain-imports` lint (`@atlas-vue/...` aliases, no `../`); JSDoc on every
 public export; no `any`; no user-visible text (so no `messages.ts`); no variants (so no
@@ -65,7 +65,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 | Rule                       | Status                     | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | -------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| G-1 Hosted CI only         | PASS (with conflict noted) | All lint/typecheck/build/test/size checks run on GitHub-hosted Actions. `packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled; these local checks are the gate". That conflicts with G-1 and the root `AGENTS.md`, which take precedence. If hosted Actions is unavailable, queue or escalate. Do not run checks on agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. Nothing was run while planning. |
+| G-1 Hosted CI only         | PASS (with conflict noted) | All lint/typecheck/build/test/size checks run on GitHub-hosted Actions. Repository policy says "CI is currently disabled; these local checks are the gate". That conflicts with G-1 and the root repository policy, which take precedence. If hosted Actions is unavailable, queue or escalate. Do not run checks on local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. Nothing was run while planning. |
 | G-2 No secrets in Git      | PASS                       | No configuration, credentials or env files involved.                                                                                                                                                                                                                                                                                                                                                                                       |
 | G-3 Fail closed            | PASS                       | Trigger/Content outside a Root must throw through `createContext`'s injector, not fall back to a default. A test covers this.                                                                                                                                                                                                                                                                                                              |
 | G-4 Additive cloud IAM     | N/A                        | No infrastructure.                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -127,7 +127,7 @@ docs/components/Disclosure.md            # API/CSS sections + change history
 **Structure Decision**: Keep the existing family folder and part file names. Add
 `disclosure.css` as the spec's Design asks. Put tests under
 `src/tests/components/Disclosure/`, not `src/components/Disclosure/tests/`. The package
-Vitest `include` (`src/tests/**/*.test.ts`) and `packages/libs/atlas-vue/AGENTS.md`
+Vitest `include` (`src/tests/**/*.test.ts`) and repository policy
 ("put tests in `src/tests`") both require it (research R6).
 
 ## Complexity Tracking

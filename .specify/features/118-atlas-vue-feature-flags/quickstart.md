@@ -4,7 +4,7 @@
 `.github/workflows/ci.yml` (`ubuntu-latest`) runs, in order: `npm ci`,
 `npm run typecheck`, `npm run build`, `npm run lint:package -w atlas-vue` and
 `npm test`. Because the build runs first, the size and entry tests can read
-`packages/libs/atlas-vue/dist/`. Do not run these checks on agent compute or the
+`packages/libs/atlas-vue/dist/`. Do not run these checks on local compute or the
 shared cluster. If hosted Actions is down, queue the run or escalate.
 
 To validate, push the task branch, open or refresh its PR, and read the

@@ -193,7 +193,7 @@ per entry, not the file and specifier at fault.
 - Entries without a cap today (`atlas-vue`, `testing`, `css-target`) get a budget equal to
   the size measured on the first hosted CI build plus about 5%, following the house
   convention in the existing test comments. These numbers are proposed to the package
-  owner, who approves them before merge. `packages/libs/atlas-vue/AGENTS.md` reserves cap
+  owner, who approves them before merge. Repository policy reserves cap
   changes to the owner.
 - A missing budget for an entry is a test failure, never a skip (G-3).
 
@@ -255,10 +255,10 @@ entries from `attw`.
 ## R12 Where checks run (G-1)
 
 **Decision**: Every command in [quickstart.md](./quickstart.md) runs on GitHub-hosted
-Actions runners. `packages/libs/atlas-vue/AGENTS.md` says "CI is currently disabled;
+Actions runners. Repository policy says "CI is currently disabled;
 these local checks are the gate". That conflicts with G-1, the constitution's execution
-requirements and the root `AGENTS.md`. The constitution wins. If hosted Actions is
-unavailable, queue or escalate. Do not fall back to agent compute, a developer machine,
+requirements and the root repository policy. The constitution wins. If hosted Actions is
+unavailable, queue or escalate. Do not fall back to local compute, a developer machine,
 the retired `atlas-sandbox` VM or the shared GKE cluster.
 
 ## Dependencies and best practices (summary)

@@ -24,7 +24,7 @@ description: "Task list for SPEC-135 .NET building blocks"
 - **Target repository**: `atlas-workspace`. Every path that starts with `apps/atlas-services/` is in that repository.
 - **Source to port**: `packages/dotnet/<Project>/…` and `scripts/assert-dotnet-no-skips.py` in `atlas-monorepo`. The data-layer guide is `docs/data-layer.md` in `atlas-monorepo`.
 - **"Port unchanged"** means a byte-identical copy of the source file to the same relative path under `apps/atlas-services/building-blocks/`.
-- **No local builds, tests or restores** (G-1, AGENTS.md). Run every `dotnet`, check-script and lock-file step on a GitHub-hosted Actions runner. If hosted Actions is unavailable, queue or escalate. Never use agent compute, a VM or the shared GKE cluster.
+- **No local builds, tests or restores** (G-1, repository policy). Run every `dotnet`, check-script and lock-file step on a GitHub-hosted Actions runner. If hosted Actions is unavailable, queue or escalate. Never use local compute, a VM or the shared GKE cluster.
 - **Citations**: `data-model.md E<n>.<field>` refers to a field of an entity in [data-model.md](data-model.md). The entities are: E1 = Building-block project, E2 = Reference graph, E3 = Contract ownership, E4 = Build settings, E5 = Tenant access, E6 = Test run. The constraint is defined there; tasks state only what they add to it.
 
 ---
@@ -68,7 +68,7 @@ description: "Task list for SPEC-135 .NET building blocks"
 - [ ] T011 [P] [US1] Port `Atlas.Data.InMemory/README.md` to `apps/atlas-services/building-blocks/Atlas.Data.InMemory/README.md`. Repoint the `../../../docs/data-layer.md` link to `../Atlas.Data/README.md` (R11). Change nothing else.
 - [ ] T012 [P] [US1] Port `Atlas.Data.MongoDb/README.md` to `apps/atlas-services/building-blocks/Atlas.Data.MongoDb/README.md`. Repoint the `../../../docs/data-layer.md` link to `../Atlas.Data/README.md` (R11). Change nothing else.
 - [ ] T013 [US1] Add the four data projects (Abstractions, InMemory, MongoDb, Data) to the `/building-blocks/` folder in `apps/atlas-services/Atlas.Services.slnx`. This depends on T005–T009.
-- [ ] T014 [US1] Get `packages.lock.json` for the four data projects from a restore on a GitHub-hosted runner, and commit them next to each `.csproj`, for example `apps/atlas-services/building-blocks/Atlas.Data.MongoDb/packages.lock.json` (`data-model.md E1.lockFile`). For example, run a bootstrap restore with `-p:RestoreLockedMode=false` and upload the files as an artifact (plan O-3). Never generate them on agent compute.
+- [ ] T014 [US1] Get `packages.lock.json` for the four data projects from a restore on a GitHub-hosted runner, and commit them next to each `.csproj`, for example `apps/atlas-services/building-blocks/Atlas.Data.MongoDb/packages.lock.json` (`data-model.md E1.lockFile`). For example, run a bootstrap restore with `-p:RestoreLockedMode=false` and upload the files as an artifact (plan O-3). Never generate them on local compute.
 - [ ] T015 [US1] Check R-135-4 by review: compare every `*.cs` file under `apps/atlas-services/building-blocks/Atlas.Data*/` (excluding the test projects) with `packages/dotnet/` and confirm they are byte-identical. `data-model.md E5.DataStatus`, `E5.TenantState` and `E5.Admission rule` require that nothing changes. Record the result for the PR description (T044).
 
 **Checkpoint**: The data layer builds on a hosted runner with warnings as errors.
@@ -276,7 +276,7 @@ Task: "T039 check-reference-direction.sh"
 
 ### Parallel Team Strategy
 
-After Foundational, worker A takes US1 → US2 → US3 in sequence, because of the reference graph. Worker B takes US4. Following AGENTS.md, each worker brief pins the task branch to a commit SHA and passes `agents/worker.md`.
+After Foundational, worker A takes US1 → US2 → US3 in sequence, because of the reference graph. Worker B takes US4.
 
 ---
 

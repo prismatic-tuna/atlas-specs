@@ -1,6 +1,6 @@
 # Quickstart: validating dependency updates (030)
 
-All checks run on GitHub-hosted Actions runners (G-1). Don't run them on agent compute,
+All checks run on GitHub-hosted Actions runners (G-1). Don't run them on local compute,
 the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is
 unavailable, queue or escalate.
 

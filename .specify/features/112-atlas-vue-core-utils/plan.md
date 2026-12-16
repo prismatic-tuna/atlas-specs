@@ -60,7 +60,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 | G-6 One owner per contract | Yes                 | `atlas-vue` owns the utils API. Consumers import it only through `@atlas-vue/utils` or the root entry (`cn`), as set out in [contracts/utils-api.md](./contracts/utils-api.md).  | PASS                   |
 | G-7 Reproducible builds    | Yes                 | `clsx` must be pinned in `package.json`, and the lockfile change, if any, must be committed. No new tools.                                                                       | PASS (verify in tasks) |
 | G-8 One spec, one concern  | Yes                 | The plan stays within the utils concern and names files, not other specs.                                                                                                        | PASS                   |
-| Execution & merge          | Yes                 | No agent-compute or cluster checks. No merge authority is implied.                                                                                                               | PASS                   |
+| Execution & merge          | Yes                 | No local or cluster checks. No merge authority is implied.                                                                                                               | PASS                   |
 
 **Post-design re-check (after Phase 1)**: PASS. The design adds no dependency, service or infrastructure. The lint rule and the negative test add tooling configuration only, inside the existing package.
 

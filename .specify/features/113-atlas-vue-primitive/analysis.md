@@ -66,7 +66,7 @@ No task restates a field rule in a way that contradicts the data model.
 
 ### Constitution Alignment Issues
 
-I found none against the plan's restatement of G-1 to G-8. I did not check the constitution itself (see Scope). The plan's G-1 note resolves the conflict with the package `AGENTS.md` ("CI is currently disabled") in favour of hosted CI, which matches the root `AGENTS.md`.
+I found none against the plan's restatement of G-1 to G-8. I did not check the constitution itself (see Scope). The plan's G-1 note resolves the conflict with the package repository policy ("CI is currently disabled") in favour of hosted CI, which matches the root repository policy.
 
 ### Unmapped Tasks
 

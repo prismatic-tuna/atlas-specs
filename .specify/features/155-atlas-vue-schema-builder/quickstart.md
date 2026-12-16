@@ -5,8 +5,8 @@
 ## Where checks run
 
 All builds, tests and checks run on **GitHub-hosted Actions** runners, as
-constitution G-1 and the repository's AGENTS.md require. Do not run them on
-agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If
+constitution G-1 and the repository's repository policy require. Do not run them on
+local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If
 hosted Actions is unavailable, queue the run or escalate it; do not find a
 substitute. The commands below are the steps the CI job runs in
 `packages/libs/atlas-vue/`.

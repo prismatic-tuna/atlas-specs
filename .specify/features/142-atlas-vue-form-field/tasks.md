@@ -31,7 +31,7 @@ Paths are relative to the repository root.
 
 ## Execution rules (apply to every task)
 
-- **Hosted CI only** (constitution G-1, root `AGENTS.md`). Lint, typecheck, build, tests and size checks run on GitHub-hosted Actions (`.github/workflows/ci.yml`). Do not run them locally, on agent compute, on the retired `atlas-sandbox` VM or on the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Confirm in CI" means: read the hosted run's result for the current PR head.
+- **Hosted CI only** (constitution G-1, root repository policy). Lint, typecheck, build, tests and size checks run on GitHub-hosted Actions (`.github/workflows/ci.yml`). Do not run them locally, on local compute, on the retired `atlas-sandbox` VM or on the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Confirm in CI" means: read the hosted run's result for the current PR head.
 - Do not edit `spec.md`; it is the approved spec.
 - Use `@atlas-vue/...` aliases, never `../`. Add JSDoc to every public export, and do not use `any`.
 - DOM tests start with `// @vitest-environment jsdom` and use the jsdom helper `PKG/src/tests/components/Busy/dom.ts` from the Busy work. Leave `PKG/vitest.config.ts` at `environment: "node"`.

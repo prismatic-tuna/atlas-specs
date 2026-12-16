@@ -10,7 +10,7 @@ description: "Task list for the atlas-vue schema builder (SPEC-155)"
 
 **Tests**: Included. The spec's acceptance criteria (AC-155-1 to AC-155-8) are defined as unit, component, type, server-render and size tests, so each story writes its tests first.
 
-**Where checks run**: Every test, typecheck, build and size check runs on **GitHub-hosted Actions** only (constitution G-1, repository AGENTS.md). Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. A green run does not authorise a merge or deploy.
+**Where checks run**: Every test, typecheck, build and size check runs on **GitHub-hosted Actions** only (constitution G-1, repository repository policy). Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. A green run does not authorise a merge or deploy.
 
 **Organization**: The spec has no explicit user-story sections. The stories below are derived from its Goals and requirements, in this priority order:
 
@@ -259,4 +259,4 @@ Task: "Implement evaluateCondition in packages/libs/atlas-vue/src/builder/condit
 - [P] tasks = different files, no dependencies on incomplete tasks.
 - Never edit `spec.md`; it is a symlink to the approved spec.
 - No new runtime dependencies; any dev dependency must be pinned with the lockfile committed (G-7).
-- Do not merge on a green run: merging needs explicit authorisation and all review gates (AGENTS.md, constitution).
+- Do not merge on a green run: merging needs explicit authorisation and all review gates (repository policy, constitution).

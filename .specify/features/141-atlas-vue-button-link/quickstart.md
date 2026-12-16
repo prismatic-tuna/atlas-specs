@@ -4,7 +4,7 @@
 
 Every command below runs on **GitHub-hosted Actions runners** (constitution
 G-1). If hosted Actions is unavailable, queue or escalate. Do not fall back to
-agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster.
+local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster.
 
 ## Prerequisites
 

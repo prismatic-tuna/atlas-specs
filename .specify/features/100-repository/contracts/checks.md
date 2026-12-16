@@ -13,17 +13,17 @@ Bash and use only `git` and coreutils ([research R2](../research.md#r2-language-
 | Exit       | `0` if every probe matches and there is no forbidden negation. `1` if any violation. `2` for a usage or environment error (not a git repo, no `.gitignore`)                                     |
 | Output     | stderr gets one line per violation, e.g. `FAIL ignored-expected: terraform.tfstate` or `FAIL forbidden-negation: line 12`. stdout gets a final `OK ignore-rules` or `FAILED ignore-rules (<n>)` |
 
-## `.github/scripts/check-layout.sh` (AC-100-2, AC-100-4)
+## `.github/scripts/check-layout.sh` (AC-100-2)
 
 | Aspect     | Contract                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Invocation | `check-layout.sh [repo-root]`                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Reads      | `git ls-files`, the root `AGENTS.md`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Checks     | (1) Every root entry is in the allowlist ([data-model E1](../data-model.md#e1-rootentry)). (2) Every required root entry and R-100-2 folder exists with at least one tracked file. (3) Root `AGENTS.md` exists. (4) `agents/AGENTS.md` is absent. (5) Every file in `agents/` other than `README.md` is linked from the root `AGENTS.md`. (6) Every relative link in the root `AGENTS.md` resolves ([research R9](../research.md#r9-link-resolution-in-agentsmd-ac-100-4)) |
+| Reads      | `git ls-files`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Checks     | (1) Every root entry is in the allowlist ([data-model E1](../data-model.md#e1-rootentry)). (2) Every required root entry and R-100-2 folder exists with at least one tracked file. |
 | Exit       | `0` pass, `1` violations, `2` usage or environment error                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Output     | stderr gets one line per violation, e.g. `FAIL root-entry-not-allowed: package.json`, `FAIL unlinked-agents-file: agents/x.md`, `FAIL forbidden-file: agents/AGENTS.md`, `FAIL missing-required: infra/gcp/`, `FAIL broken-link: docs/missing.md`. stdout gets `OK layout` or `FAILED layout (<n>)`                                                                                                                                                                        |
+| Output     | stderr gets one line per violation, e.g. `FAIL root-entry-not-allowed: package.json`, `FAIL missing-required: infra/gcp/`, `FAIL broken-link: docs/missing.md`. stdout gets `OK layout` or `FAILED layout (<n>)`                                                                                                                                                                        |
 
-## `.github/workflows/repository-checks.yml` (AC-100-1 to AC-100-4)
+## `.github/workflows/repository-checks.yml` (AC-100-1 to AC-100-3)
 
 | Aspect         | Contract                                                                                                                                                                                                                               |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -42,17 +42,3 @@ not the application CI pipeline. See
 
 It must include: one paragraph on what Atlas is, the top-level layout tree
 (same as spec Design → Files), and a relative link `specs/README.md`.
-
-## Root `AGENTS.md` (R-100-4)
-
-It must include:
-
-- the hosted-Actions-only rule
-- the no-secrets-in-Git rule
-- the approval-gate and merge rules
-- "a new top-level entry requires a spec change first; toolchain config lives in
-  the project folder that uses it"
-
-Every relative link it contains must resolve. At creation it links to
-`specs/README.md` and to nothing in `agents/` except, optionally,
-`agents/README.md`.

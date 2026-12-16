@@ -17,7 +17,7 @@ description: "Task list for the feature-flag-service tenant config read"
 - **P2 – US3**: a published logo is returned only when its reference is consistent (Goals 2–3; R-262-5, D-262-2; AC-262-2).
 - **P2 – US4**: logo bytes are fetched by content hash only (Goal 3; R-262-6; AC-262-4).
 
-**Execution rule (G-1, repository instructions)**: Every build and test in this list runs on **GitHub-hosted Actions runners only**. Never use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Execution rule (G-1, repository instructions)**: Every build and test in this list runs on **GitHub-hosted Actions runners only**. Never use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 **Open items carried from plan.md** (none blocks writing code):
 

@@ -1,7 +1,7 @@
 # Quickstart: validating atlas-vue theme tokens
 
 **Where this runs**: only on GitHub-hosted Actions runners (constitution G-1). Do not run
-these checks on a developer machine, agent compute, the retired `atlas-sandbox` VM or
+these checks on a developer machine, local compute, the retired `atlas-sandbox` VM or
 the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 ## Prerequisites
@@ -19,7 +19,7 @@ the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 | 4   | AC-111-4, plus R-111-1/3/5/8: bridge ⊆ tokens, naming grammar, `oklch()` rule, no literals in bridge, line-height pairs | `npm test -w atlas-vue -- src/tests/styles/tokenCrossCheck.test.ts`                                                                                 | Pass. Each rule has its own `it`.                                                                           |
 | 5   | The published `style.css` contains the tokens                                                                           | `npm run build -w atlas-vue`, then check that `dist/atlas-vue.css` begins with the layer order and contains `--atlas-color-bg-fill-primary-default` | Layer statement first. Tokens are present inside `@layer theme`.                                            |
 | 6   | The package still publishes correctly                                                                                   | `npm run lint:package -w atlas-vue`                                                                                                                 | Pass (exports unchanged).                                                                                   |
-| 7   | Nothing else regressed                                                                                                  | The full gate list in `packages/libs/atlas-vue/AGENTS.md` ("Build and test"), run in hosted Actions                                                 | All pass. Bundle-size tests are unchanged, because no JS changed.                                           |
+| 7   | Nothing else regressed                                                                                                  | The full gate list in repository policy ("Build and test"), run in hosted Actions                                                 | All pass. Bundle-size tests are unchanged, because no JS changed.                                           |
 
 ## Reviewer checks (manual)
 

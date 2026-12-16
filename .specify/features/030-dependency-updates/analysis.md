@@ -56,7 +56,7 @@ _Scope: I read the files in `.specify/features/030-dependency-updates/` directly
 - T023 drafts the PR description.
 - T024 is the merge gate (partly R-030-4).
 
-All four trace to plan.md, AGENTS.md or constitution rules rather than to spec requirements. That's acceptable.
+All four trace to plan.md, repository policy or constitution rules rather than to spec requirements. That's acceptable.
 
 **Metrics:**
 

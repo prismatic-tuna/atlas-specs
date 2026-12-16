@@ -27,10 +27,10 @@ description: "Task list for the atlas-vue Toast family (SPEC-150)"
 
 ## Rules for every task
 
-- **No local runs.** Builds, tests, typechecks, lint and size checks run only on GitHub-hosted Actions (constitution G-1, root `AGENTS.md`, research R-14). Not on agent compute, a developer machine, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Confirm the test fails" means confirm it on a hosted CI run of the task branch.
+- **No local runs.** Builds, tests, typechecks, lint and size checks run only on GitHub-hosted Actions (constitution G-1, root repository policy, research R-14). Not on local compute, a developer machine, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Confirm the test fails" means confirm it on a hosted CI run of the task branch.
 - **Migration in place** (research R-0): reuse existing code that already meets a requirement (queue, `max` slicing, pause inputs, Escape, top-layer viewport, `ignoreBusy` defaults). Do not rewrite it.
 - Shared code is imported only through `@atlas-vue/*` exports (`domain-imports` lint, G-6).
-- Do not raise bundle-size caps. Do not merge without explicit owner authorisation and all gates (root `AGENTS.md`).
+- Do not raise bundle-size caps. Do not merge without explicit owner authorisation and all gates (root repository policy).
 
 ## Data-model citations
 
@@ -53,7 +53,7 @@ Where research.md and data-model.md disagree, data-model.md wins. Known case: re
 **Purpose**: Confirm the work can start. Nothing in this phase builds missing infrastructure (G-8).
 
 - [ ] T001 Check the R-0 preconditions on the task branch (research R-0, quickstart "Prerequisites"), reading only: the `AtlasMessages` interface in `packages/libs/atlas-vue/src/locale/`; the per-family `<family>.css` / `variants.ts` / `messages.ts` convention in an existing family under `packages/libs/atlas-vue/src/components/`; the `domain-imports` lint rule; `jsdom` 27 and `axe-core` pinned in `packages/libs/atlas-vue/package.json` devDependencies; the shared accessibility test helper; `AtlasIcon` exported by the Icon family with `name="X"`; `createContext`, `useControllable`, `useTopLayer`, `createMachine`, `useMachine`, `useAnnouncer`, `useAtlasId`, `useDescribedByParts`, `useDisabledControl` exported from `@atlas-vue/composables`. If any is missing, STOP and escalate to the owner with the list; do not stub or build it here.
-- [ ] T002 Get owner answers to the open items in research.md ("Items for owner confirmation") and record them in the PR description: (1) test location `T/tests/` (Design) vs `packages/libs/atlas-vue/src/tests/` (package guide `packages/libs/atlas-vue/AGENTS.md`); (2) whether `packages/libs/atlas-vue/src/types/index.ts` keeps re-exporting Toast types; (3) the package guide's "local checks are the gate" line vs G-1 (do not edit the package guide yourself); (4) runtime handling, if any, for values outside `data-model.md ToastOptions.duration` and `data-model.md ProviderState.max` (otherwise rely on the TypeScript types only). Tasks below assume `T/tests/`; if the owner picks `src/tests/`, use `packages/libs/atlas-vue/src/tests/components/Toast/` instead with the same file names.
+- [ ] T002 Get owner answers to the open items in research.md ("Items for owner confirmation") and record them in the PR description: (1) test location `T/tests/` (Design) vs `packages/libs/atlas-vue/src/tests/` (package guide repository policy); (2) whether `packages/libs/atlas-vue/src/types/index.ts` keeps re-exporting Toast types; (3) the package guide's "local checks are the gate" line vs G-1 (do not edit the package guide yourself); (4) runtime handling, if any, for values outside `data-model.md ToastOptions.duration` and `data-model.md ProviderState.max` (otherwise rely on the TypeScript types only). Tasks below assume `T/tests/`; if the owner picks `src/tests/`, use `packages/libs/atlas-vue/src/tests/components/Toast/` instead with the same file names.
 - [ ] T003 Move the two existing tests from `packages/libs/atlas-vue/src/tests/components/Toast/` to `T/tests/ToastRoot.test.ts` and `T/tests/ToastViewport.test.ts` unchanged except for import paths; add `// @vitest-environment jsdom` to DOM tests (keep `renderToString` SSR tests); delete the old folder (depends on T002)
 
 ---
@@ -234,4 +234,3 @@ US1 → US2 (AC-150-2) → US3 (AC-150-3) → US4 (AC-150-4, AC-150-5) → Polis
 
 - `spec.md` is a symlink to the approved spec; never edit it.
 - [P] tasks touch different files and do not depend on incomplete tasks.
-- Workers spawned for these tasks get the pinned commit SHA and `agents/worker.md` per root `AGENTS.md`.

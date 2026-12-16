@@ -51,6 +51,6 @@ Read the local normative rules alongside the concise requirements. The proposed 
 
 ## Source handling
 
-The draft index supplied status and ordering. The template supplied structure only. Both layout artifacts omit `.agents/`, `.specify/` and `openspec/` from the tree despite R-100-1. Use the numbered rule pending reconciliation. Keep the Markdown tree and HTML editor seed synchronized. No application source was consulted.
+The draft index supplied status and ordering. The template supplied structure only. Both layout artifacts omit `.specify/` and `openspec/` from the tree despite R-100-1. Use the numbered rule pending reconciliation. Keep the Markdown tree and HTML editor seed synchronized. No application source was consulted.
 
 Review each capability on its own merits. The conversion preserves requirements, prerequisites, deliverables and acceptance evidence. Original design alternatives and risk discussions remain in the source documents. Run `openspec validate --specs --strict` on GitHub-hosted Actions before adoption.

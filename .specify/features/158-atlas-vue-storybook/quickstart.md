@@ -2,7 +2,7 @@
 
 Acceptance runs on GitHub-hosted Actions only (G-1). The existing `ci.yml` Node
 job runs these commands after `npm ci` and the Playwright Chromium install.
-Never run acceptance on Capy compute, the retired `atlas-sandbox` VM or the
+Never run acceptance on local compute, the retired `atlas-sandbox` VM or the
 shared GKE cluster.
 
 ## Prerequisites

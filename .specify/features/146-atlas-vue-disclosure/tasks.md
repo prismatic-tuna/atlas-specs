@@ -29,7 +29,7 @@ All source paths below are relative to `packages/libs/atlas-vue/` unless they st
 
 ## Execution rules (apply to every task)
 
-- **Where checks run**: Run every lint, typecheck, build, test and size check on **GitHub-hosted Actions** only (G-1, root `AGENTS.md`, research R9). This overrides the package `AGENTS.md` line "CI is currently disabled; these local checks are the gate". Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+- **Where checks run**: Run every lint, typecheck, build, test and size check on **GitHub-hosted Actions** only (G-1, root repository policy, research R9). This overrides the package repository policy line "CI is currently disabled; these local checks are the gate". Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 - **Owner gates**: plan.md "Owner confirmations requested before implementation" lists two decisions. They must be recorded before the gated tasks start:
   - **Gate A** (confirmation 1, research R3: move dismissal into Dropdown and HeaderProductMenu) gates T009–T013.
   - **Gate B** (confirmation 2, research R4: `forceMount` meaning flips, plus the Navbar CSS override) gates T016–T019.

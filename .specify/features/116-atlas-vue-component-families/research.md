@@ -167,7 +167,7 @@ tool and its plugin ecosystem for four checks.
 ## R6 Where family tests live
 
 **Findings**: Vitest only includes `src/tests/**/*.test.ts`. `tsconfig.json` excludes
-only `src/tests`. The package's `AGENTS.md` says "put tests in `src/tests`".
+only `src/tests`. The package's repository policy says "put tests in `src/tests`".
 
 **Decision**: Follow the approved spec's Design (`<Family>/tests/`). Add
 `src/components/*/tests/**/*.test.ts` to the Vitest `include` and to
@@ -217,14 +217,14 @@ Rejected because it isn't installed and can't require the `i18n-exempt:` prefix.
 
 ## R8 Stale package guidance
 
-**Findings**: `packages/libs/atlas-vue/AGENTS.md` says that CI is disabled and that local
+**Findings**: repository policy says that CI is disabled and that local
 checks are the gate. Neither is true: `ci.yml` runs `quality` on every PR. It also says
 "put tests in `src/tests`".
 
 **Decision**: As part of implementation, update the package guide's "Build and test",
 "Core beliefs" and worked-example sections. They should point to hosted CI as the gate
 (G-1), describe the `<Family>/tests/` layout, and add `check:families` to the check list.
-No checks are run on agent compute.
+No checks are run on local compute.
 
 **Rationale**: Under G-1 and the constitution's execution requirements, the hosted run is
 the only acceptance.

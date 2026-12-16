@@ -14,7 +14,7 @@ description: "Task list for SPEC-116 atlas-vue component family contract"
 
 **Field constraints**: `data-model.md` is the canonical source. Tasks cite it as `data-model.md` `Entity.field` and don't restate it.
 
-**Where checks run**: Builds, tests, lint and `check:families` run only in the hosted `quality` job of `.github/workflows/ci.yml` (G-1, repository `AGENTS.md`). Never run them on agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Validate" in this file means reading the hosted job log on the feature PR.
+**Where checks run**: Builds, tests, lint and `check:families` run only in the hosted `quality` job of `.github/workflows/ci.yml` (G-1, repository repository policy). Never run them on local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate. "Validate" in this file means reading the hosted job log on the feature PR.
 
 **Merge**: Nothing in this file authorises a merge. A merge needs explicit owner authorisation and every gate, including the package's CodeRabbit review and the bundle size tests.
 
@@ -228,7 +228,7 @@ description: "Task list for SPEC-116 atlas-vue component family contract"
 
 ## Phase 7: Polish and cross-cutting concerns
 
-- [ ] T033 [P] Update `packages/libs/atlas-vue/AGENTS.md` per research.md R8:
+- [ ] T033 [P] Update repository policy per research.md R8:
   - **Build and test, Core beliefs**: replace "CI is currently disabled; these local checks are the gate" with hosted CI as the gate (G-1)
   - **Tests**: describe the `<Family>/tests/` layout and the `@atlas-vue/testing-support` helper in place of "put tests in `src/tests`"
   - **Checks**: add `check:families` to the check list
@@ -241,7 +241,7 @@ description: "Task list for SPEC-116 atlas-vue component family contract"
   - Remove the `@import` and confirm `registration` fails.
   - Close the PR without merging.
 - [ ] T036 Validate quickstart.md scenarios 1–5 and 7 from the hosted `quality` log on the feature PR. These are `test:lint-rules`, `lint`, `check:families`, `npm test -w atlas-vue`, `typecheck`, `build`, `lint:package` and the bundle size tests. If a size cap is exceeded, report the exact bytes to the owner and never raise the cap. Record the results in the PR description.
-- [ ] T037 Hand off for review on the feature PR, including the CodeRabbit gate. Do not merge without explicit owner authorisation and all gates passing (repository `AGENTS.md`, constitution "Execution and merge requirements").
+- [ ] T037 Hand off for review on the feature PR, including the CodeRabbit gate. Do not merge without explicit owner authorisation and all gates passing (repository repository policy, constitution "Execution and merge requirements").
 
 ---
 

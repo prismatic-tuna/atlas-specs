@@ -5,7 +5,7 @@
 ## Where it runs (G-1)
 
 All checks run on **GitHub-hosted Actions**: the `quality` job in
-`.github/workflows/ci.yml`, triggered by the PR. Do not run them on agent
+`.github/workflows/ci.yml`, triggered by the PR. Do not run them on local
 compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted
 Actions is unavailable, queue the run or escalate.
 

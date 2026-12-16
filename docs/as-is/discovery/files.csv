@@ -1,14 +1,4 @@
 path,primary_class,scan
-.agents/skills/poteto-mode/SKILL.md,Documentation,path only
-.agents/skills/speckit-analyze/SKILL.md,Documentation,path only
-.agents/skills/speckit-checklist/SKILL.md,Documentation,path only
-.agents/skills/speckit-clarify/SKILL.md,Documentation,path only
-.agents/skills/speckit-constitution/SKILL.md,Documentation,path only
-.agents/skills/speckit-converge/SKILL.md,Documentation,path only
-.agents/skills/speckit-implement/SKILL.md,Documentation,path only
-.agents/skills/speckit-plan/SKILL.md,Documentation,path only
-.agents/skills/speckit-specify/SKILL.md,Documentation,path only
-.agents/skills/speckit-tasks/SKILL.md,Documentation,path only
 .dockerignore,Configuration,pattern scan
 .env.example,Configuration,pattern scan
 .github/dependabot.yml,Configuration,pattern scan
@@ -666,8 +656,6 @@ path,primary_class,scan
 .specify/features/265-gateway-flags-config-routes/tasks.md,Documentation,path only
 .specify/init-options.json,Configuration,pattern scan
 .specify/integration.json,Configuration,pattern scan
-.specify/integrations/claude.manifest.json,Configuration,pattern scan
-.specify/integrations/codex.manifest.json,Configuration,pattern scan
 .specify/integrations/speckit.manifest.json,Configuration,pattern scan
 .specify/memory/.constitution-template.json,Configuration,pattern scan
 .specify/memory/constitution.md,Documentation,path only
@@ -687,23 +675,8 @@ path,primary_class,scan
 .specify/workflows/speckit/workflow.yml,Configuration,pattern scan
 .specify/workflows/workflow-registry.json,Configuration,pattern scan
 .vscode/settings.json,Configuration,pattern scan
-AGENTS.md,Documentation,path only
 LICENSE,Documentation,path only
 README.md,Documentation,path only
-agents/README.md,Documentation,path only
-agents/automations.md,Documentation,path only
-agents/captain-charters/README.md,Documentation,path only
-agents/captain-charters/atlas.md,Documentation,path only
-agents/captain-charters/ba-squad.md,Documentation,path only
-agents/captain-charters/be-architecture.md,Documentation,path only
-agents/captain-charters/design.md,Documentation,path only
-agents/captain-charters/fe-architecture.md,Documentation,path only
-agents/captain-charters/finops.md,Documentation,path only
-agents/captain-charters/sa-squad.md,Documentation,path only
-agents/policies.md,Documentation,path only
-agents/project.md,Documentation,path only
-agents/roles.md,Documentation,path only
-agents/worker.md,Documentation,path only
 apps/admin-portal/README.md,Documentation,path only
 apps/admin-portal/index.html,Application source,pattern scan
 apps/admin-portal/package.json,Configuration,pattern scan
@@ -1052,7 +1025,6 @@ eslint-rules/exported-jsdoc.js,Application source,pattern scan
 eslint-rules/exported-jsdoc.test.js,Test,pattern scan
 eslint.config.js,Configuration,pattern scan
 infra/atlas-terraform/.gitignore,Infrastructure,pattern scan
-infra/atlas-terraform/AGENTS.md,Documentation,path only
 infra/atlas-terraform/README.md,Documentation,path only
 infra/atlas-terraform/docs/atlas-10-deployer-recovery-proposal.md,Documentation,path only
 infra/atlas-terraform/docs/atlas-215-staging-procedure.md,Documentation,path only
@@ -1267,7 +1239,6 @@ packages/dotnet/Atlas.TenantSettings.Contracts/V1/SettingsAuditCommit.cs,Applica
 packages/dotnet/Atlas.TenantSettings.Contracts/V1/SettingsAuditEvent.cs,Application source,pattern scan
 packages/dotnet/Atlas.TenantSettings.Contracts/V1/TenantSettingsDocument.cs,Application source,pattern scan
 packages/dotnet/Atlas.TenantSettings.Contracts/V1/TenantSettingsPolicy.cs,Application source,pattern scan
-packages/libs/atlas-vue/AGENTS.md,Documentation,path only
 packages/libs/atlas-vue/css-target.ts,Application source,pattern scan
 packages/libs/atlas-vue/package.json,Configuration,pattern scan
 packages/libs/atlas-vue/scripts/dts-extensions.mjs,Application source,pattern scan
@@ -1571,7 +1542,6 @@ packages/libs/atlas-vue/tsconfig.json,Configuration,pattern scan
 packages/libs/atlas-vue/tsconfig.test.json,Test,pattern scan
 packages/libs/atlas-vue/vite.config.ts,Configuration,pattern scan
 packages/libs/atlas-vue/vitest.config.ts,Configuration,pattern scan
-packages/utils/pure-utils/AGENTS.md,Documentation,path only
 packages/utils/pure-utils/README.md,Documentation,path only
 packages/utils/pure-utils/docs/codegen.example.md,Documentation,path only
 packages/utils/pure-utils/docs/codegen.example.ts,Application source,pattern scan

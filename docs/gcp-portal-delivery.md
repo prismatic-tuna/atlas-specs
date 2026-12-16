@@ -8,11 +8,10 @@
 
 Status: **ready for design review, not ready to deploy**. No resources, IAM,
 triggers, APIs, public access or billing changes are created by this proposal.
-This corrects the attached Hybrid Capy/GCP specification in ATLAS-256.
 
 ## Architecture and evidence
 
-Capy authors and reviews code. Existing GitHub CI remains authoritative;
+Existing GitHub CI remains authoritative;
 optionally an isolated Cloud Build verifies PRs. A separately authorized,
 protected-main build publishes an image. A distinct deploy identity accepts
 only an operator-verified image digest and creates a Cloud Run revision with
@@ -199,7 +198,7 @@ stopped. This verifies neither Cloud Build nor hosted Cloud Run.
 
 At that time Cloud Build, Cloud Run, Artifact Registry, Service Usage, Cloud
 Billing and Resource Manager inventory calls returned 403, including on retry,
-with API-disabled/not-used messages. The agent had VM OS Login and OS Admin
+with API-disabled/not-used messages. The connected principal had VM OS Login and OS Admin
 Login permissions, but project-wide effective permissions, billing, ownership,
 hosted resources, triggers and rollback state could not be verified. No private
 hosting or CI resources were staged. An owner must first establish billing and
@@ -220,9 +219,7 @@ The attached blanket zero-cost, 120-minutes-per-day, storage size, stopped-VM
 cost and public-cache claims are not established; use the pricing and
 ownership rules below. Do not stop or delete the shared sandbox.
 
-Initial recheck 2026-12-06: the connected principal is
-`capy-agent@gen-lang-client-0227896673.iam.gserviceaccount.com`, and
-`atlas-sandbox` remains RUNNING. Two read-only attempts for each of Service
+Initial recheck 2026-12-06: `atlas-sandbox` remains RUNNING. Two read-only attempts for each of Service
 Usage, Cloud Billing, Resource Manager, Cloud Build, Cloud Run and Artifact
 Registry returned 403 with API-disabled/not-used messages. This does not
 establish that their resources are absent, or whether the caller lacks
@@ -253,7 +250,7 @@ test alone as proof of access. It did not return Run create/update/setIamPolicy,
 Registry create/upload, or Cloud Build create/list/get. No deploy, IAM change,
 image push, revision, URL, traffic change or rollback state was created.
 
-The owner later supplied project binding names: the agent has Registry Reader,
+The owner later supplied project binding names: the principal has Registry Reader,
 Run Viewer, Compute Viewer/OS Admin Login, Logging Viewer, Service Account
 User and CAS roles; the legacy Cloud Build account has builds.builder. No
 conditions were shown, but this is not evidence of effective deploy permissions
@@ -270,7 +267,7 @@ resources were created.
    owner and repository/service ownership, and checks for conflicts in other
    locations. Current observations are time-bound; re-inventory before changes.
 2. The owner diagnoses the Cloud Build list denial and enables minimum
-   read-only build and trigger inventory for the agent; confirm actual calls.
+   read-only build and trigger inventory for the principal; confirm actual calls.
    Inspect existing triggers and service accounts rather than assuming the
    legacy Cloud Build identity should be used.
 3. In a separate reviewed infrastructure change, the owner creates the
@@ -296,7 +293,7 @@ and confirm the budget and resource ownership. Restore Cloud Build build and
 trigger inventory access using an approved owner-controlled change. Verify
 actual list/get calls, not only project permission tests. API enablement requires
 `serviceusage.services.enable`; it can enable billable usage and is not a grant
-to this agent. Provide narrowly
+to this principal. Provide narrowly
 scoped read access to inventory only, then inspect actual service settings,
 IAM, registry, triggers and effective permissions before approving separate,
 resource-scoped provisioning rights. Do not grant project-wide

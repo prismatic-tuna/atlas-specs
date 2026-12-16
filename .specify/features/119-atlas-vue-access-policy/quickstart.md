@@ -9,7 +9,7 @@ is in [contracts/deny-matrix.md](./contracts/deny-matrix.md).
 
 All of these checks run on **GitHub-hosted Actions**: the `quality` job in
 `.github/workflows/ci.yml` (`ubuntu-latest`), which runs on `pull_request`
-and `push`. Do not run them on agent compute, a VM or the shared GKE cluster
+and `push`. Do not run them on local compute, a VM or the shared GKE cluster
 (constitution G-1). If hosted Actions is unavailable, queue or escalate.
 
 ## Prerequisites

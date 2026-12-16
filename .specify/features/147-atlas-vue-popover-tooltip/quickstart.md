@@ -1,6 +1,6 @@
 # Quickstart: validating Popover and Tooltip
 
-Every command below runs on **GitHub-hosted Actions runners** (constitution G-1). Do not run them on agent compute, a developer VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate.
+Every command below runs on **GitHub-hosted Actions runners** (constitution G-1). Do not run them on local compute, a developer VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate.
 
 ## Prerequisites
 

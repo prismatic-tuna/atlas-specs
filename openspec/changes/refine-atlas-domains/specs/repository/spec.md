@@ -29,13 +29,6 @@ _Verification_ — layout check script
 
 _Verification_ — `gitleaks detect`
 
-#### Scenario: AC-100-4 — An agent resolves its instructions
-
-- **WHEN** an agent resolves its instructions
-- **THEN** `AGENTS.md` exists at the root; `agents/` holds `README.md` plus only files the root `AGENTS.md` links to; every relative link in the root `AGENTS.md` resolves.
-
-_Verification_ — layout check script
-
 #### Scenario: Misplaced configuration
 
 - **WHEN** a new project places its private compiler settings at the workspace root

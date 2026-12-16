@@ -152,10 +152,10 @@ they change consumer-visible behaviour.
 
 ## R9 Where checks run
 
-- **Decision**: Run every check from `packages/libs/atlas-vue/AGENTS.md` on GitHub-hosted
+- **Decision**: Run every check from repository policy on GitHub-hosted
   Actions against the final PR head, including the builder and flags size tests and the
   Storybook test. Record the results and head SHA in the PR body.
-- **Rationale**: G-1 and the root `AGENTS.md` take precedence over the package guide's
+- **Rationale**: G-1 and the root repository policy take precedence over the package guide's
   "CI is currently disabled; these local checks are the gate". If hosted Actions is
-  unavailable, queue or escalate. Do not fall back to agent compute, the retired VM or the
+  unavailable, queue or escalate. Do not fall back to local compute, the retired VM or the
   shared GKE cluster.

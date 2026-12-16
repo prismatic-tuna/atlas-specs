@@ -322,8 +322,8 @@ Each entry: **Decision / Rationale / Alternatives considered**.
     mismatch warning was logged.
   - The size test runs after the build.
 
-  Every command runs on GitHub-hosted Actions (G-1). Agents and developers do
-  not run them on agent compute.
+  Every command runs on GitHub-hosted Actions (G-1). Developers do
+  not run them on local compute.
 
 - **Rationale**: This maps one-to-one onto AC-155-1 to AC-155-8.
 - **Alternatives considered**: Browser e2e tests were rejected as unnecessary

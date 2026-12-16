@@ -12,9 +12,9 @@ description: "Task list for 225-secure-transport (gateway side)"
 **Tests**: Included. The spec's acceptance criteria require them:
 AC-225-1 (negative tests), AC-225-2 (client cross-test) and AC-225-3 (rotation unit test).
 
-**Execution rule (G-1, AGENTS.md)**: `npm ci`, `npm test` and any other build, test or check
+**Execution rule (G-1, repository policy)**: `npm ci`, `npm test` and any other build, test or check
 run **only** in the GitHub-hosted Actions job for `apps/atlas-services/api-gateway/`.
-They never run on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted
+They never run on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted
 Actions is unavailable, queue or escalate.
 
 **Organization**: The spec has no user stories. The three stories below come from its
@@ -240,9 +240,9 @@ requirements and acceptance criteria, in delivery order:
   - It runs on changes to both `apps/atlas-services/api-gateway/` and `packages/utils/pure-utils/` (spec Risks).
   - It provides the disposable Redis service as `ATLAS_TEST_REDIS_URL` (quickstart prerequisites).
 
-  Change only that job's triggers or services, and make no GCP or infrastructure changes. If GCP changes turn out to be needed, stop and follow `infra/atlas-terraform/AGENTS.md`.
+  Change only that job's triggers or services, and make no GCP or infrastructure changes. If GCP changes turn out to be needed, stop and follow repository policy.
 
-- [ ] T028 Validate quickstart scenarios 1–7 from `.specify/features/225-secure-transport/quickstart.md` **only** through the hosted CI job (`npm ci` and `npm test` in `apps/atlas-services/api-gateway/`). If hosted Actions is unavailable, queue or escalate. Never run them on agent compute, `atlas-sandbox` or the GKE cluster.
+- [ ] T028 Validate quickstart scenarios 1–7 from `.specify/features/225-secure-transport/quickstart.md` **only** through the hosted CI job (`npm ci` and `npm test` in `apps/atlas-services/api-gateway/`). If hosted Actions is unavailable, queue or escalate. Never run them on local compute, `atlas-sandbox` or the GKE cluster.
 
 ---
 
@@ -326,7 +326,7 @@ Task: "T023 client cross-test in apps/atlas-services/api-gateway/test/transport/
 2. Add US3 to get key discovery and the real-client cross-test (R-225-1, AC-225-2).
 3. Finish Polish and run the full quickstart in hosted CI.
 
-Merging and deploying stay behind the existing gates (G-5, AGENTS.md). This task list grants no merge authority.
+Merging and deploying stay behind the existing gates (G-5, repository policy). This task list grants no merge authority.
 
 ---
 

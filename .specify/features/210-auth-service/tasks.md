@@ -17,7 +17,7 @@ description: "Task list for the auth-service skeleton and identity model"
 
 Storage on Memory and Mongo (Goal 2) runs through every story via the shared fixtures in Phase 2.
 
-**Execution rule (G-1, repository instructions)**: Every restore, build and test in this list runs on **GitHub-hosted Actions runners only**. Never use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Execution rule (G-1, repository instructions)**: Every restore, build and test in this list runs on **GitHub-hosted Actions runners only**. Never use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 **Open items carried from plan.md**: These do not block writing code.
 
@@ -58,7 +58,7 @@ One ASP.NET Core host project and one xUnit project under `apps/atlas-services/a
 - [ ] T005 [P] Create `AS/.gitignore` ignoring `bin/`, `obj/`, `*.pem`, `.keys/`, `.env` and `.env.*`, except `!.env.example` (G-2, R-210-7).
 - [ ] T006 [P] Create `AS/.env.example` listing every variable in contracts/configuration.md with **empty** values. Add `ATLAS_TEST_MONGO_URL` as a commented test-only entry. Include no keys or passwords (G-2).
 - [ ] T007 [P] Create an empty `SRC/migrations.lock` (platform-only host, no tenant migrations; research R-6).
-- [ ] T008 Generate `SRC/packages.lock.json` and `TST/packages.lock.json` on a GitHub-hosted Actions run (`dotnet restore` with lock-file restore enabled), then commit them. Never generate them on agent compute (G-1, G-7, O-4). Depends on T002 and T003.
+- [ ] T008 Generate `SRC/packages.lock.json` and `TST/packages.lock.json` on a GitHub-hosted Actions run (`dotnet restore` with lock-file restore enabled), then commit them. Never generate them on local compute (G-1, G-7, O-4). Depends on T002 and T003.
 
 ---
 

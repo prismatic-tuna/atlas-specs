@@ -14,7 +14,7 @@ description: "Task list for admin-portal tenant switching and tenant routes"
 
 **Brownfield**: The app already exists at `apps/admin-portal/`. The spec's `apps/atlas-monorepo/admin-portal/` path is a typo ([research R0](research.md#r0-where-is-the-app-and-does-it-already-exist)). Do not create that tree. All paths below are relative to the repository root.
 
-**Where checks run (G-1, AGENTS.md)**: Typecheck, build and tests run only in the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Don't run them on agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate. "Verify" steps below mean "verified by that CI job".
+**Where checks run (G-1, repository policy)**: Typecheck, build and tests run only in the GitHub-hosted `quality` job (`.github/workflows/ci.yml`). Don't run them on local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate. "Verify" steps below mean "verified by that CI job".
 
 **Data-model citations**: Tasks cite constrained fields as `data-model.md › Entity.field`. The entity names map to the data-model.md sections as follows: `Membership` → § Membership; `TenantStore` → § Tenant store state (including its module-private state); `TenantEpoch` → § Tenant epoch; `RouteRegistry` → § Route registry (and its § Module route validation); `RouterTenantSlot` → § Router tenant slot; `Persistence` → § Persistence. `TenantStore.committedConfig` and `TenantStore.presentation` cover branding, which is out of scope, so no task changes them.
 
@@ -147,7 +147,7 @@ description: "Task list for admin-portal tenant switching and tenant routes"
 
 - [ ] T032 [P] Update the `setTenant` paragraph in `apps/admin-portal/README.md`: it resolves a boolean, reports `tenant-not-member`, validates reserved route names and paths, navigates after commit, and exposes `onTenantSwitch`. Restate the R-161-8 rule there: a future tenant cache keys entries by tenant id and evicts the previous tenant in an `onTenantSwitch` listener.
 - [ ] T033 Search `apps/admin-portal/src/` for leftovers, as a text search only: no `setTenant(` call with two arguments, no `"orca"` fallback in `apps/admin-portal/src/stores/tenant.ts`, and no `_navigate` in `apps/admin-portal/src/router/index.ts`.
-- [ ] T034 Push the task branch and open or update the PR so the hosted `quality` job (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`, `npm run build` and `npm test`. Confirm all scenarios in `.specify/features/161-admin-portal-tenants/quickstart.md` pass there. If hosted Actions is unavailable, queue or escalate; never fall back to local, Capy, VM or GKE compute. Don't merge without explicit authorization and all review gates.
+- [ ] T034 Push the task branch and open or update the PR so the hosted `quality` job (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`, `npm run build` and `npm test`. Confirm all scenarios in `.specify/features/161-admin-portal-tenants/quickstart.md` pass there. If hosted Actions is unavailable, queue or escalate; never fall back to local, VM or GKE compute. Don't merge without explicit authorization and all review gates.
 - [ ] T035 [P] In the PR description, note for the spec owner that `apps/atlas-monorepo/admin-portal/` in the spec's Delivers field and AC-161-1 should read `apps/admin-portal/` (research R0). Don't edit `specs/161-admin-portal-tenants.md` here.
 
 ---

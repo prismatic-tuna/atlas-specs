@@ -24,8 +24,8 @@ R-240-1 (pins, backend, no secrets in Git) applies to every story, so it is in S
 
 ## Execution rules (apply to every task)
 
-- **No local builds, tests or cloud calls.** Run `terraform`, `shellcheck`, `check-iam.sh`, `terraform providers lock` and every checksum lookup on **GitHub-hosted Actions** only (constitution G-1; repository `AGENTS.md`). Never use the retired `atlas-sandbox` VM, agent compute or the shared GKE cluster. If hosted Actions is unavailable, queue the task or escalate it. Do not fall back to another runner.
-- **No live GCP changes.** No task applies Terraform or runs `bootstrap-ci.sh`. Live changes happen only through the `gke-production`-gated deploy, or by the owner (`infra/atlas-terraform/AGENTS.md`, G-5).
+- **No local builds, tests or cloud calls.** Run `terraform`, `shellcheck`, `check-iam.sh`, `terraform providers lock` and every checksum lookup on **GitHub-hosted Actions** only (constitution G-1; repository repository policy). Never use the retired `atlas-sandbox` VM, local compute or the shared GKE cluster. If hosted Actions is unavailable, queue the task or escalate it. Do not fall back to another runner.
+- **No live GCP changes.** No task applies Terraform or runs `bootstrap-ci.sh`. Live changes happen only through the `gke-production`-gated deploy, or by the owner (repository policy, G-5).
 - **Do not edit** `spec.md`, the legacy `infra/atlas-terraform/` and `infra/gke/` trees, the deploy workflow, or GitHub environment protection rules. These are owned elsewhere (plan G-6, O-3). Read them as reference only.
 - **Constrained fields** are defined canonically in `data-model.md` and the `contracts/`. Each task cites the field as `data-model.md` `Entity.field`. Do not restate those definitions in code comments or override them.
 
@@ -45,7 +45,7 @@ Infrastructure-as-code layout from plan.md → _Project Structure_: `infra/gcp/`
 **Purpose**: Create the root's layout, keep secrets out of Git, and record the open owner decisions.
 
 - [ ] T001 Create `infra/gcp/terraform/` and add `infra/gcp/terraform/.gitignore` ignoring `.terraform/`, `*.tfstate`, `*.tfstate.*`, `*.tfplan`, `*.tfvars`, `*.tfvars.json`, `crash.log` and `*.json` key files, but **not** `.terraform.lock.hcl` (R-240-1, G-2, G-7). Skip any pattern the repository root `.gitignore` already covers.
-- [ ] T002 [P] Create `.specify/features/240-gke-platform/decisions.md` to track owner decisions. Add a row for each of plan.md O-1 to O-6 with columns: status (open/decided), who decided, and what is blocked until then. Add **O-7**: `infra/atlas-terraform/AGENTS.md` requires every GCP change to be proposed "in a PR touching this directory", but plan.md (_Structure Decision_) says this feature does not edit `infra/atlas-terraform/`. The owner must decide how this PR meets that rule. Record which tasks each item blocks: O-1/O-4 block any deploy cutover, O-2 blocks the owner's bootstrap run, O-5 blocks completing T007, and O-7 blocks opening the PR. None of them blocks writing code.
+- [ ] T002 [P] Create `.specify/features/240-gke-platform/decisions.md` to track owner decisions. Add a row for each of plan.md O-1 to O-6 with columns: status (open/decided), who decided, and what is blocked until then. Add **O-7**: repository policy requires every GCP change to be proposed "in a PR touching this directory", but plan.md (_Structure Decision_) says this feature does not edit `infra/atlas-terraform/`. The owner must decide how this PR meets that rule. Record which tasks each item blocks: O-1/O-4 block any deploy cutover, O-2 blocks the owner's bootstrap run, O-5 blocks completing T007, and O-7 blocks opening the PR. None of them blocks writing code.
 
 ---
 
@@ -96,7 +96,7 @@ Infrastructure-as-code layout from plan.md → _Project Structure_: `infra/gcp/`
 
 **Goal**: Two keyless CI service accounts reached through Workload Identity Federation, bound to the repository ID. The planner is read-only and limited to `gke-plan`; the deployer is limited to `gke-production`. The owner-run `bootstrap-ci.sh` creates them only after it verifies the tool pins, billing, budget and GitHub environments. Terraform then adopts them with `import` blocks (R-240-5, R-240-6, R-240-7, D-240-2; research R-6 to R-8).
 
-**Independent Test**: `ci-identity.tf` passes quickstart.md Scenario 1 on hosted Actions. `bootstrap-ci.sh` passes `shellcheck` (Scenario 3). In code review, the bootstrap's steps, order and exit codes match contracts/bootstrap-ci-cli.md exactly. The owner's Scenario 4 checks, including the four negative cases, are handed off and are never run by an agent.
+**Independent Test**: `ci-identity.tf` passes quickstart.md Scenario 1 on hosted Actions. `bootstrap-ci.sh` passes `shellcheck` (Scenario 3). In code review, the bootstrap's steps, order and exit codes match contracts/bootstrap-ci-cli.md exactly. The owner's Scenario 4 checks, including the four negative cases, are handed off for owner execution.
 
 ### Implementation for User Story 2
 
@@ -169,7 +169,7 @@ Infrastructure-as-code layout from plan.md → _Project Structure_: `infra/gcp/`
 
 - [ ] T027 [P] On GitHub-hosted Actions, run quickstart.md Scenario 3. Check `infra/gcp/tools.env` against contracts/tools-env.md (`data-model.md` `Tool pin._VERSION` and `Tool pin._SHA256`), and confirm that no `*.tfvars`, `*.tfstate*`, `*.tfplan` or key file is tracked. Record the result in `.specify/features/240-gke-platform/validation.md`.
 - [ ] T028 [P] Read-only comparison: check every address in contracts/terraform-root.md → _Resource addresses (stable)_ against `infra/atlas-terraform/environments/gke/`, matching addresses, names and values (research R-1, R-3). Record each difference, and every live-root resource this root does not declare (CAS, `privateca`, istiod firewall), in `.specify/features/240-gke-platform/validation.md` as expected plan destroys under O-1/O-4. Do not edit the legacy root.
-- [ ] T029 Review all of `infra/gcp/` against constitution G-1 to G-8, contracts/terraform-root.md → _Invariants_, and `infra/atlas-terraform/AGENTS.md`. Confirm the O-7 status in `.specify/features/240-gke-platform/decisions.md` before any PR is opened. Record the outcome in `.specify/features/240-gke-platform/validation.md`. No merge or apply authority is implied (repository `AGENTS.md`). Depends on T001–T028.
+- [ ] T029 Review all of `infra/gcp/` against constitution G-1 to G-8, contracts/terraform-root.md → _Invariants_, and repository policy. Confirm the O-7 status in `.specify/features/240-gke-platform/decisions.md` before any PR is opened. Record the outcome in `.specify/features/240-gke-platform/validation.md`. No merge or apply authority is implied (repository repository policy). Depends on T001–T028.
 
 ---
 
@@ -269,4 +269,4 @@ Every increment is offline and validated on hosted runners. Live changes happen 
 - [P] tasks touch different files and have no dependencies on incomplete tasks.
 - The [Story] label maps each task to US1–US3 above.
 - `validation.md`, `decisions.md` and `handoffs.md` are feature notes in this folder. Do not put secrets, plan contents, state or IAM member exports in them (G-2).
-- Commit only when the user or coordinator asks. Merge only with explicit owner authorisation and after all gates pass (repository `AGENTS.md`).
+- Commit only when the user or coordinator asks. Merge only with explicit owner authorisation and after all gates pass (repository repository policy).

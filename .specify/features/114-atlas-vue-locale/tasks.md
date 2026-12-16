@@ -16,7 +16,7 @@ description: "Task list for 114-atlas-vue-locale"
 - **US2 (P2)**: Apps can replace every built-in string, for the whole app or one subtree. Covers R-114-1 to R-114-5, AC-114-1 and AC-114-2. This works today; the tasks lock it in with tests after the file split.
 - **US3 (P3)**: The published package keeps each family's keys visible to apps. Covers quickstart V5 and the research R3 risk.
 
-**Execution rule (all phases)**: Builds, tests, type checks and `lint:package` run **only** in `.github/workflows/ci.yml` on GitHub-hosted Actions runners (constitution G-1, repository `AGENTS.md`). Do not run them on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate. A "verify" step in a task means "confirm in the hosted CI run".
+**Execution rule (all phases)**: Builds, tests, type checks and `lint:package` run **only** in `.github/workflows/ci.yml` on GitHub-hosted Actions runners (constitution G-1, repository repository policy). Do not run them on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the run or escalate. A "verify" step in a task means "confirm in the hosted CI run".
 
 ## Format: `[ID] [P?] [Story] Description`
 

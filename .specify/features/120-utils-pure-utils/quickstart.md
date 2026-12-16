@@ -1,7 +1,7 @@
 # Quickstart: validating `@atlas/pure-utils`
 
 All runs happen on **GitHub-hosted Actions** (G-1), in the `quality` job of
-`.github/workflows/ci.yml`. Do not run these checks on agent compute, the retired
+`.github/workflows/ci.yml`. Do not run these checks on local compute, the retired
 `atlas-sandbox` VM, or the shared GKE cluster. If hosted Actions is unavailable, queue
 the run or escalate. The package guide's local-run instruction is stale (research
 R13).

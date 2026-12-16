@@ -17,7 +17,7 @@ description: "Task list for the audited tenant settings writer"
 - **P2 – US3**: an ambiguous commit is confirmed by audit id, never replayed (Goal 2; R-264-7, D-264-2; AC-264-5).
 - **P2 – US4**: readers are told about a change, best effort (Goal 3; R-264-8; AC-264-6).
 
-**Execution rule (G-1, repository instructions)**: Every build and test in this list runs on **GitHub-hosted Actions runners only**. Never use agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Execution rule (G-1, repository instructions)**: Every build and test in this list runs on **GitHub-hosted Actions runners only**. Never use local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
 **Open items carried from plan.md** (none blocks writing code):
 

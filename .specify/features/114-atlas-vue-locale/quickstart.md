@@ -1,7 +1,7 @@
 # Quickstart: validating atlas-vue locale
 
 **Where this runs**: only in `.github/workflows/ci.yml` on GitHub-hosted Actions
-runners (G-1). Do not run these checks on agent compute, the retired
+runners (G-1). Do not run these checks on local compute, the retired
 `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable,
 queue the run or escalate. The commands below are the CI steps to expect or add,
 not instructions for running locally.

@@ -3,7 +3,7 @@
 ## Where this runs
 
 Run every command below **on GitHub-hosted Actions runners** for the PR head
-(Constitution G-1, root `AGENTS.md`). Do not run them on agent compute, the
+(Constitution G-1, root repository policy). Do not run them on local compute, the
 retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is
 unavailable, queue the work or escalate. Record the head SHA and every result,
 including failures, in the PR body.

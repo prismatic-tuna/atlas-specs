@@ -75,7 +75,7 @@ Phase 0 output. Each entry resolves an unknown, or a gap between the approved sp
 ## R-9 Test location
 
 - **Decision**: `src/tests/components/{Icon,Skeleton,Avatar,Card}/` and `src/tests/styles/`. Rename `src/tests/components/Icons/` to `Icon/`.
-- **Rationale**: `vitest.config.ts` includes only `src/tests/**/*.test.ts`, and the package `AGENTS.md` mandates `src/tests`. Logged as a deviation from the spec's Design tree in `plan.md`.
+- **Rationale**: `vitest.config.ts` includes only `src/tests/**/*.test.ts`, and the package repository policy mandates `src/tests`. Logged as a deviation from the spec's Design tree in `plan.md`.
 - **Alternatives**: Co-located `<family>/tests/` would need a config change and conflicts with package rules. That's for the spec owner to decide, not this plan.
 
 ## R-10 Per-family CSS files
@@ -89,8 +89,8 @@ Phase 0 output. Each entry resolves an unknown, or a gap between the approved sp
 
 ## R-11 Where checks run
 
-- **Decision**: Typecheck, lint (including `domain-imports` and `exported-jsdoc`), format, build, unit/a11y/style tests, `lint:package`, both bundle-size tests and the Storybook test run on GitHub-hosted Actions only. If hosted Actions is unavailable, queue or escalate. Never fall back to agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
-- **Rationale**: Constitution G-1 and the root `AGENTS.md` take precedence over the package `AGENTS.md` note that "CI is currently disabled; these local checks are the gate". That conflict is surfaced to the owner, not resolved here.
+- **Decision**: Typecheck, lint (including `domain-imports` and `exported-jsdoc`), format, build, unit/a11y/style tests, `lint:package`, both bundle-size tests and the Storybook test run on GitHub-hosted Actions only. If hosted Actions is unavailable, queue or escalate. Never fall back to local compute, the retired `atlas-sandbox` VM or the shared GKE cluster.
+- **Rationale**: Constitution G-1 and the root repository policy take precedence over the package repository policy note that "CI is currently disabled; these local checks are the gate". That conflict is surfaced to the owner, not resolved here.
 
 ## R-12 Bundle size and docs
 

@@ -1,7 +1,7 @@
 # Quickstart: validating atlas-vue core utilities
 
 All runs happen on **GitHub-hosted Actions** (G-1). Do not run these checks on
-agent compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted
+local compute, the retired `atlas-sandbox` VM, or the shared GKE cluster. If hosted
 Actions is unavailable, queue the run or escalate.
 
 ## Prerequisites

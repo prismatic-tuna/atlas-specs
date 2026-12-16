@@ -2,7 +2,7 @@
 
 This is the validation guide for [plan.md](plan.md). Under the Atlas
 constitution (G-1), **every command below runs on a GitHub-hosted Actions
-runner**. None runs on agent compute, the retired `atlas-sandbox` VM or the
+runner**. None runs on local compute, the retired `atlas-sandbox` VM or the
 shared GKE cluster. Each step says what the CI job runs and what it must see.
 
 ## Prerequisites (CI job)

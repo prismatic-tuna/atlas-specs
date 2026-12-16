@@ -14,7 +14,7 @@ defined as component tests and accessibility checks, and R-152-2 requires a
 type-check failure for a missing `label` (research R-4, R-9).
 
 **Where checks run**: Only on GitHub-hosted Actions (constitution G-1, research
-R-11). No task in this file runs builds, tests or checks on agent compute, the
+R-11). No task in this file runs builds, tests or checks on local compute, the
 retired `atlas-sandbox` VM, or the shared GKE cluster. "Verify" steps are
 verified by the hosted `quality` job on the PR.
 
@@ -177,7 +177,7 @@ with it open (quickstart scenarios 4 and 5).
 - [ ] T039 [P] Update `docs/components/Dropdown.md`: disclosure of links (not a menu), closes on Escape, outside press and any link in the content including slot links, `label` item literals
 - [ ] T040 [P] Repo-wide text search (read-only) for leftovers and fix any found: `Dropdowns` (outside `node_modules`/`dist`), `NavigationItem` `name` fields, `item.name`/`action.name` in navigation consumers, and `../` imports in `packages/libs/atlas-vue/src/components/Navigation/` and `packages/libs/atlas-vue/src/components/Dropdown/`
 - [ ] T041 Review every public export added or changed in `packages/libs/atlas-vue/src/components/Navigation/index.ts`, `packages/libs/atlas-vue/src/components/Dropdown/index.ts`, `packages/libs/atlas-vue/src/types/navigation.ts` and `packages/libs/atlas-vue/src/types/dropdown.ts` for JSDoc and no `any`, and the four SFCs for bare strings
-- [ ] T042 Open or update the feature PR so the hosted `quality` job in `.github/workflows/ci.yml` runs quickstart.md steps 1–10; record the head SHA and every result in the PR body. Do not run them locally, on Capy compute, the retired `atlas-sandbox` VM or the shared GKE cluster; if hosted Actions is unavailable, queue or escalate (G-1, research R-11). If a bundle-size test exceeds its cap, report exact bytes to the owner and never raise the cap. Do not merge: merging needs explicit owner authorisation and all review gates
+- [ ] T042 Open or update the feature PR so the hosted `quality` job in `.github/workflows/ci.yml` runs quickstart.md steps 1–10; record the head SHA and every result in the PR body. Do not run them locally, on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster; if hosted Actions is unavailable, queue or escalate (G-1, research R-11). If a bundle-size test exceeds its cap, report exact bytes to the owner and never raise the cap. Do not merge: merging needs explicit owner authorisation and all review gates
 - [ ] T043 List the spec-owner follow-ups from plan.md "Spec deviations and owner follow-ups" in the PR body (R-2 `types.ts` re-exports, R-6 `Icons/` folder, R-9 test location, R-11 package-guide CI conflict, R-1 rename scope); `spec.md` is not edited
 
 ---

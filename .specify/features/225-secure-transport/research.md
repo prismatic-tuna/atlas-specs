@@ -191,4 +191,4 @@ sends. Each decision below was checked against
     from the packed tarball, against a Fastify instance listening on a
     loopback port, using an in-memory P-256 `DeviceKey` (AC-225-2).
 - Everything runs only in the GitHub-hosted CI job named in the spec's
-  Assumes (G-1). Nothing runs on agent compute.
+  Assumes (G-1). Nothing runs on local compute.

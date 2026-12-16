@@ -24,7 +24,7 @@ procedure that fixes them.
   reproducible (G-7).
 - **Implementation-time**: The owner reads the current control-plane minor
   version from the approved deploy's output (`kubectl version`), not from
-  agent compute, and records it.
+  local compute, and records it.
 - **Alternatives considered**: Validating against `master` schemas is not
   reproducible and can't be tied to the cluster. Fetching the version from
   the cluster during PR CI needs cloud credentials, which

@@ -11,8 +11,7 @@
 
 This plan creates the empty `atlas-workspace` repository: a fixed top-level
 layout, a root `.gitignore` that keeps secrets and generated files out of Git
-from the first commit, one root `AGENTS.md`, and an `agents/` folder that holds
-only a `README.md`. No toolchain is configured.
+from the first commit. No toolchain is configured.
 
 The acceptance criteria are checked by two Bash scripts in `.github/scripts/`
 and a pinned `gitleaks` scan. One GitHub-hosted workflow runs all of them.
@@ -66,10 +65,10 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 | -------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | G-1 Hosted CI only               | PASS*  | All ACs run in `repository-checks.yml` on `ubuntu-24.04` hosted runners. No local, VM or cluster runs. *Depends on the R3 scope reading being confirmed                               |
 | G-2 No secrets in Git            | PASS   | The `.gitignore` covers `.env`, keys, tfvars, state, plans and kubeconfigs. gitleaks scans full history with `--redact`. The negative test uses only a fake key on a throwaway branch |
-| G-3 Fail closed                  | PASS   | Scripts exit non-zero on violations _and_ on environment errors (exit 2). A missing `.gitignore` or `AGENTS.md` is a failure, never a skip                                            |
+| G-3 Fail closed                  | PASS   | Scripts exit non-zero on violations _and_ on environment errors (exit 2). A missing `.gitignore` is a failure, never a skip                                            |
 | G-4 Additive cloud IAM           | N/A    | No cloud resources                                                                                                                                                                    |
 | G-5 Approval gates               | PASS   | Nothing deploys. Repository creation and enabling Actions are owner actions                                                                                                           |
-| G-6 One owner per contract       | PASS   | This spec owns the root layout, the root `.gitignore` and the root `AGENTS.md`. Project folders own their own toolchain config                                                        |
+| G-6 One owner per contract       | PASS   | This spec owns the root layout, the root `.gitignore`. Project folders own their own toolchain config                                                        |
 | G-7 Reproducible builds          | PASS   | Runner label, action SHA and gitleaks version and checksum are pinned. Lockfiles are explicitly _not_ ignored                                                                         |
 | G-8 One spec, one concern        | PASS   | Repository layout only. The plan names artifacts, not other specs                                                                                                                     |
 | Execution and merge requirements | PASS   | Checks run only on hosted runners. A green run is not merge authorisation                                                                                                             |
@@ -91,7 +90,7 @@ entry. The G-1 condition is unchanged.
 ├── quickstart.md        # Phase 1
 ├── contracts/
 │   ├── ignore-rules.md  # .gitignore patterns + probe table
-│   └── checks.md        # check scripts, workflow, README/AGENTS.md content
+│   └── checks.md        # check scripts, workflow, README.md content
 └── tasks.md             # Phase 2 (/speckit-tasks, not created here)
 ```
 
@@ -102,17 +101,15 @@ The target is the new `atlas-workspace` repository, not this working tree
 
 ```text
 atlas-workspace/
-├── AGENTS.md                          # repository rules for agents (R-100-4)
 ├── README.md                          # what Atlas is, layout, link to specs/README.md (R-100-5)
 ├── .gitignore                         # contracts/ignore-rules.md (R-100-3)
 ├── .github/
 │   ├── scripts/
 │   │   ├── check-ignore-rules.sh      # AC-100-1
-│   │   └── check-layout.sh            # AC-100-2, AC-100-4
+│   │   └── check-layout.sh            # AC-100-2
 │   └── workflows/
 │       └── repository-checks.yml      # runs AC-100-1..4 on hosted runners
 ├── .husky/.gitkeep                    # hook folder; hooks themselves are out of scope
-├── agents/README.md                   # the only file in agents/ for now
 ├── docs/README.md
 ├── specs/                             # approved specs + specs/README.md (index)
 ├── infra/gcp/README.md

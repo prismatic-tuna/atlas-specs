@@ -33,7 +33,7 @@ they must be read from the upstream release. None are made up here.
 ## R3. Where the check scripts and their runner live
 
 - **Decision**: The scripts go in `.github/scripts/`. One workflow,
-  `.github/workflows/repository-checks.yml`, runs AC-100-1 to AC-100-4 on
+  `.github/workflows/repository-checks.yml`, runs AC-100-1 to AC-100-3 on
   `ubuntu-24.04` GitHub-hosted runners for `pull_request` and for `push` to the
   default branch.
 - **Rationale**:
@@ -97,8 +97,7 @@ they must be read from the upstream release. None are made up here.
   - `.husky/` gets `.gitkeep`, so that no file there looks like a hook.
   - `.github/` already holds the workflow and scripts from R3.
   - `specs/` holds the spec files and index.
-- **Rationale**: A README states the folder's purpose, which matches the style
-  R-100-4 uses for `agents/README.md`.
+- **Rationale**: A README states the folder's purpose.
 - **Gotcha avoided**: Do **not** add `.github/README.md`. GitHub shows it on the
   repository home page instead of the root `README.md`, which would undermine
   R-100-5.
@@ -134,30 +133,15 @@ they must be read from the upstream release. None are made up here.
   - Set `permissions: contents: read`, and use no secrets.
 - **Rationale**: G-7 (pinned versions) and least privilege.
 
-## R9. Link resolution in `AGENTS.md` (AC-100-4)
-
-- **Decision**: The layout check reads both kinds of Markdown link from the root
-  `AGENTS.md`:
-  - inline links: `[text](target)`
-  - reference definitions: `[id]: target`
-
-  It skips targets that have a URL scheme (`http:`, `https:`, `mailto:`) and
-  targets that are only `#anchor`. It removes any `#fragment` and resolves the
-  rest relative to the root. Every target must exist, and every file in
-  `agents/` other than `README.md` must be one of those targets.
-
-- **Rationale**: These are the only two link forms agent tools and GitHub
-  render. Anything simpler would let broken links through.
-
 ## R10. Repository identity versus this working tree
 
 - **Decision**: The planned artifacts are for the new private repository
   `atlas-workspace` (D-100-3).
 - **Not the template**: The current working tree (`atlas-monorepo`, with its
-  `.specify/`, `.claude/` and `infra/atlas-terraform/`) is not the target
+  `.specify/` and `infra/atlas-terraform/`) is not the target
   layout. Several of those root entries are outside the R-100-1 allowlist and
   must not be copied across.
 - **Owner actions**: Creating the repository and enabling Actions (R-100-6) are
-  done by the owner and are outward-facing. Agents only prepare them.
+  done by the owner and are outward-facing.
 - **Dependency**: `README.md` (R-100-5) links to `specs/README.md`, so the
   spec index must be copied into `specs/` in the same change.

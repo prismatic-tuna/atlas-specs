@@ -1,7 +1,7 @@
 # Quickstart: validating the tenant config read
 
 Validation guide for [plan.md](plan.md). Under the Atlas constitution (G-1),
-**every command below runs on a GitHub-hosted Actions runner**, never on agent
+**every command below runs on a GitHub-hosted Actions runner**, never on local
 compute, the retired `atlas-sandbox` VM or the shared GKE cluster. Each step
 says what the CI job runs and what it must observe.
 

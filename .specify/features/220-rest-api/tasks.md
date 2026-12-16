@@ -12,7 +12,7 @@ description: "Task list for the public REST API (account endpoints and sessions)
 
 **User stories**: The spec has no user stories. The three below come from its Goals ("session lifecycle: login, restore, refresh, tenant selection, logout") and Requirements; priorities follow the lifecycle order. The OpenAPI document (first Goal) is built incrementally: each story adds its paths, and the Polish phase closes the coverage check.
 
-**Execution rule (G-1, repository instructions)**: every install, build, lint, typecheck and test in this list runs on **GitHub-hosted Actions runners only** — never on agent compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the work or escalate.
+**Execution rule (G-1, repository instructions)**: every install, build, lint, typecheck and test in this list runs on **GitHub-hosted Actions runners only** — never on local compute, the retired `atlas-sandbox` VM or the shared GKE cluster. If hosted Actions is unavailable, queue the work or escalate.
 
 **Open items carried from plan.md** (none blocks writing code):
 
@@ -45,7 +45,7 @@ Routes added to the existing standalone gateway project. Source and co-located t
 
 - [ ] T001 Add exact-pinned dev dependencies `yaml`, `ajv` (8.x, using `ajv/dist/2020`), `ajv-formats`, `@seriousme/openapi-schema-validator` and `fake-indexeddb` to `apps/atlas-services/api-gateway/package.json` (research R-10, R-13; O-6 — file is outside **Delivers**, record it in the PR description). Do not add any gRPC package
 - [ ] T002 Exclude `src/auth/testing/**` and `src/auth/**/*.test.ts` from `apps/atlas-services/api-gateway/tsconfig.build.json` so test helpers never ship (O-6)
-- [ ] T003 Regenerate and commit `apps/atlas-services/api-gateway/package-lock.json` on a GitHub-hosted Actions run (`npm install --package-lock-only`, Node 24). Never on agent compute (G-1, G-7). Depends on T001
+- [ ] T003 Regenerate and commit `apps/atlas-services/api-gateway/package-lock.json` on a GitHub-hosted Actions run (`npm install --package-lock-only`, Node 24). Never on local compute (G-1, G-7). Depends on T001
 
 ---
 

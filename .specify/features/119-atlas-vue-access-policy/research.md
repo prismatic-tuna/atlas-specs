@@ -177,14 +177,14 @@ branch.
 `lint:package -w atlas-vue`, Playwright setup and `npm test`. Because the
 build runs before `npm test`, the bundle-size and consumer-fixture tests can
 read `dist/`. If hosted Actions is unavailable, queue or escalate. Do not
-fall back to agent compute, a VM or the shared GKE cluster.
+fall back to local compute, a VM or the shared GKE cluster.
 
-**Rationale**: Required by constitution G-1 and the root `AGENTS.md`. Only
+**Rationale**: Required by constitution G-1 and the root repository policy. Only
 the first CI job is disabled (`if: false`), so `quality` still runs.
 
-**Conflict noted**: `packages/libs/atlas-vue/AGENTS.md` says "CI is currently
+**Conflict noted**: repository policy says "CI is currently
 disabled; these local checks are the gate". That conflicts with G-1 and the
-root AGENTS.md, and appears stale. This plan follows G-1. Editing that guide
+root repository policy, and appears stale. This plan follows G-1. Editing that guide
 is outside this feature, so the conflict is flagged for the owner instead.
 
 ## R10 Proving AC-119-3

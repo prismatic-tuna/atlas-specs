@@ -12,9 +12,9 @@ description: "Task list for SPEC-119 atlas-vue access policy (gap closure)"
 
 **Organization**: The spec has no explicit "User Story / Priority" sections. The stories below are derived from its Goals and acceptance criteria and ordered by risk. US1 closes the security-relevant gap (a token alone counts as signed in), so it is the MVP.
 
-**Where checks run**: Every build, test and check runs on the GitHub-hosted `quality` job in `.github/workflows/ci.yml` (constitution G-1, root AGENTS.md, research R9). Do not run them on agent compute, a VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
+**Where checks run**: Every build, test and check runs on the GitHub-hosted `quality` job in `.github/workflows/ci.yml` (constitution G-1, root repository policy, research R9). Do not run them on local compute, a VM or the shared GKE cluster. If hosted Actions is unavailable, queue or escalate.
 
-**Scope guard**: Do not edit `spec.md`, `packages/libs/atlas-vue/src/policy/router.ts`, `packages/libs/atlas-vue/AGENTS.md`, other specs, build config or package exports. Never change `POLICY_CAP`.
+**Scope guard**: Do not edit `spec.md`, `packages/libs/atlas-vue/src/policy/router.ts`, repository policy, other specs, build config or package exports. Never change `POLICY_CAP`.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -186,7 +186,7 @@ description: "Task list for SPEC-119 atlas-vue access policy (gap closure)"
   - Every scenario row and every "Done when" item holds.
   - Each deny-matrix row D1–D21 maps to a passing test.
   - The final head SHA is in the PR body.
-  - The PR body also includes the `jwtClaims` migration note, the stale "CI is currently disabled" text in `PKG/AGENTS.md` flagged to the owner but not edited, and the other spec's `jwtClaims(session)` example reported but not edited.
+  - The PR body also includes the `jwtClaims` migration note, the stale "CI is currently disabled" text in repository policy flagged to the owner but not edited, and the other spec's `jwtClaims(session)` example reported but not edited.
 
   Do not merge. Merging needs explicit owner authorisation and all gates passing.
 
@@ -270,4 +270,4 @@ Task: "T026 component-free closure test in PKG/src/tests/policy/bundleSize.test.
 - `[P]` means a different file with no dependency on an incomplete task.
 - data-model.md is the canonical source for field rules. Tasks cite `Entity.field` instead of restating those rules.
 - The existing file names are kept: `expr.ts` stands for the Design tree's `rules.ts`, and `adapters.ts` for `identity.ts` (research R2). Tests live in `PKG/src/tests/policy/` (research R3).
-- Out of scope: `router.ts`, route guards, server-side authorisation, renaming files, and editing other specs or `PKG/AGENTS.md`.
+- Out of scope: `router.ts`, route guards, server-side authorisation, renaming files, and editing other specs or repository policy.

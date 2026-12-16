@@ -1,7 +1,7 @@
 # Quickstart: validating secure transport
 
 These checks run **only** in the GitHub-hosted CI job for
-`apps/atlas-services/api-gateway/` (G-1). They don't run on agent compute,
+`apps/atlas-services/api-gateway/` (G-1). They don't run on local compute,
 the retired `atlas-sandbox` VM, or the shared GKE cluster. A developer can
 mirror them locally for feedback, but acceptance comes from CI.
 

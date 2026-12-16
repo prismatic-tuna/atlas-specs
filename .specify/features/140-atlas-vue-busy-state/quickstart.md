@@ -5,7 +5,7 @@
 ## Where this runs
 
 All commands below run **only on GitHub-hosted Actions runners**, under
-constitution G-1 and the root `AGENTS.md`. Do not run them on agent compute,
+constitution G-1 and the root repository policy. Do not run them on local compute,
 the retired `atlas-sandbox` VM or the shared GKE cluster.
 
 If hosted Actions is unavailable, queue the work or escalate it. Record the

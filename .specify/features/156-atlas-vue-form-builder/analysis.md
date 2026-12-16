@@ -80,7 +80,7 @@ Feature: `.specify/features/156-atlas-vue-form-builder`. I read the files direct
 
 No unresolved field citations. No task states a field constraint that contradicts data-model.md.
 
-**Constitution Alignment Issues:** None. The conflict between G-1 and the package `AGENTS.md` ("CI is currently disabled; local checks are the gate") is recorded in plan.md:L55 and handled by T046, which escalates it to the owner and follows G-1 until then. G-7 (pinned dev fixtures plus lockfile, T001) and G-5 (merge only with explicit authorisation, T047) are met.
+**Constitution Alignment Issues:** None. The conflict between G-1 and the package repository policy ("CI is currently disabled; local checks are the gate") is recorded in plan.md:L55 and handled by T046, which escalates it to the owner and follows G-1 until then. G-7 (pinned dev fixtures plus lockfile, T001) and G-5 (merge only with explicit authorisation, T047) are met.
 
 **Unmapped Tasks:** None. T001–T004 (setup), T043–T044 (docs, a plan constraint) and T045–T047 (package rules, G-1, G-5) map to plan constraints rather than to specific R-/AC- IDs.
 
