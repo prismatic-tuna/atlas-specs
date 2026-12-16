@@ -2,6 +2,8 @@
 
 **Review draft · one target specification, organized by capability.** Atlas lets a person sign in on a bound device, select a tenant they belong to and use an account experience tailored to that tenant. Operators control presentation and feature rollout through separate, audited paths. The UI library and documentation portal are independent consumers of the platform's design conventions.
 
+**Planning a sprint?** Start with the [sprint forecast](plan.md#sprint-forecast), then open the [implementation map](implementation.md) for dependencies, owners and acceptance cases.
+
 Start with the user outcome below. Read the owning capability's rules, then follow **Acceptance** to the examples. A requirement defines the behavior expected of a future release. A passing test on an identified revision is evidence of implementation. See [delivery and open decisions](plan.md) for what still blocks release.
 
 | To change… | Start here | Check across the boundary |

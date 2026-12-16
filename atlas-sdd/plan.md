@@ -2,6 +2,29 @@
 
 The [capability index](README.md) owns the target. This plan connects it to the work needed to prove it. R0 through R5 are delivery stages. They are distinct from numbered product requirements.
 
+## Sprint forecast
+
+**Proposed sequence for the existing application.** Start with [S1 planning](implementation.md#first-planning-meeting). Each row is a candidate sprint goal. Dates, duration, people and velocity are unknown. Estimate the items with the team before committing scope. Split a large item at a demonstrable outcome or extend a stage over multiple sprints.
+
+| Sprint | Stage | Primary items | Parallel work | Sprint review |
+| --- | --- | --- | --- | --- |
+| [S1](implementation.md#s1--establish-the-baseline) | R0 | B01–B04 | — | Show the CI and contract gaps at one revision. |
+| [S2](implementation.md#s2--make-contract-checks-reproducible) | R0 | B05–B08 | — | Reproduce the checks and decide whether R0 can close. |
+| [S3](implementation.md#s3--sign-in-and-restore-an-account) | R1 | B09–B11 | B12 | Sign in and restore a session with the reader absent. |
+| [S4](implementation.md#s4--serve-an-admitted-tenant) | R1 | B13–B15 | B16 | Demonstrate integrated readiness and an isolated outage. |
+| [S5](implementation.md#s5--switch-tenants-safely) | R2 | B17–B19 | — | Switch tenants while older requests finish late. |
+| [S6](implementation.md#s6--recover-logout-after-restart) | R3 | B20–B21 | B22 | Recover pending logout across a restart. |
+| [S7](implementation.md#s7--reconcile-operator-changes) | R4 | B23–B24 | B25 | Reconcile an uncertain write exactly once. |
+| [S8](implementation.md#s8--isolate-the-frontend-build) | R5 | B26 | — | Build the frontend independently and reverse the move. |
+| [S9](implementation.md#s9--isolate-services-and-images) | R5 | B27–B28 | — | Demonstrate clean service builds and wire compatibility. |
+| [S10](implementation.md#s10--prove-deployment-safety) | R5 | B29–B30 | — | Present the reviewed plan, outstanding live gates and rollback package. |
+
+**What can move?** After R1, the portal, recovery and operator tracks can run concurrently if their decisions and staffing allow. Keep the UI sequence B12 → B16 → B22 → B25 in dependency order. B16 also feeds the portal. The first root move waits for all three tracks and B25.
+
+**Definition of ready.** A lead accepts the item, identifies its baseline scenario or reviewed change, confirms dependencies and fixture access, and defines the failing test or evidence gap. Bring unresolved decisions to the named role below.
+
+**Definition of done.** Link the item to its reviewed change or existing requirement, application commit and [evidence record](evidence.md). Demonstrate the expected outcome and a failure case, explain skips, and record rollback where relevant. Carry unfinished work forward with its dependency intact. A sprint review cannot waive a stage exit or authorize deployment.
+
 ## Boundaries
 
 ```mermaid
